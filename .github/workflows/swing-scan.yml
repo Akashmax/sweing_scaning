@@ -1,0 +1,106 @@
+name: Swing scan
+
+on:
+  schedule:
+    # Mon-Fri at 13:30 UTC (19:00 IST, after NSE close settles at 15:45 IST)
+    - cron: "30 13 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      capital:
+        description: "Trading capital (INR)"
+        required: false
+      risk:
+        description: "Risk % per trade"
+        required: false
+      extra:
+        description: "Extra CLI options (e.g. --all-regimes --universe nifty500)"
+        required: false
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "docs/**"
+      - "README.md"
+      - "SETUP.md"
+
+env:
+  CAPITAL: "500000"
+  RISK: "1"
+  EXTRA: ""
+
+concurrency:
+  group: swing-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run swing scanner and update docs site
+        env:
+          INPUT_CAPITAL: ${{ inputs.capital }}
+          INPUT_RISK: ${{ inputs.risk }}
+          INPUT_EXTRA: ${{ inputs.extra }}
+        run: |
+          CAP="${INPUT_CAPITAL:-$CAPITAL}"
+          RSK="${INPUT_RISK:-$RISK}"
+          EXT="${INPUT_EXTRA:-$EXTRA}"
+          python swing_scan.py --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
+
+      - name: Commit and push updated docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if ! git diff --cached --quiet; then
+            git commit -m "Swing scan $(TZ=Asia/Kolkata date +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes in docs/"
+          fi
+
+  deploy:
+    needs: scan
+    if: success()
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest docs
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs as Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

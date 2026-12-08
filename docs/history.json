@@ -1,0 +1,35 @@
+[
+ {
+  "asof": "2026-12-08",
+  "file": "reports/swing_2026-12-08.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "AETHER",
+    "setup": "Breakout",
+    "score": 97
+   },
+   {
+    "symbol": "ATHERENERG",
+    "setup": "Breakout",
+    "score": 94
+   },
+   {
+    "symbol": "CPPLUS",
+    "setup": "Breakout",
+    "score": 93
+   },
+   {
+    "symbol": "SANSERA",
+    "setup": "Trend continuation",
+    "score": 91
+   },
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 90
+   }
+  ]
+ }
+]

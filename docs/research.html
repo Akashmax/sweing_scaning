@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Research Shortlist · 08-Dec-2026</title>
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --strong:#257de0; --medium:#f47230; --pos:#257de0; --neg:#ec4647;
+  --good:#0aac23; --crit:#dc3c3d; --good-text:#006c10; --crit-text:#b3261e;
+  --muted-mark:#c9c9c9; --wash:rgba(37,125,224,.08); --chip:#f1f1f1;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --strong:#338ced; --medium:#e76624; --pos:#338ced; --neg:#eb6263;
+    --good-text:#53c556; --crit-text:#ff8a80; --muted-mark:#4a4a4a; --wash:rgba(51,140,237,.12); --chip:#262626;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --strong:#338ced; --medium:#e76624; --pos:#338ced; --neg:#eb6263;
+  --good-text:#53c556; --crit-text:#ff8a80; --muted-mark:#4a4a4a; --wash:rgba(51,140,237,.12); --chip:#262626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--plane);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--strong)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 4px;font-weight:620}
+h3{font-size:15px;margin:0;font-weight:620}
+.sub{color:var(--ink2);margin:0}
+.small{font-size:12.5px;color:var(--ink2)}
+.disclaimer{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 14px;margin:14px 0 22px;font-size:13.5px}
+.disclaimer b{font-weight:620}
+section{margin:30px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.tile .lab{font-size:13px;color:var(--ink2)}
+.tile .val{font-size:24px;font-weight:620;margin:2px 0}
+.tile .note{font-size:12.5px;color:var(--ink2)}
+.src{display:inline-block;font-size:11px;color:var(--ink2);border:1px solid var(--border);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;font-variant-numeric:tabular-nums}
+.takeaway{margin-top:12px;padding:12px 16px;border-left:3px solid var(--strong);background:var(--surface);border-radius:0 10px 10px 0}
+.takeaway ul{margin:4px 0 0;padding-left:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2>*,.cards>*,.tiles>*{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wrap{padding:18px 12px 48px}h1{font-size:23px}.kv{grid-template-columns:repeat(2,1fr)}.filters{gap:10px}.count{margin-left:0}}
+.method li{margin:3px 0}
+.method code{font-size:12.5px;background:var(--chip);padding:1px 5px;border-radius:4px}
+
+/* filter row */
+.filters{position:sticky;top:0;z-index:20;background:var(--plane);padding:10px 0;display:flex;flex-wrap:wrap;gap:16px;align-items:center;border-bottom:1px solid var(--border)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed="true"]{background:var(--wash);font-weight:620}
+.seg button:focus-visible,select:focus-visible,.th-btn:focus-visible{outline:2px solid var(--strong);outline-offset:1px}
+.flabel{font-size:12.5px;color:var(--ink2);margin-right:6px}
+select{font:inherit;font-size:13.5px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.count{font-size:13px;color:var(--ink2);margin-left:auto}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sw.sq{border-radius:2px}
+.dot-strong{background:var(--strong)} .dot-medium{background:var(--medium)}
+
+/* svg */
+svg text{font-family:inherit}
+.axis-t{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.axis-title{fill:var(--ink2);font-size:12px}
+.gridl{stroke:var(--grid);stroke-width:1}
+.base{stroke:var(--axis);stroke-width:1}
+.refl{stroke:var(--axis);stroke-width:1}
+.ref-t{fill:var(--ink2);font-size:11px}
+.pt-label{fill:var(--ink);font-size:11px;font-weight:560;pointer-events:none}
+.val-t{fill:var(--ink2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.row-t{fill:var(--ink);font-size:12px}
+.hit{fill:transparent;cursor:default}
+.hit:focus{outline:none}
+.mark-hover{filter:brightness(1.12)}
+
+/* scorecard */
+.score-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.score-tbl th{font-weight:560;color:var(--ink2);font-size:12.5px;text-align:center;padding:6px 4px;border-bottom:1px solid var(--grid)}
+.score-tbl th:first-child,.score-tbl td:first-child{text-align:left}
+.score-tbl td{padding:5px 4px;border-bottom:1px solid var(--grid);text-align:center}
+.cell{display:inline-flex;align-items:center;justify-content:center;width:30px;height:24px;border-radius:6px;font-weight:700;font-size:13px}
+.cell.ok{background:rgba(10,172,35,.14);color:var(--good-text)}
+.cell.no{background:rgba(220,60,61,.12);color:var(--crit-text)}
+.tierb{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:620;letter-spacing:.02em}
+.hz{display:inline-block;font-size:11.5px;border:1px solid var(--border);border-radius:999px;padding:0 8px;color:var(--ink2)}
+.hz.risk{border-color:var(--crit);color:var(--crit-text)}
+
+/* stock cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:14px}
+.scard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.scard .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.scard .tk{font-size:17px;font-weight:650}
+.scard .nm{font-size:12.5px;color:var(--ink2)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 10px;font-size:12.5px}
+.kv div{display:flex;flex-direction:column}
+.kv .k{color:var(--ink2);font-size:11.5px}
+.kv .v{font-weight:600;font-size:14px}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini .mt{font-size:11.5px;color:var(--ink2);margin-bottom:2px}
+.mini .mv{font-size:13px;font-weight:600}
+.lists{display:grid;grid-template-columns:1fr;gap:8px;font-size:13px}
+.lists h4{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:620}
+.lists ol{margin:0;padding-left:18px}
+.lists li{margin:2px 0}
+.why h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--good);margin-right:6px;vertical-align:1px}
+.risk h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--crit);margin-right:6px;vertical-align:1px}
+.cfoot{font-size:11.5px;color:var(--ink2);border-top:1px solid var(--grid);padding-top:8px;margin-top:auto}
+.cfoot a{margin-right:8px}
+
+/* master table */
+.tbl-wrap{overflow-x:auto}
+table.master{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.master th{position:sticky;top:0;background:var(--surface);text-align:right;font-weight:560;color:var(--ink2);font-size:12px;border-bottom:1px solid var(--axis);padding:0}
+table.master th:first-child,table.master td:first-child,table.master th.l,table.master td.l{text-align:left}
+.th-btn{all:unset;cursor:pointer;display:block;padding:8px 8px;width:100%;box-sizing:border-box}
+.th-btn[aria-sort]::after{content:" ↕";opacity:.35}
+.th-btn[aria-sort="ascending"]::after{content:" ↑";opacity:1}
+.th-btn[aria-sort="descending"]::after{content:" ↓";opacity:1}
+table.master td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right}
+table.master tr:hover td{background:var(--wash)}
+.neg{color:var(--crit-text)} .posv{color:var(--good-text)}
+
+/* risk map */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;background:var(--chip);border-radius:6px;padding:2px 8px}
+table.plain{border-collapse:collapse;width:100%;font-size:13.5px}
+table.plain td,table.plain th{border-bottom:1px solid var(--grid);padding:8px 6px;text-align:left;vertical-align:top}
+table.plain th{color:var(--ink2);font-weight:560;font-size:12.5px}
+ol.verify li{margin:5px 0}
+.sources{columns:2;column-gap:28px;font-size:12.5px}
+.sources p{margin:0 0 6px;break-inside:avoid}
+@media (max-width:800px){.sources{columns:1}}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}
+footer b{font-weight:650}
+
+/* tooltip */
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.14);border-radius:8px;padding:8px 10px;font-size:12.5px;max-width:280px;opacity:0;transition:opacity .08s}
+#tip .tv{font-weight:650;font-size:14px}
+#tip .tl{color:var(--ink2)}
+#tip .row{display:flex;align-items:center;gap:6px}
+#tip .key{width:12px;height:2px;border-radius:1px;display:inline-block}
+.theme-btn{font:inherit;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+.hidden{display:none!important}
+@media print{.filters,.theme-btn{display:none}.scard,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <h1>NSE Research Shortlist — 12 mahine &amp; 3–5 saal</h1>
+    <p class="sub">Universe: Nifty 200 + Nifty Smallcap 250 · Data date: <b>08-Dec-2026</b> · 15 stocks (10 STRONG, 5 MEDIUM)</p>
+  </div>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Theme badlein">Theme: Auto</button>
+</header>
+
+<div class="disclaimer">
+  <b>Source codes</b> (har number ke saath): <span class="src">S</span> Screener.in — financials Sep-2026 qtr tak, shareholding Sep-2026, 08-Dec-2026 ko dekha ·
+  <span class="src">Y</span> Yahoo Finance (yfinance) — CMP = 08-Dec-2026 close, consensus EPS &amp; 90-din revisions 08-Dec-2026 tak ·
+  <span class="src">N</span> niftyindices.com constituents, 08-Dec-2026 ·
+  <span class="src">W</span> results/concall news, Oct–Nov 2026 (links Sources me).
+  <br>Ye research list hai — buy/sell recommendation nahi. "Guaranteed return" jaisi koi baat nahi; sirf probability aur reasoning.
+</div>
+
+<!-- MARKET CONTEXT -->
+<section aria-labelledby="mc">
+  <div class="sec-head"><h2 id="mc">1. Market context</h2><span class="small">Valuation &amp; trend ka haal</span></div>
+  <div class="tiles">
+    <div class="tile"><div class="lab">Nifty 50 <span class="src">Y</span></div><div class="val">25,935</div><div class="note">1Y ~0% (flat) · 3M +9.7% · 200-DMA 24,005 ke upar · 52W high se −1.7%</div></div>
+    <div class="tile"><div class="lab">Nifty trailing PE <span class="src">W</span></div><div class="val">~20.5x</div><div class="note">18-Nov-26 · long-run median ~20.9x · 10Y avg ~24.7x</div></div>
+    <div class="tile"><div class="lab">Nifty 1Y forward PE <span class="src">W</span></div><div class="val">18.7x</div><div class="note">16-Nov-26 · 10Y avg 18.8x → "fair"</div></div>
+    <div class="tile"><div class="lab">RBI repo rate <span class="src">W</span></div><div class="val">6.00%</div><div class="note">04-Dec-26: +50 bps hike (tightening) · FY27 GDP est 7.5%</div></div>
+    <div class="tile"><div class="lab">FII flow, Nov-2026 <span class="src">W</span></div><div class="val">+₹1.36 L cr</div><div class="note">Cash market net buy (provisional)</div></div>
+    <div class="tile"><div class="lab">DII flow, Nov-2026 <span class="src">W</span></div><div class="val">−₹57,760 cr</div><div class="note">Net seller (provisional)</div></div>
+    <div class="tile"><div class="lab">Q2 FY27 earnings <span class="src">W</span></div><div class="val">+32% PAT</div><div class="note">Nifty-500 YoY (Motilal Oswal); metals, oil &amp; gas aage; IT, pharma peeche</div></div>
+    <div class="tile"><div class="lab">Smallcap 250 PE <span class="src">W</span></div><div class="val">~31–36x</div><div class="note">Jul–Oct 2026 · apne median se premium · sources me mismatch</div></div>
+  </div>
+  <div class="takeaway">
+    <b>Iska matlab</b>
+    <ul>
+      <li>Large caps lagbhag fair value par; earnings momentum strong hai.</li>
+      <li>Rate-hike cycle headwind hai — high-PE stocks, NBFC/realty jaise rate-sensitive sectors, aur premium par baithe smallcaps ke liye.</li>
+      <li>Isliye stock-specific selection zyada zaroori; pura index ek saath upar jaane ki sambhavna kam.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section aria-labelledby="mt">
+  <div class="sec-head"><h2 id="mt">2. Screening kaise kiya</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Funnel</h3>
+      <p class="small" style="margin:2px 0 8px">Har step par kitne stocks bache</p>
+      <svg id="funnel" role="img" aria-label="Screening funnel" viewBox="0 0 520 200" width="100%"></svg>
+    </div>
+    <div class="card method">
+      <h3>5 criteria</h3>
+      <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px">
+        <li><b>C1 Growth:</b> 3Y sales <i>aur</i> profit CAGR ≥15% <span class="src">S</span></li>
+        <li><b>C2 Quality:</b> ROCE ≥15% (bank/NBFC: ROE ≥15%), D/E &lt;1, operating cash flow +ve, promoter stake 6 qtr me 3pp se zyada nahi gira, pledge flag nahi <span class="src">S</span></li>
+        <li><b>C3 Forward:</b> FY27 ya FY28 consensus EPS growth ≥15% aur 90 din me estimates nahi kate (FY28 ≥ −1%, FY27 ≥ −3%). &lt;3 analysts ho to latest quarter growth proxy <span class="src">Y</span></li>
+        <li><b>C4 Valuation:</b> PEG = FY27e PE ÷ FY26→28 EPS CAGR. Pass agar PEG ≤1.5, ya PEG ≤2 aur PE sector median se kam</li>
+        <li><b>C5 Institutions:</b> FII+DII stake 3 qtr me ≥0.5pp badha, kam se kam 2 qtr me badha <span class="src">S</span></li>
+      </ul>
+      <p class="small" style="margin-top:8px">STRONG = 4–5 pass · MEDIUM = 3 pass. Universe ke saare 449 stocks (price data wale) ka 6-mahine avg daily traded value ₹2 cr se upar tha <span class="src">Y</span>. Mutual fund ka stake alag se nahi mila — DII ko proxy maana (DII me MF + insurance + banks).</p>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters" role="toolbar" aria-label="Filters">
+  <div><span class="flabel">Tier</span>
+    <span class="seg" id="fTier">
+      <button type="button" data-v="ALL" aria-pressed="true">Sab</button>
+      <button type="button" data-v="STRONG" aria-pressed="false"><span class="sw dot-strong"></span>STRONG</button>
+      <button type="button" data-v="MEDIUM" aria-pressed="false"><span class="sw dot-medium"></span>MEDIUM</button>
+    </span></div>
+  <div><span class="flabel">Horizon</span>
+    <span class="seg" id="fHz">
+      <button type="button" data-v="ALL" aria-pressed="true">Sab</button>
+      <button type="button" data-v="12M" aria-pressed="false">12 mahine</button>
+      <button type="button" data-v="35Y" aria-pressed="false">3–5 saal</button>
+    </span></div>
+  <div><label class="flabel" for="fSort">Order</label>
+    <select id="fSort">
+      <option value="rank">Tier, phir score</option>
+      <option value="peg">PEG (kam → zyada)</option>
+      <option value="fpe27">FY27e PE (kam → zyada)</option>
+      <option value="inst3">FII+DII badhat (zyada → kam)</option>
+      <option value="epsc">EPS growth FY26→28 (zyada → kam)</option>
+      <option value="mcap">Market cap (bada → chhota)</option>
+    </select></div>
+  <div class="count" id="fCount" aria-live="polite"></div>
+</div>
+
+<!-- VALUATION MAP -->
+<section aria-labelledby="vm">
+  <div class="card">
+    <div class="sec-head"><div><h2 id="vm">3. Valuation map — growth ke hisaab se kitna mehnga?</h2>
+      <p class="small">X = consensus EPS CAGR FY26→FY28 <span class="src">Y</span> · Y = FY27e PE <span class="src">Y</span> · line ke neeche = growth ke hisaab se sasta</p></div>
+      <div class="legend"><span><i class="sw dot-strong"></i>STRONG</span><span><i class="sw dot-medium"></i>MEDIUM</span><span><svg width="18" height="8" aria-hidden="true"><line x1="0" y1="4" x2="18" y2="4" stroke="var(--axis)" stroke-width="1.5"/></svg>PEG 1x / 2x</span></div></div>
+    <svg id="scatter" role="img" aria-label="Valuation map: FY27e PE vs EPS growth" viewBox="0 0 860 460" width="100%"></svg>
+    <p class="small">TDPOWERSYS par sirf 2 analysts hain — uska forward point kam reliable. Saari values neeche master table me bhi.</p>
+  </div>
+</section>
+
+<!-- INSTITUTIONAL -->
+<section aria-labelledby="ia">
+  <div class="grid2">
+    <div class="card">
+      <h2 id="ia">4. Institutional accumulation</h2>
+      <p class="small">FII + DII stake me badlav, pichhle 3 quarter (percentage points) <span class="src">S</span> · Dec-25 → Sep-26 (TDPOWERSYS: Mar-26 → Oct-26)</p>
+      <div class="legend"><span><i class="sw sq" style="background:var(--pos)"></i>Stake badha</span><span><i class="sw sq" style="background:var(--neg)"></i>Stake ghata</span></div>
+      <svg id="instbars" role="img" aria-label="FII plus DII stake change" viewBox="0 0 520 430" width="100%"></svg>
+    </div>
+    <div class="card">
+      <h2 id="sc">5. 5-criteria scorecard</h2>
+      <p class="small">✓ = pass, ✕ = fail. Column ka matlab upar "5 criteria" me.</p>
+      <div class="tbl-wrap"><table class="score-tbl" id="scoreTbl">
+        <thead><tr><th>Stock</th><th title="Growth">C1</th><th title="Quality">C2</th><th title="Forward">C3</th><th title="Valuation">C4</th><th title="Institutions">C5</th><th>Score</th><th>Tier</th></tr></thead>
+        <tbody></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section aria-labelledby="cd">
+  <div class="sec-head"><h2 id="cd">6. Stock-wise detail — Kyun chuna &amp; Risks</h2>
+    <span class="small">Mini charts: quarterly net profit (₹ cr, 6 qtr) <span class="src">S</span> · FII+DII stake % (6 qtr) <span class="src">S</span></span></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- MASTER TABLE -->
+<section aria-labelledby="mtb">
+  <div class="card">
+    <div class="sec-head"><h2 id="mtb">7. Master table (saare numbers)</h2><span class="small">Column header par click karke sort karein</span></div>
+    <div class="tbl-wrap"><table class="master" id="master"><thead></thead><tbody></tbody></table></div>
+    <p class="small" style="margin-top:8px">MCap, CAGR, ROCE/ROE, D/E, shareholding, quarterly: <span class="src">S</span> · CMP, forward PE, PEG, EPS CAGR, revisions, analysts, 1Y return: <span class="src">Y</span> · Banks/NBFC ke liye ROE dikhaya hai aur D/E lender hone ki wajah se comparable nahi. WELCORP ka 3Y profit CAGR Jun-26 qtr ki ~₹1,044 cr one-off other income se inflated; GVT&amp;D ka low base (turnaround) se.</p>
+  </div>
+</section>
+
+<!-- RISK MAP -->
+<section aria-labelledby="rm">
+  <div class="grid2">
+    <div class="card">
+      <h2 id="rm">8. Kaun sa stock kis risk ke saath</h2>
+      <table class="plain" style="margin-top:8px"><thead><tr><th>Risk</th><th>Stocks</th></tr></thead><tbody id="riskTbl"></tbody></table>
+      <p class="small" style="margin-top:10px"><b>Horizon ke hisaab se sambhavna:</b> 12 mahine me jahan estimates upgrade ho rahe hain, institutions kharid rahe hain aur valuation theek hai, wahan behtar relative performance ki sambhavna zyada — KARURVYSYA, CGCL, EMCURE, APARINDS, TDPOWERSYS, WELCORP. 3–5 saal ke liye lambi growth + high ROCE wale — POLYCAB, KPIL, LODHA, ZENTEC aur MEDIUM list.</p>
+    </div>
+    <div class="card">
+      <h2>9. Rules pass, par final list me nahi</h2>
+      <table class="plain" style="margin-top:8px"><thead><tr><th>Stock</th><th>Score</th><th>Kyun bahar</th></tr></thead><tbody id="alsoTbl"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFY -->
+<section aria-labelledby="vf">
+  <div class="card">
+    <h2 id="vf">10. Jo verify nahi kar saka</h2>
+    <ol class="verify">
+      <li><b>Pledge:</b> NSE ka pledge data access block hua. Sirf Screener ke auto-flag par bharosa kiya (final 15 me kisi ka flag nahi). NSE/BSE shareholding pattern me "encumbered" column khud check karein — khaas kar KPIL, APOLLOHOSP, LODHA.</li>
+      <li><b>MF holding alag se:</b> data nahi mila; DII ko proxy maana. AMFI / fund factsheets se check karein.</li>
+      <li><b>Consensus estimates:</b> Yahoo Finance se; coverage alag-alag. Kuch stocks me data gadbad tha (jaise ICICIBANK/MARUTI ka FY27 EPS missing). TDPOWERSYS par sirf 2 analysts.</li>
+      <li><b>Order book &amp; guidance:</b> zyada tar third-party summaries se; kai jagah sources aapas me match nahi karte. Company ki investor presentation se confirm karein.</li>
+      <li><b>Sector median PE:</b> isi 450-stock universe aur NSE industry classification se banaya — rough hai (jaise "Financial Services" me banks aur exchanges dono).</li>
+      <li><b>Governance:</b> auditor remarks, related-party transactions, contingent liabilities (KARURVYSYA ₹14,661 cr — banks me normal) detail me nahi dekhe.</li>
+      <li><b>Agle results:</b> Q3 FY27 (Jan–Feb 2027) abhi nahi aaye — aaj pass hone wali screen agle quarter me badal sakti hai.</li>
+      <li><b>Data gaps:</b> BAGMANE ka price data nahi mila; 8 naye listings/demergers (jaise TMCV, VEDPOWER) ka 3 saal ka data nahi — "data unavailable".</li>
+    </ol>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section aria-labelledby="srcs">
+  <div class="card">
+    <h2 id="srcs">Sources</h2>
+    <div class="sources" id="srcList"></div>
+  </div>
+</section>
+
+<footer>
+  <b>Ye sirf educational/research ke liye hai, SEBI-registered investment advice nahi hai.</b>
+  <div class="small" style="margin-top:4px">Data snapshot: 08-Dec-2026. Prices aur estimates roz badalte hain — decision se pehle latest filings dekhein.</div>
+</footer>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<script id="stock-data" type="application/json">[{"sym": "KARURVYSYA", "name": "Karur Vysya Bank Ltd.", "industry": "Financial Services", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 32576.0, "cmp": 338.0, "s3": 19.0, "p3": 31.0, "roce": 7.6, "roe": 19.1, "is_fin": true, "de": 0.15, "pe": 11.0, "fpe27": 10.8, "fpe28": 9.7, "peg": 0.68, "pegb": "fwd", "epsc": 15.8, "rev0": 6.6, "rev1": 5.7, "cov": 21, "g27": 20.9, "g28": 10.9, "secpe": 18.0, "cfo": -554.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [521.0, 574.0, 690.0, 725.0, 756.0, 788.0], "q_sales": [2569.0, 2808.0, 2794.0, 2904.0, 3049.0, 3235.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [15.41, 15.81, 16.87, 19.25, 17.92, 18.1], "dii": [39.47, 39.97, 40.2, 39.26, 41.22, 42.1], "prom": [2.1, 2.1, 2.07, 2.07, 2.07, 1.95], "inst3": 3.13, "ret1y": 36.0, "from52": -15.0, "vs200": 6.0, "adtv": 128.0, "basis": "standalone", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "CGCL", "name": "Capri Global Capital Ltd.", "industry": "Financial Services", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 21552.0, "cmp": 222.4, "s3": 48.0, "p3": 67.0, "roce": 11.7, "roe": 16.5, "is_fin": true, "de": 3.83, "pe": 16.4, "fpe27": 13.4, "fpe28": 10.5, "peg": 0.3, "pegb": "fwd", "epsc": 44.7, "rev0": 9.2, "rev1": 9.6, "cov": 5, "g27": 64.3, "g28": 27.5, "secpe": 18.0, "cfo": -8728.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [175.0, 236.0, 255.0, 283.0, 353.0, 418.0], "q_sales": [1004.0, 1122.0, 1223.0, 1385.0, 1576.0, 1786.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [4.72, 4.83, 4.5, 5.62, 8.21, 13.0], "dii": [20.53, 20.29, 20.11, 20.09, 18.42, 17.05], "prom": [59.95, 59.95, 59.92, 59.92, 59.92, 59.92], "inst3": 5.44, "ret1y": 12.0, "from52": -23.0, "vs200": 3.0, "adtv": 137.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "APARINDS", "name": "Apar Industries Ltd.", "industry": "Capital Goods", "idx": "N200", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 65769.0, "cmp": 15661.0, "s3": 17.0, "p3": 16.0, "roce": 31.8, "roe": 20.3, "is_fin": false, "de": 0.12, "pe": 46.9, "fpe27": 38.1, "fpe28": 38.9, "peg": 1.4, "pegb": "fwd", "epsc": 27.2, "rev0": 20.9, "rev1": 7.1, "cov": 8, "g27": 65.3, "g28": -2.1, "secpe": 45.0, "cfo": 968.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [263.0, 252.0, 209.0, 253.0, 467.0, 447.0], "q_sales": [5104.0, 5715.0, 5480.0, 6603.0, 6591.0, 6931.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [9.06, 9.24, 9.35, 9.38, 10.76, 12.55], "dii": [21.79, 22.64, 23.2, 24.15, 23.02, 23.83], "prom": [57.77, 57.77, 57.77, 57.77, 57.76, 55.42], "inst3": 3.83, "ret1y": 89.0, "from52": -19.0, "vs200": 11.0, "adtv": 258.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "WELCORP", "name": "Welspun Corp Ltd.", "industry": "Capital Goods", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 62682.0, "cmp": 2367.6, "s3": 20.0, "p3": 119.0, "roce": 22.9, "roe": 19.4, "is_fin": false, "de": 0.1, "pe": 26.4, "fpe27": 28.6, "fpe28": 20.7, "peg": 0.78, "pegb": "fwd", "epsc": 36.7, "rev0": -2.7, "rev1": 8.0, "cov": 8, "g27": 35.1, "g28": 38.4, "secpe": 45.0, "cfo": 3204.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [349.0, 444.0, 456.0, 371.0, 1048.0, 495.0], "q_sales": [3551.0, 4374.0, 4532.0, 4313.0, 4081.0, 4644.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [12.13, 11.79, 11.45, 11.23, 14.61, 23.09], "dii": [20.72, 20.89, 20.55, 21.49, 19.96, 16.37], "prom": [49.84, 49.77, 49.73, 49.73, 49.73, 47.46], "inst3": 7.46, "ret1y": 159.0, "from52": -18.0, "vs200": 38.0, "adtv": 346.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "TDPOWERSYS", "name": "TD Power Systems Ltd.", "industry": "Capital Goods", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "proxy(qtr)", "mcap": 22133.0, "cmp": 687.2, "s3": 29.0, "p3": 36.0, "roce": 34.0, "roe": 24.7, "is_fin": false, "de": 0.0, "pe": 65.5, "fpe27": 51.3, "fpe28": 43.6, "peg": 1.18, "pegb": "fwd", "epsc": 43.6, "rev0": 13.3, "rev1": 5.9, "cov": 2, "g27": 75.4, "g28": 17.5, "secpe": 45.0, "cfo": 129.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [50.0, 60.0, 56.0, 72.0, 86.0, 124.0], "q_sales": [372.0, 452.0, 443.0, 589.0, 640.0, 841.0], "sh_hdr": ["Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026", "Oct 2026"], "fii": [23.55, 24.36, 26.69, 26.18, 22.86, 22.66], "dii": [25.39, 23.19, 22.24, 23.88, 27.94, 29.21], "prom": [26.87, 26.87, 26.87, 26.87, 27.15, 26.51], "inst3": 2.94, "ret1y": 75.0, "from52": -20.0, "vs200": 12.0, "adtv": 252.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "EMCURE", "name": "Emcure Pharmaceuticals Ltd.", "industry": "Healthcare", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 42244.0, "cmp": 2216.5, "s3": 15.0, "p3": 21.0, "roce": 24.0, "roe": 20.1, "is_fin": false, "de": 0.34, "pe": 38.0, "fpe27": 33.0, "fpe28": 26.8, "peg": 1.28, "pegb": "fwd", "epsc": 25.7, "rev0": 6.4, "rev1": 6.4, "cov": 8, "g27": 28.5, "g28": 22.5, "secpe": 53.5, "cfo": 944.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [215.0, 251.0, 231.0, 244.0, 292.0, 325.0], "q_sales": [2101.0, 2270.0, 2363.0, 2470.0, 2580.0, 2820.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [2.86, 3.29, 3.59, 3.35, 4.87, 4.94], "dii": [2.84, 4.36, 6.1, 6.1, 8.46, 8.49], "prom": [77.92, 77.88, 77.87, 77.87, 77.83, 77.82], "inst3": 3.74, "ret1y": 55.0, "from52": -8.0, "vs200": 22.0, "adtv": 55.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "LODHA", "name": "Lodha Developers Ltd.", "industry": "Realty", "idx": "N200", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 119725.0, "cmp": 1198.0, "s3": 21.0, "p3": 57.0, "roce": 16.4, "roe": 15.6, "is_fin": false, "de": 0.41, "pe": 27.6, "fpe27": 28.4, "fpe28": 23.5, "peg": 1.3, "pegb": "fwd", "epsc": 21.9, "rev0": 1.8, "rev1": 3.1, "cov": 19, "g27": 23.1, "g28": 20.7, "secpe": 41.3, "cfo": 959.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [675.0, 790.0, 958.0, 1008.0, 1373.0, 1014.0], "q_sales": [3492.0, 3798.0, 4672.0, 4714.0, 4997.0, 4467.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [24.89, 24.11, 23.49, 21.24, 23.65, 25.33], "dii": [2.19, 2.73, 3.17, 4.62, 3.56, 2.55], "prom": [71.9, 71.87, 71.85, 72.27, 70.31, 70.29], "inst3": 1.22, "ret1y": -1.0, "from52": -11.0, "vs200": 15.0, "adtv": 244.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "ZENTEC", "name": "Zen Technologies Ltd.", "industry": "Capital Goods", "idx": "SC250", "tier": "STRONG", "score": 5, "C": [true, true, true, true, true], "c3basis": "consensus", "mcap": 17133.0, "cmp": 1896.2, "s3": 46.0, "p3": 67.0, "roce": 16.2, "roe": 10.7, "is_fin": false, "de": 0.01, "pe": 80.6, "fpe27": 48.8, "fpe28": 34.6, "peg": 0.82, "pegb": "fwd", "epsc": 59.4, "rev0": 1.7, "rev1": 4.7, "cov": 5, "g27": 79.9, "g28": 41.2, "secpe": 45.0, "cfo": 245.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [53.0, 62.0, 56.0, 47.0, 32.0, 102.0], "q_sales": [158.0, 174.0, 178.0, 178.0, 142.0, 345.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [6.04, 5.94, 5.54, 5.99, 6.47, 6.6], "dii": [8.75, 7.93, 7.86, 10.06, 10.42, 10.76], "prom": [49.05, 48.51, 48.51, 48.51, 48.51, 48.51], "inst3": 3.96, "ret1y": 39.0, "from52": -7.0, "vs200": 14.0, "adtv": 93.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "POLYCAB", "name": "Polycab India Ltd.", "industry": "Capital Goods", "idx": "N200", "tier": "STRONG", "score": 4, "C": [true, true, true, true, false], "c3basis": "consensus", "mcap": 114843.0, "cmp": 7648.0, "s3": 27.0, "p3": 29.0, "roce": 33.2, "roe": 23.6, "is_fin": false, "de": 0.02, "pe": 36.3, "fpe27": 32.9, "fpe28": 29.5, "peg": 1.56, "pegb": "fwd", "epsc": 21.1, "rev0": 6.6, "rev1": 2.0, "cov": 30, "g27": 31.2, "g28": 11.7, "secpe": 45.0, "cfo": 3811.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [600.0, 693.0, 630.0, 786.0, 797.0, 990.0], "q_sales": [5906.0, 6477.0, 7636.0, 8864.0, 8210.0, 9899.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [11.45, 13.96, 14.82, 18.21, 19.0, 18.06], "dii": [11.61, 11.7, 11.13, 7.95, 7.62, 7.91], "prom": [63.01, 61.53, 61.5, 61.5, 61.46, 61.44], "inst3": 0.02, "ret1y": 1.0, "from52": -24.0, "vs200": -10.0, "adtv": 337.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "KPIL", "name": "Kalpataru Projects International Ltd.", "industry": "Construction", "idx": "SC250", "tier": "STRONG", "score": 4, "C": [true, true, true, true, false], "c3basis": "consensus", "mcap": 22641.0, "cmp": 1323.4, "s3": 18.0, "p3": 36.0, "roce": 18.3, "roe": 13.7, "is_fin": false, "de": 0.35, "pe": 19.5, "fpe27": 17.9, "fpe28": 14.7, "peg": 0.9, "pegb": "fwd", "epsc": 19.9, "rev0": 0.9, "rev1": 1.7, "cov": 11, "g27": 17.7, "g28": 24.4, "secpe": 21.7, "cfo": 1534.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [214.0, 237.0, 149.0, 431.0, 312.0, 292.0], "q_sales": [6171.0, 6529.0, 6665.0, 7778.0, 6408.0, 7004.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [11.83, 11.97, 11.73, 10.92, 10.77, 10.75], "dii": [44.81, 44.1, 43.9, 45.12, 44.84, 44.85], "prom": [33.52, 33.57, 33.57, 33.58, 33.58, 33.58], "inst3": -0.03, "ret1y": 4.0, "from52": -11.0, "vs200": 2.0, "adtv": 29.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "NAVINFLUOR", "name": "Navin Fluorine International Ltd.", "industry": "Chemicals", "idx": "SC250", "tier": "MEDIUM", "score": 3, "C": [true, true, true, false, false], "c3basis": "consensus", "mcap": 58587.0, "cmp": 11410.0, "s3": 17.0, "p3": 21.0, "roce": 21.0, "roe": 19.8, "is_fin": false, "de": 0.28, "pe": 63.9, "fpe27": 58.8, "fpe28": 52.3, "peg": 2.04, "pegb": "fwd", "epsc": 28.9, "rev0": 13.5, "rev1": 8.6, "cov": 28, "g27": 47.6, "g28": 12.5, "secpe": 31.7, "cfo": 894.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [117.0, 148.0, 185.0, 213.0, 243.0, 269.0], "q_sales": [725.0, 758.0, 892.0, 938.0, 1045.0, 1191.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [21.55, 22.15, 23.74, 23.78, 23.73, 23.38], "dii": [28.7, 29.57, 28.09, 27.61, 28.46, 28.71], "prom": [28.01, 27.11, 27.11, 27.1, 27.08, 27.07], "inst3": 0.26, "ret1y": 90.0, "from52": -0.0, "vs200": 48.0, "adtv": 163.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "GVT&D", "name": "GE Vernova T&D India Ltd.", "industry": "Capital Goods", "idx": "N200", "tier": "MEDIUM", "score": 3, "C": [true, true, true, false, false], "c3basis": "consensus", "mcap": 108855.0, "cmp": 4275.0, "s3": 31.0, "p3": 490.0, "roce": 77.4, "roe": 57.4, "is_fin": false, "de": 0.01, "pe": 73.4, "fpe27": 66.7, "fpe28": 52.1, "peg": 2.37, "pegb": "fwd", "epsc": 28.1, "rev0": 4.3, "rev1": 3.7, "cov": 15, "g27": 28.1, "g28": 28.1, "secpe": 45.0, "cfo": 1710.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [291.0, 299.0, 291.0, 352.0, 363.0, 431.0], "q_sales": [1330.0, 1538.0, 1701.0, 1637.0, 1836.0, 2027.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [14.49, 16.15, 18.46, 20.39, 22.89, 19.16], "dii": [26.75, 25.2, 23.27, 21.39, 18.46, 22.18], "prom": [51.0, 51.0, 51.0, 51.0, 51.0, 51.0], "inst3": -0.39, "ret1y": 38.0, "from52": -24.0, "vs200": -0.0, "adtv": 394.0, "basis": "standalone", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "BEL", "name": "Bharat Electronics Ltd.", "industry": "Capital Goods", "idx": "N200", "tier": "MEDIUM", "score": 3, "C": [true, true, true, false, false], "c3basis": "consensus", "mcap": 298970.0, "cmp": 409.2, "s3": 16.0, "p3": 27.0, "roce": 36.4, "roe": 27.5, "is_fin": false, "de": 0.0, "pe": 46.7, "fpe27": 43.2, "fpe28": 37.0, "peg": 2.68, "pegb": "fwd", "epsc": 16.1, "rev0": -0.5, "rev1": -0.6, "cov": 21, "g27": 15.5, "g28": 16.7, "secpe": 45.0, "cfo": 1541.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [969.0, 1287.0, 1580.0, 2226.0, 1055.0, 1540.0], "q_sales": [4440.0, 5792.0, 7154.0, 10224.0, 5547.0, 7328.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [18.56, 18.14, 18.51, 19.51, 18.02, 16.99], "dii": [20.6, 20.88, 20.47, 20.0, 21.02, 21.86], "prom": [51.14, 51.14, 51.14, 51.14, 51.14, 51.14], "inst3": -0.13, "ret1y": -2.0, "from52": -14.0, "vs200": -1.0, "adtv": 453.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "EICHERMOT", "name": "Eicher Motors Ltd.", "industry": "Automobile and Auto Components", "idx": "N200", "tier": "MEDIUM", "score": 3, "C": [true, true, true, false, false], "c3basis": "consensus", "mcap": 225404.0, "cmp": 8246.0, "s3": 17.0, "p3": 24.0, "roce": 30.5, "roe": 24.0, "is_fin": false, "de": 0.02, "pe": 37.4, "fpe27": 35.2, "fpe28": 29.9, "peg": 2.1, "pegb": "fwd", "epsc": 16.8, "rev0": 1.3, "rev1": 1.6, "cov": 33, "g27": 15.7, "g28": 17.8, "secpe": 36.6, "cfo": 4805.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [1205.0, 1369.0, 1421.0, 1520.0, 1463.0, 1573.0], "q_sales": [5042.0, 6172.0, 6114.0, 6080.0, 6632.0, 7422.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [25.82, 26.98, 27.01, 26.77, 25.52, 24.03], "dii": [15.67, 14.62, 14.64, 14.73, 15.97, 17.61], "prom": [49.07, 49.06, 49.06, 49.06, 49.03, 49.02], "inst3": -0.01, "ret1y": 20.0, "from52": -1.0, "vs200": 10.0, "adtv": 403.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}, {"sym": "APOLLOHOSP", "name": "Apollo Hospitals Enterprise Ltd.", "industry": "Healthcare", "idx": "N200", "tier": "MEDIUM", "score": 3, "C": [true, true, true, false, false], "c3basis": "consensus", "mcap": 134511.0, "cmp": 9350.0, "s3": 15.0, "p3": 33.0, "roce": 17.4, "roe": 21.5, "is_fin": false, "de": 0.77, "pe": 59.4, "fpe27": 54.1, "fpe28": 42.6, "peg": 2.0, "pegb": "fwd", "epsc": 27.0, "rev0": 0.7, "rev1": 0.7, "cov": 26, "g27": 27.1, "g28": 27.0, "secpe": 53.5, "cfo": 2856.0, "q_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "q_np": [441.0, 494.0, 516.0, 551.0, 610.0, 660.0], "q_sales": [5842.0, 6189.0, 6477.0, 6606.0, 6932.0, 7615.0], "sh_hdr": ["Jun 2025", "Sep 2025", "Dec 2025", "Mar 2026", "Jun 2026", "Sep 2026"], "fii": [43.49, 44.2, 43.54, 42.62, 41.49, 43.19], "dii": [21.34, 21.12, 21.5, 22.76, 23.72, 22.07], "prom": [29.34, 28.02, 28.02, 28.02, 28.02, 28.02], "inst3": 0.22, "ret1y": 24.0, "from52": -1.0, "vs200": 12.0, "adtv": 373.0, "basis": "consolidated", "pxdate": "2026-12-08", "q_last": "Sep 2026"}]</script>
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById('stock-data').textContent);
+
+/* ---------- qualitative research notes (author: this analysis) ---------- */
+const NOTES = {
+ "KARURVYSYA":{sector:"Bank",fit:["12M","35Y"],risk:false,
+  why:["Q2 FY27 PAT +37% YoY (₹788 cr) [W]","FY27e PE ~10.8x; 90 din me FY27/FY28 EPS estimates +6–7% upgrade [Y]","DII stake lagataar badha; GNPA ~0.69%, management ROA >2% bata raha [W]"],
+  risks:["Promoter stake sirf ~1.9%","Rate-hike cycle me deposit cost badhegi → NIM par pressure","Smallcap bank: credit cycle palta to NPA badh sakte hain"],
+  links:[["KVB concall","https://www.sovrenn.com/knowledge/karur-vysya-bank-concall-q2-fy27-results-18-20-credit-growth-guidance-4-nim-outlook-branch-expansion"],["KVB results","https://compoundingai.in/market-news/karurvysya-q2-fy27-results-analysis"]]},
+ "CGCL":{sector:"NBFC (gold, MSME, housing)",fit:["12M","35Y"],risk:true,
+  why:["Gold-loan AUM ~2x YoY; Q2 PAT +77% (₹418 cr) [W]","PEG 0.30; EPS estimates 90 din me +9–10% [Y]","FII 3 qtr lagataar badhe (4.5% → 13.0%); chhota size + tez growth = multibagger jaise lakshan (risk bhi utna hi)"],
+  risks:["Gold-loan GNPA ek quarter me 0.3% → 1.2% [W]","Leverage ~3.8x, cash flow negative (lending me normal); rate hike = funding cost ↑","Gold price tezi se gira to LTV risk; DII stake ghata"],
+  links:[["Capri Q2","https://www.investywise.com/?p=124708"],["Gold GNPA","https://www.multibagg.ai/market-pulse/articles/capri-loans-gold-loan-gnpa-ppt-cmw4nyloz0005xk2r2h9bue8e"]]},
+ "APARINDS":{sector:"Conductors & cables",fit:["12M","35Y"],risk:false,
+  why:["Conductor order book record ₹12,025 cr; cable revenue growth guidance 25% [W]","ROCE ~32%; Q2 PAT +78% [S][W]","FY27 EPS estimate 90 din me +21%; FII stake badha [Y][S]"],
+  risks:["Consensus FY28 EPS ≈ FY27 (−2%) — growth pehle saal me hi","Conductor volume −9%; US exports, metal & freight cost","Promoter stake −2.3pp (Sep-26 qtr); stock 1 saal me +89%"],
+  links:[["Apar concall","https://compoundingai.in/market-news/aparinds-q2-fy27-earnings-call"],["Apar Q2","https://powerpeakdigest.com/apar-industries-q2-fy27-results-profit-growth/"]]},
+ "WELCORP":{sector:"Line pipes",fit:["12M"],risk:false,
+  why:["Order book ~₹50,000 cr — Mar-26 ke ₹25,350 cr se lagbhag double [W]","FII stake 11.4% → 23.1% (3 qtr lagataar) [S]","FY28e PE 20.7x; FY28 EPS estimate 90 din me +8% [Y]"],
+  risks:["3Y profit CAGR (119%) Jun-26 qtr ki ~₹1,044 cr one-off other income se inflated [S]","Stock 1 saal me +159%; promoter stake −2.3pp","Pipe business cyclical; FY27 EPS estimate −2.7%"],
+  links:[["Order book","https://www.multibagg.ai/market-pulse/articles/welspun-corp-order-book-record-ppt-cmwsst55t006b2mmtms7qluob"],["Welspun Q2","https://www.kotakneo.com/news/stocks/welspun-corp-shares-in-focus-after-q2-fy27-2027-results/"]]},
+ "TDPOWERSYS":{sector:"Generators & motors",fit:["12M","35Y"],risk:false,
+  why:["Q2 revenue +85%, PAT +106%; FY27 revenue guidance badhakar ₹2,900–3,000 cr [W]","Order book ₹2,319 cr (74% exports); H1 order inflow +70% [W]","ROCE 34%, debt-free; DII stake 22.2% → 29.2% [S]"],
+  risks:["Sirf 2 analysts — forward estimates kam reliable (quarterly growth proxy use kiya)","PE 65x, P/B ~16x — results miss hue to tez giravat","Promoter stake ~26.5%; FII stake ghata"],
+  links:[["TD Power Q2","https://www.multibagg.ai/market-pulse/articles/td-power-systems-q2-revenue-growth-cmwni5dug00172lktkw4sg7t7"],["Orders","https://www.multibagg.ai/market-pulse/articles/td-power-systems-h1-orders-ppt-cmwdjdvd500dd2dqpzpnafwb5"]]},
+ "EMCURE":{sector:"Pharma",fit:["12M","35Y"],risk:false,
+  why:["FY27 revenue growth guidance mid-teens se >20% kiya [W]","EPS estimates 90 din me +6.4%; PEG 1.28 [Y]","FII aur DII dono stake badha rahe hain [S]"],
+  risks:["Jul-2024 me list hua — track record chhota; promoter 77.8%, free float kam","~59% revenue international — USFDA aur currency risk","Net debt ~₹1,317 cr; stock 1 saal me +55%"],
+  links:[["Emcure guidance","https://www.multibagg.ai/market-pulse/articles/emcure-fy27-growth-outlook-raised-concall-cmw4wgcoc006wu02rcvyonx2h"]]},
+ "LODHA":{sector:"Real estate",fit:["35Y"],risk:false,
+  why:["FY27 pre-sales guidance ₹24,000 cr; H2 me ~₹20,000 cr ke launches [W]","H1 PAT +63%; management ke mutabik 20% profit growth target beat hoga [W]","FY27e PE ~28x vs realty sector median ~41x; FII stake badha [Y][S]"],
+  risks:["Repo 6% — rate hike se housing demand / EMI par pressure","H1 pre-sales sirf +7%; launch guidance ₹25k → ₹23.1k cr trim","DII stake ghata; promoter stake 3 saal me −4.6pp"],
+  links:[["Lodha FY27","https://www.outlookbusiness.com/corporate/lodha-developers-targets-17-pc-pre-sales-growth-in-fy27-at-24000-cr"],["Lodha concall","https://compoundingai.in/market-news/lodha-q2-fy27-earnings-call"]]},
+ "ZENTEC":{sector:"Defence tech (simulators, anti-drone)",fit:["35Y"],risk:true,
+  why:["Q2 revenue +99% (record); order book ₹1,376 cr [W]","Consensus FY27 EPS growth ~80%; estimates upar ja rahe [Y]","DII + FII stake badh raha, debt-free; chhota size + defence tech = multibagger jaise lakshan"],
+  risks:["Working capital days 379 → 543; ROE sirf 10.7% [S]","Govt orders lumpy — TTM profit −14%, quarterly volatility bahut","Trailing PE 80x, P/B 8.7x"],
+  links:[["Zen Q2","https://quartr.com/events/zen-technologies-limited-533339-q2-26-27_F4sOKwXo"],["Order book","https://www.multibagg.ai/market-pulse/articles/zen-technologies-q2-order-book-ppt-cmvxva6ca00282gq6acsfbjpb"]]},
+ "POLYCAB":{sector:"Wires & cables",fit:["35Y"],risk:false,
+  why:["Q2 revenue +53%, PAT +43%; demand infra, data centres, exports se [W]","ROCE 33%, debt-free; FY26 operating cash flow ₹3,811 cr [S]","30 analysts; FY27 EPS estimate +6.6% upgrade [Y]"],
+  risks:["Institutional stake flat (C5 fail)","Copper price risk; management: abhi ke high margins normal honge [W]","52W high se −24%, 200-DMA ke neeche"],
+  links:[["Polycab concall","https://www.sovrenn.com/knowledge/polycab-india-concall-q2-fy27-results-53-revenue-growth-strong-export-data-center-outlook-guidance"]]},
+ "KPIL":{sector:"EPC (T&D, water, oil & gas)",fit:["35Y"],risk:false,
+  why:["Record order book ₹71,846 cr; FY27 inflow guidance ₹35–36k cr [W]","PEG 0.90 — list ka sabse sasta (FY27e PE 17.9x) [Y]","Power capex theme; Q2 PAT +23% [W]"],
+  risks:["EPC: margins patle, working capital bhaari; ROE 13.7%","Institutional stake flat (C5 fail)","Promoter stake 3 saal me −7.5pp; pledge history verify karni hai"],
+  links:[["KPIL Q2","https://powerpeakdigest.com/kalpataru-projects-q2-profit-rise-rs-292-crore/"],["PL note","https://www.plindia.com/?p=45854"]]},
+ "NAVINFLUOR":{sector:"Fluorochemicals / CDMO",fit:["35Y"],risk:false,
+  why:["Q2 PAT +82%; CDMO revenue +78% [W]","Honeywell (Solstice) HFO contract Dec-2032 tak extend [W]","EPS estimate 90 din me +13.5% (28 analysts) [Y]"],
+  risks:["PE ~59x vs sector median ~32x; PEG 2.0 (C4 fail)","Institutional flat (C5 fail); stock 52W high par, 1 saal me +90%","CDMO revenue lumpy; chemical pricing cycle"],
+  links:[["PL note","https://www.plindia.com/pl-research/navin-fluorine-international-nfil-in-q2fy27-result-update-strong-order-visibility-supports-sustained-growth-outlook-accumulate/"]]},
+ "GVT&D":{sector:"Power T&D equipment",fit:["35Y"],risk:false,
+  why:["Q2 order intake +52% (₹2,438 cr); backlog ~₹21,443 cr [W]","ROCE 77%, debt-free [S]","FY27/FY28 EPS estimates 90 din me ~+4% [Y]"],
+  risks:["PE ~67x, PEG 2.4 (C4 fail)","Backlog flat (Mar-26 level); FII+DII flat/down","490% profit CAGR low base (turnaround) se — repeat nahi hoga; promoter 3 saal me −24pp"],
+  links:[["Order inflow","https://www.tndindia.com/ge-vernova-td-india-new-order-inflow-up-52-per-cent-in-q2fy27/amp/"]]},
+ "BEL":{sector:"Defence electronics (PSU)",fit:["35Y"],risk:false,
+  why:["FY27 guidance: revenue 15%+, EBITDA ~28% [W]","ROCE 36%, debt-free [S]","FY27 order inflow guidance ₹50k+ cr (QRSAM sahit) [W]"],
+  risks:["Order book 4 quarter se ghat raha (₹68,717 cr, 1-Oct-26) [W]","Estimates thode kate (−0.5%); PEG 2.7 (C4 fail)","Debtor days 170; inflow saal ke aakhir (Q4) par nirbhar"],
+  links:[["BEL Q2","https://compoundingai.in/market-news/bel-q2-fy27-results-analysis"],["BEL concall","https://compoundingai.in/market-news/bel-q2-fy27-earnings-call"]]},
+ "EICHERMOT":{sector:"2-wheelers / CV",fit:["35Y"],risk:false,
+  why:["Royal Enfield record Q2 volume (+15%) [W]","ROCE 30%, debt-free; operating cash flow ₹4,805 cr [S]","DII stake 14.6% → 17.6%; estimates +1.6% [S][Y]"],
+  risks:["EBITDA margin 24.5% → 23.7% (raw material) [W]","FII stake ghata (C5 fail); PEG 2.1 (C4 fail)","Premium motorcycle segment me competition"],
+  links:[["Eicher Q2","https://www.niftytrader.in/markets/?p=33133"],["RE volumes","https://themachinemaker.com/?p=115792"]]},
+ "APOLLOHOSP":{sector:"Hospitals & pharmacy",fit:["35Y"],risk:false,
+  why:["Q2 PAT +32%; occupancy 73% [W]","Agle 5 saal me ~5,800 naye beds; 470-bed Gurugram FY27 [W]","Consensus EPS CAGR FY26→28 ~27% [Y]"],
+  risks:["PE ~54x, PEG 2.0 (C4 fail)","HealthCo margin guidance 6.5–7% se ~6% par ghataya [W]","List me sabse zyada D/E (0.77); institutional flat; pledge history verify karni hai"],
+  links:[["Apollo Q2","https://www.kotakneo.com/news/stocks/apollo-hospitals-q2-fy27-results-shares-in-focus/"],["Concall","https://quartr.com/events/apollo-hospitals-enterprise-limited-apollohosp-q2-26-27_FYSsnWUP"]]}
+};
+
+const RISKMAP = [
+ ["Rate hike / funding cost",["CGCL","KARURVYSYA","LODHA"]],
+ ["Mehngi valuation (FY27e PE >45x) — results miss par tez giravat",["ZENTEC","TDPOWERSYS","NAVINFLUOR","GVT&D","APOLLOHOSP","BEL"]],
+ ["Pehle hi bahut chal chuke (1Y >75%)",["WELCORP +159%","NAVINFLUOR +90%","APARINDS +89%","TDPOWERSYS +75%"]],
+ ["Commodity (copper, aluminium, steel)",["POLYCAB","APARINDS","WELCORP"]],
+ ["Govt orders lumpy",["ZENTEC","BEL","KPIL"]],
+ ["Asset quality",["CGCL (gold-loan NPA)"]],
+ ["Data kam reliable",["TDPOWERSYS (2 analysts)","EMCURE (chhota listing history)"]]
+];
+const ALSO = [
+ ["CHOLAFIN","5/5","NBFC/financials pehle hi zyada; FY28 estimate thoda kata"],
+ ["MOTILALOFS","5/5","Kamai lumpy (Mar-26 qtr me loss)"],
+ ["GROWW","4/5","Nov-2025 listing — shareholding trend IPO se distorted; FY27 estimate −4%"],
+ ["THANGAMAYL","4/5","FY27 EPS estimate 90 din me −12.5%; stock 52W high se −49%"],
+ ["BSE, MCX, ACUTAAS, RADICO","4/5","Valuation fail (PEG ~1.8–2.0)"],
+ ["RRKABEL, KALYANKJIL","4/5","Institutional stake flat"]
+];
+const SOURCES = [
+ ["Universe","Nifty 200 constituents","https://niftyindices.com/IndexConstituent/ind_nifty200list.csv"],
+ ["Universe","Nifty Smallcap 250 constituents","https://niftyindices.com/IndexConstituent/ind_niftysmallcap250list.csv"],
+ ["Fundamentals","Screener.in company pages (accessed 08-Dec-2026)","https://www.screener.in"],
+ ["Prices/estimates","Yahoo Finance via yfinance (08-Dec-2026)","https://finance.yahoo.com"],
+ ["Market","Marketcalls — Nifty PE","https://www.marketcalls.in/?p=92890"],
+ ["Market","Trendlyne — Nifty November rally","https://trendlyne.com/posts/5972066/nifty-s-november-comeback-are-stocks-cheaper-despite-the-rally"],
+ ["Market","Tapetide — FII/DII Nov-2026","https://tapetide.com/insight/reports/fii-dii-flows/2026-11"],
+ ["Market","Deccan Herald — FPI Nov-2026","https://www.deccanherald.com/business/fpis-make-record-rs-154-lakh-crore-investment-in-indian-equities-in-november-4235203"],
+ ["Market","Motilal Oswal 2QFY27 review","https://investmentguruindia.com/newsdetail/india-strategy-review-2qfy27-earnings-in-full-flight-broad-based-beats-stronger-momentum-by-motilal-oswal-financial-services-ltd651447"],
+ ["Market","Equitybulls — Nifty-500 PAT 2QFY27","https://www.equitybulls.com/news/379546/nifty-500-companies-record-32-profit-growth-2qfy27"],
+ ["Market","RBI policy press release","https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"],
+ ["Market","Deccan Herald — RBI repo 6%","https://www.deccanherald.com/business/rbi-mpc-meeting-live-updtaes-repo-rate-hiked-by-50-bps-to-6-4241534"],
+ ["Market","Smallcap 250 PE tracker","https://craytheon.com/charts/nse-sector-pe/nifty-smallcap-250-pe-ratio/"]
+];
+
+/* ---------- helpers ---------- */
+const NS="http://www.w3.org/2000/svg";
+function s(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function h(tag,attrs,kids){const e=document.createElement(tag);if(attrs)for(const k in attrs){if(k==="text")e.textContent=attrs[k];else if(k==="cls")e.className=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(c=>{if(c==null)return;e.appendChild(typeof c==="string"?document.createTextNode(c):c)});return e;}
+const fmt=(v,d=0)=>v==null?"—":Number(v).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(v,d=1)=>{if(v==null)return "—";const r=Number(Math.abs(v).toFixed(d));return (r===0?"":v>0?"+":"−")+r.toFixed(d);};
+const xf=v=>v==null?"—":Number(v).toFixed(1)+"x";
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const tierVar=t=>t==="STRONG"?"var(--strong)":"var(--medium)";
+DATA.forEach(d=>{
+  const n=NOTES[d.sym]||{};d.note=n;d.fit=n.fit||[];
+  const q=d.q_np; d.qyoy=(q.length>=5&&q[q.length-5]>0)?(q[q.length-1]/q[q.length-5]-1)*100:null;
+  d.inst=d.fii.map((f,i)=>+(f+(d.dii[i]||0)).toFixed(2));
+  d.quality=d.is_fin?d.roe:d.roce;
+});
+
+/* ---------- tooltip ---------- */
+const tip=document.getElementById('tip');
+function showTip(ev,rows,target){
+  tip.textContent="";
+  rows.forEach(r=>{
+    const row=h('div',{cls:'row'});
+    if(r.key){row.appendChild(h('span',{cls:'key',style:'background:'+r.key}));}
+    if(r.v!=null)row.appendChild(h('span',{cls:'tv',text:r.v}));
+    if(r.l)row.appendChild(h('span',{cls:'tl',text:r.l}));
+    tip.appendChild(row);
+  });
+  let x,y;
+  if(ev&&ev.clientX!=null&&ev.type.startsWith('pointer')){x=ev.clientX;y=ev.clientY;}
+  else{const b=target.getBoundingClientRect();x=b.left+b.width/2;y=b.top;}
+  tip.style.opacity=1;
+  const tw=tip.offsetWidth,th=tip.offsetHeight;
+  let lx=x+14,ly=y-th-10;
+  if(lx+tw>innerWidth-8)lx=x-tw-14;
+  if(ly<8)ly=y+16;
+  tip.style.left=lx+'px';tip.style.top=ly+'px';
+}
+function hideTip(){tip.style.opacity=0;}
+function bindTip(el,rowsFn,markEl){
+  el.addEventListener('pointermove',e=>{showTip(e,rowsFn(),el);markEl&&markEl.classList.add('mark-hover');});
+  el.addEventListener('pointerleave',()=>{hideTip();markEl&&markEl.classList.remove('mark-hover');});
+  el.addEventListener('focus',e=>{showTip(e,rowsFn(),el);markEl&&markEl.classList.add('mark-hover');});
+  el.addEventListener('blur',()=>{hideTip();markEl&&markEl.classList.remove('mark-hover');});
+}
+
+/* ---------- state ---------- */
+const state={tier:"ALL",hz:"ALL",sort:"rank"};
+function visible(){
+  return DATA.filter(d=>(state.tier==="ALL"||d.tier===state.tier)&&(state.hz==="ALL"||d.fit.includes(state.hz)));
+}
+function sorted(arr){
+  const a=arr.slice();const by=state.sort;
+  const num=v=>v==null?Infinity:v;
+  if(by==="rank")a.sort((x,y)=>(x.tier===y.tier?0:x.tier==="STRONG"?-1:1)||y.score-x.score||num(x.peg)-num(y.peg));
+  else if(by==="peg")a.sort((x,y)=>num(x.peg)-num(y.peg));
+  else if(by==="fpe27")a.sort((x,y)=>num(x.fpe27)-num(y.fpe27));
+  else if(by==="inst3")a.sort((x,y)=>y.inst3-x.inst3);
+  else if(by==="epsc")a.sort((x,y)=>(y.epsc||0)-(x.epsc||0));
+  else if(by==="mcap")a.sort((x,y)=>y.mcap-x.mcap);
+  return a;
+}
+
+/* ---------- funnel (static) ---------- */
+(function(){
+  const svg=document.getElementById('funnel');
+  const steps=[["Universe (N200 + SC250)",450,"N"],["Price data + ADTV ≥ ₹2 cr",449,"Y"],["Pre-shortlist (C1/C2 + 2 criteria)",240,"S"],["Rules pass: 56 STRONG + 97 MEDIUM",153,""],["Final list (judgment)",15,""]];
+  const L=210,W=270,bh=18,gap=20;
+  steps.forEach((st,i)=>{
+    const y=12+i*(bh+gap);
+    const w=Math.max(3,W*st[1]/450);
+    s('text',{x:L-10,y:y+bh/2+4,'text-anchor':'end',class:'row-t'},svg).textContent=st[0];
+    const p=s('path',{d:`M${L},${y} h${w-4} a4,4 0 0 1 4,4 v${bh-8} a4,4 0 0 1 -4,4 h${-(w-4)} z`,fill:'var(--strong)'},svg);
+    s('text',{x:L+w+8,y:y+bh/2+4,class:'val-t'},svg).textContent=st[1];
+  });
+  s('line',{x1:L,x2:L,y1:6,y2:12+5*(bh+gap)-gap+6,class:'base'},svg);
+})();
+
+/* ---------- scatter ---------- */
+function drawScatter(list){
+  const svg=document.getElementById('scatter');svg.textContent="";
+  const W=860,H=460,m={l:56,r:28,t:16,b:50};
+  const X0=0,X1=65,Y0=0,Y1=75;
+  const px=v=>m.l+(v-X0)/(X1-X0)*(W-m.l-m.r), py=v=>H-m.b-(v-Y0)/(Y1-Y0)*(H-m.t-m.b);
+  for(let v=0;v<=60;v+=10){s('line',{x1:px(v),x2:px(v),y1:m.t,y2:H-m.b,class:'gridl'},svg);s('text',{x:px(v),y:H-m.b+16,'text-anchor':'middle',class:'axis-t'},svg).textContent=v+"%";}
+  for(let v=0;v<=75;v+=15){s('line',{x1:m.l,x2:W-m.r,y1:py(v),y2:py(v),class:v===0?'base':'gridl'},svg);s('text',{x:m.l-8,y:py(v)+4,'text-anchor':'end',class:'axis-t'},svg).textContent=v+"x";}
+  s('line',{x1:m.l,x2:m.l,y1:m.t,y2:H-m.b,class:'base'},svg);
+  s('text',{x:(m.l+W-m.r)/2,y:H-10,'text-anchor':'middle',class:'axis-title'},svg).textContent="Consensus EPS CAGR, FY26 → FY28";
+  const yt=s('text',{x:16,y:(m.t+H-m.b)/2,'text-anchor':'middle',class:'axis-title',transform:`rotate(-90 16 ${(m.t+H-m.b)/2})`},svg);yt.textContent="FY27e PE";
+  // PEG reference lines
+  [[1,"PEG 1x"],[2,"PEG 2x"]].forEach(([k,lab])=>{
+    const xe=Math.min(X1,Y1/k);
+    s('line',{x1:px(0),y1:py(0),x2:px(xe),y2:py(xe*k),class:'refl'},svg);
+    if(k===1)s('text',{x:px(xe)-4,y:py(xe*k)-6,'text-anchor':'end',class:'ref-t'},svg).textContent=lab;
+    else s('text',{x:px(xe)+6,y:py(xe*k)+12,'text-anchor':'start',class:'ref-t'},svg).textContent=lab;
+  });
+  // points
+  const pts=list.filter(d=>d.epsc!=null&&d.fpe27!=null).map(d=>({d,x:px(Math.min(d.epsc,X1)),y:py(Math.min(d.fpe27,Y1))}));
+  const placed=[];const R=5;
+  const overlaps=(b)=>placed.some(p=>!(b.x2<p.x1||b.x1>p.x2||b.y2<p.y1||b.y1>p.y2))||pts.some(p=>p.x>b.x1-R&&p.x<b.x2+R&&p.y>b.y1-R&&p.y<b.y2+R)||b.x1<m.l+2||b.x2>W-m.r||b.y1<m.t||b.y2>H-m.b-2;
+  const g=s('g',{},svg);const gl=s('g',{},svg);
+  pts.sort((a,b)=>a.x-b.x).forEach(p=>{
+    const lab=p.d.sym, tw=lab.length*6.6, th=11;
+    const cand=[[9,4,'start'],[-9,4,'end'],[0,-10,'middle'],[0,17,'middle'],[8,-8,'start'],[-8,-8,'end'],[8,15,'start'],[-8,15,'end']];
+    let chosen=null;
+    for(const c of cand){
+      const ax=p.x+c[0], ay=p.y+c[1];
+      const x1=c[2]==='start'?ax:c[2]==='end'?ax-tw:ax-tw/2;
+      const b={x1:x1-1,x2:x1+tw+1,y1:ay-th+1,y2:ay+2};
+      // ignore own point when testing
+      const self=pts.indexOf(p);const saved=pts.splice(self,1);
+      const ok=!overlaps(b);pts.splice(self,0,saved[0]);
+      if(ok){chosen={ax,ay,anchor:c[2],b};break;}
+    }
+    if(!chosen){chosen={ax:p.x+9,ay:p.y+4,anchor:'start',b:{x1:p.x+8,x2:p.x+9+tw,y1:p.y-7,y2:p.y+6}};}
+    placed.push(chosen.b);
+    s('text',{x:chosen.ax,y:chosen.ay,'text-anchor':chosen.anchor,class:'pt-label'},gl).textContent=lab;
+  });
+  pts.forEach(p=>{
+    const c=s('circle',{cx:p.x,cy:p.y,r:R,fill:tierVar(p.d.tier),stroke:'var(--surface)','stroke-width':2},g);
+    const hit=s('circle',{cx:p.x,cy:p.y,r:13,class:'hit',tabindex:0,role:'img','aria-label':`${p.d.sym}: FY27e PE ${p.d.fpe27}x, EPS CAGR ${p.d.epsc}%, PEG ${p.d.peg}`},g);
+    bindTip(hit,()=>[{v:p.d.sym,l:p.d.tier,key:tierVar(p.d.tier)},{v:xf(p.d.fpe27),l:"FY27e PE"},{v:Number(p.d.epsc).toFixed(1)+"%",l:"EPS CAGR FY26→28"},{v:fmt(p.d.peg,2),l:"PEG"},{v:String(p.d.cov),l:"analysts"}],c);
+  });
+}
+
+/* ---------- institutional bars ---------- */
+function drawInst(list){
+  const svg=document.getElementById('instbars');svg.textContent="";
+  const arr=list.slice().sort((a,b)=>b.inst3-a.inst3);
+  const W=520,L=104,R=44,rowH=26,top=8;
+  const H=Math.max(80,top+arr.length*rowH+22);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const D0=-2,D1=8;const px=v=>L+(v-D0)/(D1-D0)*(W-L-R);
+  for(let v=-2;v<=8;v+=2){s('line',{x1:px(v),x2:px(v),y1:top-4,y2:top+arr.length*rowH,class:v===0?'base':'gridl'},svg);s('text',{x:px(v),y:top+arr.length*rowH+14,'text-anchor':'middle',class:'axis-t'},svg).textContent=(v>0?"+":"")+v+"pp";}
+  arr.forEach((d,i)=>{
+    const y=top+i*rowH+5, bh=14, v=d.inst3, x0=px(0), x1=px(v);
+    s('text',{x:L-8,y:y+bh/2+4,'text-anchor':'end',class:'row-t'},svg).textContent=d.sym;
+    const w=Math.abs(x1-x0); const col=v>=0?'var(--pos)':'var(--neg)';
+    let path;
+    if(w<5){path=s('rect',{x:Math.min(x0,x1),y,width:Math.max(w,1.5),height:bh,fill:col},svg);}
+    else if(v>=0){path=s('path',{d:`M${x0},${y} h${w-4} a4,4 0 0 1 4,4 v${bh-8} a4,4 0 0 1 -4,4 h${-(w-4)} z`,fill:col},svg);}
+    else{path=s('path',{d:`M${x0},${y} h${-(w-4)} a4,4 0 0 0 -4,4 v${bh-8} a4,4 0 0 0 4,4 h${w-4} z`,fill:col},svg);}
+    const tx=v>=0?Math.max(x1,x0)+6:Math.min(x1,x0)-6;
+    s('text',{x:tx,y:y+bh/2+4,'text-anchor':v>=0?'start':'end',class:'val-t'},svg).textContent=sgn(v,1);
+    const hit=s('rect',{x:L-100,y:y-5,width:W-L+100,height:rowH,class:'hit',tabindex:0,role:'img','aria-label':`${d.sym}: FII+DII ${sgn(v,2)} pp`},svg);
+    bindTip(hit,()=>[{v:sgn(v,2)+" pp",l:d.sym+" · FII+DII, 3 qtr"},{v:d.fii.slice(-4).map(x=>x.toFixed(1)).join(" → "),l:"FII %"},{v:d.dii.slice(-4).map(x=>x.toFixed(1)).join(" → "),l:"DII %"},{l:d.sh_hdr.slice(-4)[0]+" → "+d.sh_hdr.slice(-1)[0]}],path);
+  });
+}
+
+/* ---------- scorecard ---------- */
+function drawScore(list){
+  const tb=document.querySelector('#scoreTbl tbody');tb.textContent="";
+  list.forEach(d=>{
+    const tr=h('tr');
+    tr.appendChild(h('td',{},[h('b',{text:d.sym})]));
+    d.C.forEach((ok,i)=>{
+      const lab=["Growth","Quality","Forward","Valuation","Institutions"][i];
+      const extra=(i===2&&d.c3basis!=="consensus")?" (quarterly proxy)":"";
+      tr.appendChild(h('td',{},[h('span',{cls:'cell '+(ok?'ok':'no'),'aria-label':`${lab}: ${ok?'pass':'fail'}${extra}`,title:`${lab}: ${ok?'pass':'fail'}${extra}`,text:ok?'✓':'✕'})]));
+    });
+    tr.appendChild(h('td',{text:d.score+"/5"}));
+    tr.appendChild(h('td',{},[h('span',{cls:'tierb'},[h('i',{cls:'sw '+(d.tier==="STRONG"?'dot-strong':'dot-medium')}),d.tier])]));
+    tb.appendChild(tr);
+  });
+}
+
+/* ---------- mini charts ---------- */
+function miniCols(d){
+  const W=150,H=46,n=d.q_np.length,gap=4,bw=Math.min(18,(W-gap*(n-1))/n);
+  const max=Math.max(...d.q_np.map(v=>Math.abs(v)),1);
+  const svg=s('svg',{viewBox:`0 0 ${W} ${H+14}`,width:'100%',role:'img','aria-label':`${d.sym} quarterly net profit`});
+  const base=H;
+  d.q_np.forEach((v,i)=>{
+    const hgt=Math.max(1.5,Math.abs(v)/max*(H-4));const x=i*(bw+gap);const y=base-hgt;
+    const last=i===n-1;
+    const r=Math.min(3,hgt/2);
+    const p=s('path',{d:`M${x},${base} v${-(hgt-r)} a${r},${r} 0 0 1 ${r},${-r} h${bw-2*r} a${r},${r} 0 0 1 ${r},${r} v${hgt-r} z`,fill:last?'var(--strong)':'var(--muted-mark)'},svg);
+    const hit=s('rect',{x:x-gap/2,y:0,width:bw+gap,height:H+14,class:'hit',tabindex:0,role:'img','aria-label':`${d.q_hdr[i]}: ₹${fmt(v)} cr`},svg);
+    bindTip(hit,()=>[{v:"₹"+fmt(v)+" cr",l:d.q_hdr[i]+" · net profit"}],p);
+  });
+  s('line',{x1:0,x2:n*(bw+gap)-gap,y1:base,y2:base,class:'base'},svg);
+  s('text',{x:0,y:H+12,class:'axis-t'},svg).textContent=d.q_hdr[0].replace(" 20","'");
+  s('text',{x:n*(bw+gap)-gap,y:H+12,'text-anchor':'end',class:'axis-t'},svg).textContent=d.q_hdr[n-1].replace(" 20","'");
+  return svg;
+}
+function miniLine(d){
+  const W=150,H=46,v=d.inst,n=v.length;
+  const lo=Math.min(...v),hi=Math.max(...v),pad=Math.max(0.6,(hi-lo)*0.15);
+  const y0=lo-pad,y1=hi+pad;
+  const px=i=>4+i*(W-12)/(n-1),py=x=>4+(1-(x-y0)/(y1-y0))*(H-8);
+  const svg=s('svg',{viewBox:`0 0 ${W} ${H+14}`,width:'100%',role:'img','aria-label':`${d.sym} FII plus DII stake trend`});
+  s('line',{x1:0,x2:W,y1:H,y2:H,class:'base'},svg);
+  const pts=v.map((x,i)=>`${px(i)},${py(x)}`).join(" ");
+  s('polyline',{points:pts,fill:'none',stroke:'var(--strong)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  s('circle',{cx:px(n-1),cy:py(v[n-1]),r:4,fill:'var(--strong)',stroke:'var(--surface)','stroke-width':2},svg);
+  v.forEach((x,i)=>{
+    const hit=s('rect',{x:px(i)-(W/n)/2,y:0,width:W/n,height:H+14,class:'hit',tabindex:0,role:'img','aria-label':`${d.sh_hdr[i]}: ${x.toFixed(2)}%`},svg);
+    bindTip(hit,()=>[{v:x.toFixed(2)+"%",l:d.sh_hdr[i]+" · FII+DII",key:'var(--strong)'},{v:d.fii[i].toFixed(2)+"%",l:"FII"},{v:d.dii[i].toFixed(2)+"%",l:"DII"}]);
+  });
+  s('text',{x:0,y:H+12,class:'axis-t'},svg).textContent=d.sh_hdr[0].replace(" 20","'");
+  s('text',{x:W,y:H+12,'text-anchor':'end',class:'axis-t'},svg).textContent=d.sh_hdr[n-1].replace(" 20","'");
+  return svg;
+}
+
+/* ---------- cards ---------- */
+function drawCards(list){
+  const box=document.getElementById('cards');box.textContent="";
+  list.forEach(d=>{
+    const n=d.note;
+    const c=h('article',{cls:'scard','aria-label':d.sym});
+    const hzs=h('div',{style:'display:flex;gap:6px;flex-wrap:wrap;margin-top:6px'});
+    if(d.fit.includes("12M"))hzs.appendChild(h('span',{cls:'hz',text:'12 mahine'}));
+    if(d.fit.includes("35Y"))hzs.appendChild(h('span',{cls:'hz',text:'3–5 saal'}));
+    if(n.risk)hzs.appendChild(h('span',{cls:'hz risk',text:'⚠ high risk'}));
+    c.appendChild(h('div',{cls:'hd'},[
+      h('div',{},[h('div',{cls:'tk',text:d.sym}),h('div',{cls:'nm',text:d.name+" · "+(n.sector||d.industry)+" · "+(d.idx==="N200"?"Nifty 200":"Smallcap 250")}),hzs]),
+      h('span',{cls:'tierb',style:'white-space:nowrap'},[h('i',{cls:'sw '+(d.tier==="STRONG"?'dot-strong':'dot-medium')}),d.tier+" · "+d.score+"/5"])
+    ]));
+    const kv=h('div',{cls:'kv'});
+    const add=(k,v)=>kv.appendChild(h('div',{},[h('span',{cls:'k',text:k}),h('span',{cls:'v',text:v})]));
+    add("MCap (₹ cr)",fmt(d.mcap));add("CMP (₹)",fmt(d.cmp,1));add("FY27e PE / PEG",xf(d.fpe27)+" / "+fmt(d.peg,2));
+    add("3Y Sales / Profit",d.s3+"% / "+d.p3+"%");add(d.is_fin?"ROE":"ROCE",fmt(d.quality,1)+"%");add("D/E",d.is_fin?"N/A (lender)":fmt(d.de,2));
+    c.appendChild(kv);
+    const last=d.q_np[d.q_np.length-1];
+    c.appendChild(h('div',{cls:'minis'},[
+      h('div',{cls:'mini'},[h('div',{cls:'mt',text:'Net profit / qtr (₹ cr)'}),h('div',{cls:'mv',text:`${d.q_hdr[d.q_hdr.length-1]}: ₹${fmt(last)} cr · YoY ${sgn(d.qyoy,0)}%`}),miniCols(d)]),
+      h('div',{cls:'mini'},[h('div',{cls:'mt',text:'FII + DII stake (%)'}),h('div',{cls:'mv',text:`${d.inst[d.inst.length-1].toFixed(1)}% · 3 qtr ${sgn(d.inst3,1)} pp`}),miniLine(d)])
+    ]));
+    const lists=h('div',{cls:'lists'});
+    const ol1=h('ol');(n.why||[]).forEach(t=>ol1.appendChild(h('li',{text:t})));
+    const ol2=h('ol');(n.risks||[]).forEach(t=>ol2.appendChild(h('li',{text:t})));
+    lists.appendChild(h('div',{cls:'why'},[h('h4',{text:'Kyun chuna'}),ol1]));
+    lists.appendChild(h('div',{cls:'risk'},[h('h4',{text:'Risks'}),ol2]));
+    c.appendChild(lists);
+    const ft=h('div',{cls:'cfoot'});
+    ft.appendChild(document.createTextNode(`[S] Screener (${d.basis}, ${d.q_last} qtr) · [Y] Yahoo ${d.pxdate}, ${d.cov} analysts${d.c3basis!=="consensus"?" (C3 = quarterly proxy)":""} · [W] `));
+    (n.links||[]).forEach(([t,u])=>ft.appendChild(h('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t})));
+    c.appendChild(ft);
+    box.appendChild(c);
+  });
+}
+
+/* ---------- master table ---------- */
+const COLS=[
+ ["Stock",d=>d.sym,"l",d=>d.sym],["Tier",d=>d.tier,"l"],["Score",d=>d.score],["Sector",d=>d.note.sector||d.industry,"l"],
+ ["MCap ₹cr",d=>d.mcap,"",d=>fmt(d.mcap)],["CMP ₹",d=>d.cmp,"",d=>fmt(d.cmp,1)],
+ ["3Y Sales",d=>d.s3,"",d=>d.s3+"%"],["3Y Profit",d=>d.p3,"",d=>d.p3+"%"],
+ ["ROCE/ROE",d=>d.quality,"",d=>fmt(d.quality,1)+"%"+(d.is_fin?" (ROE)":"")],["D/E",d=>d.is_fin?null:d.de,"",d=>d.is_fin?"N/A":fmt(d.de,2)],
+ ["FY27e PE",d=>d.fpe27,"",d=>xf(d.fpe27)],["FY28e PE",d=>d.fpe28,"",d=>xf(d.fpe28)],
+ ["PEG",d=>d.peg,"",d=>fmt(d.peg,2)],["Sector PE",d=>d.secpe,"",d=>xf(d.secpe)],["EPS CAGR 26→28",d=>d.epsc,"",d=>d.epsc==null?"—":Number(d.epsc).toFixed(1)+"%"],
+ ["FY27 est Δ90d",d=>d.rev0,"",d=>sgn(d.rev0)+"%","rev"],["FY28 est Δ90d",d=>d.rev1,"",d=>sgn(d.rev1)+"%","rev"],["Analysts",d=>d.cov],
+ ["FII+DII Δ3Q",d=>d.inst3,"",d=>sgn(d.inst3,2)+"pp","rev"],["Latest qtr PAT YoY",d=>d.qyoy,"",d=>sgn(d.qyoy,0)+"%","rev"],
+ ["1Y return",d=>d.ret1y,"",d=>sgn(d.ret1y,0)+"%","rev"],["vs 52W high",d=>d.from52,"",d=>sgn(d.from52,0)+"%"],["ADTV ₹cr",d=>d.adtv,"",d=>fmt(d.adtv)]
+];
+let mSort={i:null,dir:1};
+function drawMaster(list){
+  const t=document.getElementById('master');const th=t.querySelector('thead'),tb=t.querySelector('tbody');
+  th.textContent="";tb.textContent="";
+  const tr=h('tr');
+  COLS.forEach((c,i)=>{
+    const b=h('button',{cls:'th-btn',type:'button',text:c[0]});
+    if(mSort.i===i)b.setAttribute('aria-sort',mSort.dir>0?'ascending':'descending');else b.setAttribute('aria-sort','none');
+    b.addEventListener('click',()=>{mSort={i,dir:mSort.i===i?-mSort.dir:(c[2]==="l"?1:-1)};drawMaster(visibleSorted());});
+    tr.appendChild(h('th',{cls:c[2]||'',scope:'col'},[b]));
+  });
+  th.appendChild(tr);
+  let rows=list.slice();
+  if(mSort.i!=null){const g=COLS[mSort.i][1];rows.sort((a,b)=>{const x=g(a),y=g(b);if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*mSort.dir;});}
+  rows.forEach(d=>{
+    const r=h('tr');
+    COLS.forEach(c=>{
+      const raw=c[1](d);const txt=c[3]?c[3](d):(raw==null?"—":String(raw));
+      let cls=c[2]||'';if(c[4]==="rev"&&raw!=null){cls+=raw<0?' neg':raw>0?' posv':'';}
+      const td=h('td',{cls});
+      if(c[0]==="Tier"){td.appendChild(h('span',{cls:'tierb'},[h('i',{cls:'sw '+(d.tier==="STRONG"?'dot-strong':'dot-medium')}),d.tier]));}
+      else if(c[0]==="Stock"){td.appendChild(h('b',{text:txt}));}
+      else td.textContent=txt;
+      r.appendChild(td);
+    });
+    tb.appendChild(r);
+  });
+}
+
+/* ---------- static lists ---------- */
+(function(){
+  const rt=document.getElementById('riskTbl');
+  RISKMAP.forEach(([k,arr])=>{const chips=h('div',{cls:'chips'});arr.forEach(a=>chips.appendChild(h('span',{cls:'chip',text:a})));rt.appendChild(h('tr',{},[h('td',{text:k}),h('td',{},[chips])]));});
+  const at=document.getElementById('alsoTbl');
+  ALSO.forEach(([a,b,c])=>at.appendChild(h('tr',{},[h('td',{},[h('b',{text:a})]),h('td',{text:b}),h('td',{text:c})])));
+  const sl=document.getElementById('srcList');
+  SOURCES.forEach(([cat,t,u])=>sl.appendChild(h('p',{},[h('span',{cls:'small',text:cat+": "}),h('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t})])));
+  const seen=new Set();
+  DATA.forEach(d=>(d.note.links||[]).forEach(([t,u])=>{if(seen.has(u))return;seen.add(u);sl.appendChild(h('p',{},[h('span',{cls:'small',text:d.sym+": "}),h('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t})]));}));
+})();
+
+/* ---------- render ---------- */
+function visibleSorted(){return sorted(visible());}
+function render(){
+  const list=visibleSorted();
+  document.getElementById('fCount').textContent=`${list.length} / ${DATA.length} stocks dikh rahe hain`;
+  drawScatter(list);drawInst(list);drawScore(list);drawCards(list);drawMaster(list);
+}
+function segBind(id,key){
+  const seg=document.getElementById(id);
+  seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    state[key]=b.dataset.v;render();
+  }));
+}
+segBind('fTier','tier');segBind('fHz','hz');
+document.getElementById('fSort').addEventListener('change',e=>{state.sort=e.target.value;mSort={i:null,dir:1};render();});
+
+/* theme toggle: Auto → Light → Dark */
+const tb=document.getElementById('themeBtn');const modes=["auto","light","dark"];let mi=0;
+tb.addEventListener('click',()=>{mi=(mi+1)%3;const m=modes[mi];if(m==="auto")document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',m);tb.textContent="Theme: "+(m==="auto"?"Auto":m==="light"?"Light":"Dark");});
+
+render();
+})();
+</script>
+</body>
+</html>
