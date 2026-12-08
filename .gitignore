@@ -1,7 +1,7 @@
-.cache/
-.venv/
+/.cache/
+/.venv/
 __pycache__/
 *.pyc
-logs/
-reports/
+/logs/
+/reports/
 *.zip
