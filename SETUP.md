@@ -75,7 +75,7 @@ Har trading weekday (Mon–Fri) 7 PM IST ke baad GitHub ka server scan chalayega
 - `CAPITAL` aur `RISK` badlein → Commit.
 
 **Sirf hafte me ek baar (Friday) chahiye:**
-- Usi file me `cron: "30 13 * * 1-5"` ko `cron: "30 13 * * 5"` kar dein.
+- Usi file me `cron: "37 13 * * 1-5"` ko `cron: "37 13 * * 5"` kar dein.
 
 **Fail ho jaye to:**
 - GitHub aapko email bhejega.

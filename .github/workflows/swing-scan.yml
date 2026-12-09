@@ -2,8 +2,8 @@ name: Swing scan
 
 on:
   schedule:
-    # Mon-Fri at 13:30 UTC (19:00 IST, after NSE close settles at 15:45 IST)
-    - cron: "30 13 * * 1-5"
+    # Mon-Fri at 13:37 UTC (19:07 IST; off-peak minute avoids :00/:30 GitHub cron congestion)
+    - cron: "37 13 * * 1-5"
   workflow_dispatch:
     inputs:
       capital:
