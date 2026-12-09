@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-09",
+  "file": "reports/swing_2026-12-09.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "SANSERA",
+    "setup": "Breakout",
+    "score": 98
+   },
+   {
+    "symbol": "MAHABANK",
+    "setup": "Breakout",
+    "score": 94
+   },
+   {
+    "symbol": "PVRINOX",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 94
+   },
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 92
+   },
+   {
+    "symbol": "MOTILALOFS",
+    "setup": "Breakout",
+    "score": 91
+   }
+  ]
+ },
+ {
   "asof": "2026-12-08",
   "file": "reports/swing_2026-12-08.html",
   "regime": "Bullish",
