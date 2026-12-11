@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-10",
+  "file": "reports/swing_2026-12-10.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "PVRINOX",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 94
+   },
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Trend continuation",
+    "score": 93
+   },
+   {
+    "symbol": "WELSPUNLIV",
+    "setup": "Trend continuation",
+    "score": 92
+   },
+   {
+    "symbol": "ANANDRATHI",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 90
+   },
+   {
+    "symbol": "MCX",
+    "setup": "Trend continuation",
+    "score": 90
+   }
+  ]
+ },
+ {
   "asof": "2026-12-09",
   "file": "reports/swing_2026-12-09.html",
   "regime": "Bullish",
