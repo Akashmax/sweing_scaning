@@ -338,7 +338,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 
 // ---------------------------------------------------------------- header + regime
 const D = DATA, C = D.config, RG = D.regime;
-$('#title').textContent = `Swing Scanner · Top ${C.top_n} · ${dlong(D.asof)}`;
+$('#title').textContent = `${D.title_prefix || 'Swing Scanner'} · Top ${C.top_n} · ${dlong(D.asof)}`;
 $('#subtitle').textContent = `Data: ${dlong(D.asof)} ka closing candle (Yahoo Finance daily OHLCV; delivery: NSE bhavcopy) · Universe: ${D.universe} (${D.counts.with_data} stocks) · Report bana: ${D.generated}`;
 $('#disc').append(h('b', {text: 'Disclaimer: '}), D.disclaimer + ' Levels ek rule-based plan hain, guaranteed outcome nahi. Har trade me SL zaroori hai; position size apne risk ke hisaab se rakhein.');
 $('#foot').textContent = D.disclaimer;
@@ -501,7 +501,8 @@ function candleChart(host, p) {
 
 // ---------------------------------------------------------------- pick cards
 const COMP = [['sc_mom', 'Momentum 6M/12M', C.w_mom], ['sc_rs', 'RS 3M vs Nifty', C.w_rs], ['sc_trend', 'Trend', C.w_trend],
-  ['sc_setup', 'Setup', C.w_setup], ['sc_vol', 'Volume', C.w_volume]];
+  ['sc_setup', 'Setup', C.w_setup], ['sc_vol', 'Volume', C.w_volume], ['sc_sec', 'Sector strength', C.w_sector || 0]]
+  .filter(([, , mx]) => mx > 0);
 D.picks.forEach(p => {
   const pl = p.plan, sz = p.size, ex = p.extras, ind = p.ind;
   const chartHost = h('div', {class: 'chart-host'});
@@ -671,18 +672,24 @@ if (!BT) {
 // ---------------------------------------------------------------- method
 const M = [
   ['Universe & liquidity', [`Index: ${D.universe}; price ≥ ₹${C.min_price}; 20-din avg traded value ≥ ₹${C.min_adtv_cr} cr; kam se kam ${C.min_bars} sessions ka data.`,
-    `Hard filters: close > EMA200 aur EMA50 > EMA200; RSI ≤ ${C.max_rsi}; ATR% ${C.min_atr_pct}–${C.max_atr_pct}; EMA20 se ≤ ${C.max_ext_atr} ATR extension.`,
+    `Hard filters: close > EMA200 aur EMA50 > EMA200; RSI ≤ ${C.max_rsi}; ATR% ${C.min_atr_pct}–${C.max_atr_pct}; EMA20 se ≤ ${C.max_ext_atr} ATR extension.`
+      + (C.min_sector_pct > 0 ? ` Sector top ${fx((1 - C.min_sector_pct) * 100, 0)}%;` : '')
+      + (C.min_rs_pct > 0 ? ` RS 3M top ${fx((1 - C.min_rs_pct) * 100, 0)}%;` : '')
+      + (C.min_room_r != null ? ` overhead resistance ≥ ${C.min_room_r}R door.` : ''),
     'Aaj ka candle 3:45 PM IST ke baad hi final maana jaata hai; usse pehle chalane par pichhle din ka close use hota hai.']],
-  ['Setups', [`Breakout: close > pichhle ${C.breakout_lookback}-din high, volume ≥ ${C.breakout_vol_mult}x, candle upper 40% me close, level se ≤ ${C.breakout_max_ext * 100}% upar. Bonus: ${C.breakout_long_lookback}-din high, volume ≥ 2x.`,
+  ['Setups', [`Breakout: close > pichhle ${C.breakout_lookback}-din high, volume ≥ ${C.breakout_vol_mult}x, candle upper 40% me close, level se ≤ ${C.breakout_max_ext * 100}% upar, EMA20 se ≤ ${C.breakout_max_atr_ext ?? C.max_ext_atr} ATR, day ≤ ${fx((C.breakout_max_chg_pct ?? 0.06) * 100, 0)}%, gap ≤ ${fx((C.breakout_max_gap_pct ?? 0.03) * 100, 0)}%, BB width ≤ ${fx((C.breakout_max_bbw_pct ?? 0.6) * 100, 0)}th pct.`,
     `Squeeze (VCP/NR7): Bollinger bandwidth 6-mahine ke lowest ${C.squeeze_pctile * 100}% me, 52W high se ≤ ${C.squeeze_near_high * 100}% neeche, close > EMA20 > EMA50.`,
-    `Pullback: EMA20 > EMA50 > EMA200, pichhle 3 din me EMA20 touch, green candle EMA20 ke upar close, RSI ${C.pullback_rsi_low}–${C.pullback_rsi_high}, 52W high se ≤ ${C.pullback_near_high * 100}%.`,
+    C.allow_pullback !== false
+      ? `Pullback: EMA20 > EMA50 > EMA200, pichhle 3 din me EMA20 touch, green candle EMA20 ke upar close, RSI ${C.pullback_rsi_low}–${C.pullback_rsi_high}, 52W high se ≤ ${C.pullback_near_high * 100}%.`
+      : 'Pullback setup is mode me off hai (high-accuracy filter).',
     'Trend continuation: close > EMA20 > EMA50 aur 20-din high ke 2% ke andar.']],
   ['Score (100)', [`Momentum ${C.w_mom}: 6-mahine return aur 12-mahine return (last 1 mahina chhodkar) ka poore universe me percentile.`,
     `Relative strength ${C.w_rs}: 3-mahine me Nifty ke against return ka percentile.`,
     `Trend ${C.w_trend}: Close > EMA20 > EMA50 > EMA200 (aadha) + EMA50 slope ka percentile (aadha).`,
-    `Setup ${C.w_setup}: breakout 100%, pullback 80%, squeeze 70%, trend continuation 50%.`, `Volume ${C.w_volume}: up/down volume ≥ 1.2x aur OBV apne EMA20 ke upar.`,
+    `Setup ${C.w_setup}: breakout 100%, pullback 80%, squeeze 70%, trend continuation 50%.`,
+    `Volume ${C.w_volume}: up/down volume ≥ 1.2x aur OBV apne EMA20 ke upar.` + (C.w_sector ? ` Sector ${C.w_sector}: sector 1M RS rank percentile.` : ''),
     'Live scan me top 25 par: results 14 din me −10, loss-making −5, high debt −3, delivery ±.',
-    'RSI, MACD, ADX, sector aur resistance ki doori checklist me dikhte hain, par score me nahi — 2023–2026 ke test me inka koi bharosemand edge nahi mila.',
+    'RSI, MACD, ADX checklist me dikhte hain, par score me nahi — 2023–2026 walk-forward tests me inka extra edge nahi mila.',
     `Grade: A ≥ 75, B ≥ 65; pick ke liye score ≥ ${C.min_score}.`]],
   ['Trade plan', [`Trigger = signal candle high + ${C.trigger_atr_buffer} ATR (buy-stop).`,
     `Stop = recent swing low − 0.1 ATR, lekin distance ${C.stop_min_atr}–${C.stop_max_atr} ATR ke beech clip.`,

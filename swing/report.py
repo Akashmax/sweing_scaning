@@ -119,7 +119,7 @@ IND_COLS = ["open", "high", "low", "close", "volume", "chg_pct", "gap_pct", "ema
             "atr", "atr_pct", "bbw_pct", "nr7", "vol_ratio", "ud_ratio", "obv_hi20", "rs20", "rs60",
             "rs20_pct", "rs60_pct", "rs_line_hi", "hh20", "hh55", "hi52", "dist52", "ext_atr", "adtv20",
             "sector_pct", "close_pos"]
-COMP_COLS = ["sc_mom", "sc_rs", "sc_trend", "sc_setup", "sc_vol"]
+COMP_COLS = ["sc_mom", "sc_rs", "sc_trend", "sc_setup", "sc_vol", "sc_sec"]
 PLAN_COLS = ["trigger", "stop", "t1", "t2", "ref", "risk", "risk_pct", "swing_low", "stop_basis", "resistance", "room_r"]
 
 
@@ -154,7 +154,8 @@ def watch_record(row: pd.Series, company: str, cfg: Config) -> dict:
 def write_html(data: dict, path: Path) -> Path:
     html = TEMPLATE.read_text(encoding="utf-8")
     payload = json.dumps(clean(data), ensure_ascii=False).replace("</", "<\\/")
-    html = html.replace("/*__DATA__*/null", payload).replace("__TITLE__", f"Swing Scan · {data['asof']}")
+    title_prefix = data.get("title_prefix", "Swing Scan")
+    html = html.replace("/*__DATA__*/null", payload).replace("__TITLE__", f"{title_prefix} · {data['asof']}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
     return path
@@ -181,8 +182,8 @@ footer{margin-top:24px;font-size:13px;color:var(--ink2)}
 """
 
 
-def write_site(data: dict, site: Path) -> Path:
-    """Static website for phone viewing: index.html (latest), reports/<date>.html, archive.html.
+def write_site(data: dict, site: Path, weekly_data: dict | None = None) -> Path:
+    """Static website for phone viewing: index.html (daily), weekly.html (weekly elite), reports/<date>.html, archive.html.
 
     `history.json` keeps one line per scan date so the archive survives re-runs.
     """
@@ -190,12 +191,32 @@ def write_site(data: dict, site: Path) -> Path:
     (site / "reports").mkdir(parents=True, exist_ok=True)
     name = f"swing_{data['asof']}.html"
     has_research = (site / "research.html").exists()
-    nav = [{"href": "archive.html", "text": "Purani reports"}]
+    has_weekly = weekly_data is not None or (site / "weekly.html").exists()
+
+    if weekly_data is not None:
+        wnav = [{"href": "index.html", "text": "Daily report"}, {"href": "archive.html", "text": "Purani reports"}]
+        if has_research:
+            wnav.append({"href": "research.html", "text": "Long-term research shortlist"})
+        w_payload = {**weekly_data, "title_prefix": "Swing Scanner (Weekly Elite)", "nav": wnav}
+        write_html(w_payload, site / "weekly.html")
+        write_html({**weekly_data, "title_prefix": "Swing Scanner (Weekly Elite)",
+                    "nav": [{"href": "../index.html", "text": "Daily report"},
+                            {"href": "../weekly.html", "text": "Weekly High-Accuracy"},
+                            {"href": "../archive.html", "text": "Purani reports"}]},
+                   site / "reports" / f"weekly_{weekly_data['asof']}.html")
+
+    nav = []
+    if has_weekly:
+        nav.append({"href": "weekly.html", "text": "Weekly High-Accuracy"})
+    nav.append({"href": "archive.html", "text": "Purani reports"})
     if has_research:
         nav.append({"href": "research.html", "text": "Long-term research shortlist"})
     write_html({**data, "nav": nav}, site / "index.html")
-    write_html({**data, "nav": [{"href": "../index.html", "text": "Latest report"},
-                                {"href": "../archive.html", "text": "Purani reports"}]}, site / "reports" / name)
+    rep_nav = [{"href": "../index.html", "text": "Latest daily"}]
+    if has_weekly:
+        rep_nav.append({"href": "../weekly.html", "text": "Weekly High-Accuracy"})
+    rep_nav.append({"href": "../archive.html", "text": "Purani reports"})
+    write_html({**data, "nav": rep_nav}, site / "reports" / name)
 
     hist_path = site / "history.json"
     hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
@@ -216,8 +237,12 @@ def write_site(data: dict, site: Path) -> Path:
             "Koi pick nahi — regime filter" if h.get("regime_block") else "Koi pick nahi")
         rows.append(f'<tr><td class="d"><a href="{esc(h["file"])}">{esc(h["asof"])}</a></td>'
                     f'<td>{esc(h["regime"])}</td><td>{esc(picks)}</td></tr>')
-    nav_html = '<a href="index.html">Latest report</a>' + (
-        ' · <a href="research.html">Long-term research shortlist</a>' if has_research else "")
+    nav_parts = ['<a href="index.html">Latest daily</a>']
+    if has_weekly:
+        nav_parts.append('<a href="weekly.html">Weekly High-Accuracy</a>')
+    if has_research:
+        nav_parts.append('<a href="research.html">Long-term research shortlist</a>')
+    nav_html = " · ".join(nav_parts)
     page = (ARCHIVE_PAGE.replace("__NAV__", nav_html).replace("__ROWS__", "\n".join(rows))
             .replace("__DISCLAIMER__", esc(DISCLAIMER)))
     (site / "archive.html").write_text(page, encoding="utf-8")

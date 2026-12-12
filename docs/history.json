@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-11",
+  "file": "reports/swing_2026-12-11.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 93
+   },
+   {
+    "symbol": "SANSERA",
+    "setup": "Trend continuation",
+    "score": 90
+   },
+   {
+    "symbol": "LAURUSLABS",
+    "setup": "Trend continuation",
+    "score": 88
+   },
+   {
+    "symbol": "SONACOMS",
+    "setup": "Trend continuation",
+    "score": 86
+   },
+   {
+    "symbol": "ETERNAL",
+    "setup": "Trend continuation",
+    "score": 85
+   }
+  ]
+ },
+ {
   "asof": "2026-12-10",
   "file": "reports/swing_2026-12-10.html",
   "regime": "Bullish",

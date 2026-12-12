@@ -198,6 +198,39 @@ class TestSelection(unittest.TestCase):
         self.assertEqual([ranked.loc[i, "symbol"] for i in pick_top(ranked, cfg)], ["A", "C"])
         self.assertEqual([ranked.loc[i, "symbol"] for i in pick_top(ranked, cfg, exclude={"A"})], ["B", "C"])
 
+    def test_breakout_exhaustion_and_weekly_preset(self):
+        from swing.scoring import score_technical
+
+        cfg = Config()
+        wcfg = cfg.weekly_preset()
+        self.assertEqual(wcfg.min_score, 85.0)
+        self.assertEqual(wcfg.top_n, 3)
+        self.assertFalse(wcfg.allow_pullback)
+        self.assertEqual(wcfg.min_sector_pct, 0.50)
+        self.assertEqual(wcfg.min_rs_pct, 0.75)
+        self.assertEqual(wcfg.min_room_r, 1.0)
+
+        base = {
+            "open": [100.0, 100.0], "close": [103.0, 108.0], "hh20": [101.0, 101.0],
+            "ema20": [98.0, 98.0], "ema50": [95.0, 95.0], "ema200": [90.0, 90.0],
+            "vol_ratio": [2.0, 2.0], "close_pos": [0.9, 0.9], "ext_atr": [1.5, 2.8],
+            "chg_pct": [0.03, 0.08], "gap_pct": [0.01, 0.01], "bbw_pct": [0.3, 0.3],
+            "touch_ema20": [False, False], "rsi": [62.0, 62.0], "dist52": [-0.02, -0.02],
+            "mom126_pct": [0.9, 0.9], "mom252_pct": [0.9, 0.9], "rs60_pct": [0.9, 0.9],
+            "slope_pct": [0.9, 0.9], "ud_ratio": [1.5, 1.5], "obv": [2.0, 2.0],
+            "obv_ema20": [1.0, 1.0], "sector_pct": [0.8, 0.8],
+        }
+        sc = score_technical(pd.DataFrame(base), cfg)
+        self.assertEqual(sc["setup"].iloc[0], "breakout")
+        self.assertNotEqual(sc["setup"].iloc[1], "breakout")  # exhausted breakout rejected
+        self.assertLess(sc["score_tech"].iloc[1], sc["score_tech"].iloc[0])
+        self.assertGreater(sc["sc_sec"].iloc[0], 0.0)
+        self.assertEqual(apply_filters(pd.DataFrame({
+            "bars": [300, 300], "close": [200, 200], "adtv20": [50, 50], "ema20": [190, 190],
+            "ema50": [180, 180], "ema200": [150, 150], "atr": [4, 4], "rsi": [60, 60],
+            "atr_pct": [2, 2], "ext_atr": [1, 1], "sector_pct": [0.7, 0.3], "rs60_pct": [0.8, 0.8],
+        }), wcfg).tolist(), ["", "sector < top 50%"])
+
 
 class TestSite(unittest.TestCase):
     def test_site_keeps_archive(self):
@@ -212,15 +245,18 @@ class TestSite(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
             write_site(data("2026-12-04", ["AAA"]), site)
-            write_site(data("2026-12-11", ["BBB", "CCC"]), site)
+            write_site(data("2026-12-11", ["BBB", "CCC"]), site, weekly_data=data("2026-12-11", ["DDD"]))
             write_site(data("2026-12-11", ["BBB"]), site)          # re-run same day replaces, not duplicates
             hist = json.loads((site / "history.json").read_text(encoding="utf-8"))
             self.assertEqual([h["asof"] for h in hist], ["2026-12-11", "2026-12-04"])
             self.assertEqual([p["symbol"] for p in hist[0]["picks"]], ["BBB"])
             self.assertTrue((site / "index.html").exists())
+            self.assertTrue((site / "weekly.html").exists())
             self.assertTrue((site / "reports" / "swing_2026-12-04.html").exists())
+            self.assertTrue((site / "reports" / "weekly_2026-12-11.html").exists())
             archive = (site / "archive.html").read_text(encoding="utf-8")
             self.assertIn("reports/swing_2026-12-04.html", archive)
+            self.assertIn("weekly.html", archive)
             self.assertIn("BBB (Breakout · 80)", archive)
 
 

@@ -8,7 +8,7 @@ if exist ".venv\Scripts\python.exe" (set "PY=.venv\Scripts\python.exe") else (se
 if not exist logs mkdir logs
 
 echo ==== %date% %time% scan start ==== >> logs\scan.log
-"%PY%" swing_scan.py --backtest --site docs --capital %CAPITAL% --risk %RISK% %EXTRA% >> logs\scan.log 2>&1
+"%PY%" swing_scan.py --backtest --site docs --with-weekly --capital %CAPITAL% --risk %RISK% %EXTRA% >> logs\scan.log 2>&1
 if errorlevel 1 (
   echo ==== %date% %time% scan FAILED ==== >> logs\scan.log
   exit /b 1

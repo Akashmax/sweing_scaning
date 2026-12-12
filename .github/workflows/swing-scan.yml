@@ -6,6 +6,15 @@ on:
     - cron: "37 13 * * 1-5"
   workflow_dispatch:
     inputs:
+      mode:
+        description: "Scan mode: both (daily+weekly), daily, or weekly"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - daily
+          - weekly
       capital:
         description: "Trading capital (INR)"
         required: false
@@ -47,6 +56,14 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
+      - name: Cache NSE bhavcopy & universe metadata
+        uses: actions/cache@v6
+        with:
+          path: .cache/bhavcopy
+          key: bhavcopy-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            bhavcopy-${{ runner.os }}-
+
       - name: Install dependencies
         run: pip install -r requirements.txt
 
@@ -55,6 +72,7 @@ jobs:
 
       - name: Run swing scanner and update docs site
         env:
+          INPUT_MODE: ${{ inputs.mode }}
           INPUT_CAPITAL: ${{ inputs.capital }}
           INPUT_RISK: ${{ inputs.risk }}
           INPUT_EXTRA: ${{ inputs.extra }}
@@ -62,7 +80,16 @@ jobs:
           CAP="${INPUT_CAPITAL:-$CAPITAL}"
           RSK="${INPUT_RISK:-$RISK}"
           EXT="${INPUT_EXTRA:-$EXTRA}"
-          python swing_scan.py --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
+          DAY_OF_WEEK="$(TZ=Asia/Kolkata date +%u)"
+          MODE="${INPUT_MODE:-auto}"
+
+          if [ "$MODE" = "weekly" ]; then
+            python swing_scan.py --weekly --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
+          elif [ "$MODE" = "both" ] || [ "$DAY_OF_WEEK" = "5" ] || [ ! -f docs/weekly.html ]; then
+            python swing_scan.py --backtest --site docs --with-weekly --capital "$CAP" --risk "$RSK" $EXT
+          else
+            python swing_scan.py --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
+          fi
 
       - name: Commit and push updated docs
         run: |

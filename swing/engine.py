@@ -34,6 +34,11 @@ def rank_day(day: pd.DataFrame, per_sym: dict[str, pd.DataFrame], res_map: dict[
         plans.append(make_plan(r, f, i, res_map[r["symbol"]], cfg))
     plans = pd.DataFrame(plans, index=sc.index)
     sc = pd.concat([sc, plans], axis=1)
+    if cfg.min_room_r is not None:
+        too_close = sc["room_r"].notna() & (sc["room_r"] < cfg.min_room_r)
+        if too_close.any():
+            reasons.loc[sc.index[too_close]] = f"resistance < {cfg.min_room_r:g}R door"
+            sc = sc[~too_close]
     sc["score"] = sc["score_tech"]
     return sc.sort_values("score", ascending=False), reasons
 

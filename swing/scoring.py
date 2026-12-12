@@ -36,6 +36,12 @@ def apply_filters(df: pd.DataFrame, cfg: Config) -> pd.Series:
         (df["atr_pct"] > cfg.max_atr_pct, f"ATR% > {cfg.max_atr_pct}"),
         (df["ext_atr"] > cfg.max_ext_atr, f"EMA20 se > {cfg.max_ext_atr} ATR upar (stretched)"),
     ]
+    if cfg.min_sector_pct > 0 and "sector_pct" in df.columns:
+        checks.append((df["sector_pct"].fillna(0.0) < cfg.min_sector_pct,
+                       f"sector < top {(1 - cfg.min_sector_pct) * 100:.0f}%"))
+    if cfg.min_rs_pct > 0 and "rs60_pct" in df.columns:
+        checks.append((df["rs60_pct"].fillna(0.0) < cfg.min_rs_pct,
+                       f"RS 3M < top {(1 - cfg.min_rs_pct) * 100:.0f}%"))
     reason = pd.Series("", index=df.index, dtype=object)
     for cond, text in reversed(checks):  # reversed so the earliest check wins
         reason = reason.mask(cond.fillna(True), text)
@@ -50,10 +56,17 @@ def _setups(df: pd.DataFrame, cfg: Config) -> pd.Series:
     """Name of the setup on the signal day (priority: breakout > pullback > squeeze > trend)."""
     c, e20, e50, e200 = df["close"], df["ema20"], df["ema50"], df["ema200"]
     breakout = ((c > df["hh20"]) & (df["vol_ratio"] >= cfg.breakout_vol_mult)
-                & (df["close_pos"] >= 0.6) & (c / df["hh20"] - 1 <= cfg.breakout_max_ext))
-    pullback = ((e20 > e50) & (e50 > e200) & df["touch_ema20"] & (c > e20) & (c > df["open"])
-                & df["rsi"].between(cfg.pullback_rsi_low, cfg.pullback_rsi_high)
-                & (df["dist52"] >= -cfg.pullback_near_high))
+                & (df["close_pos"] >= 0.6) & (c / df["hh20"] - 1 <= cfg.breakout_max_ext)
+                & (df["ext_atr"] <= cfg.breakout_max_atr_ext)
+                & (df["chg_pct"] <= cfg.breakout_max_chg_pct)
+                & (df["gap_pct"] <= cfg.breakout_max_gap_pct)
+                & (df["bbw_pct"].fillna(0.5) <= cfg.breakout_max_bbw_pct))
+    if cfg.allow_pullback:
+        pullback = ((e20 > e50) & (e50 > e200) & df["touch_ema20"] & (c > e20) & (c > df["open"])
+                    & df["rsi"].between(cfg.pullback_rsi_low, cfg.pullback_rsi_high)
+                    & (df["dist52"] >= -cfg.pullback_near_high))
+    else:
+        pullback = pd.Series(False, index=df.index)
     squeeze = ((df["bbw_pct"] <= cfg.squeeze_pctile) & (df["dist52"] >= -cfg.squeeze_near_high)
                & (c > e20) & (e20 > e50))
     trend = (c > e20) & (e20 > e50) & (c >= df["hh20"] * 0.98)
@@ -65,9 +78,9 @@ def score_technical(df: pd.DataFrame, cfg: Config) -> pd.DataFrame:
     """Adds component scores (points, scaled to the config weights) and `score_tech` to a copy of df.
 
     Weights reflect what held up in walk-forward tests (2023-2026): medium-term
-    momentum and relative strength carry the most weight; short-term oscillators
-    (RSI/MACD), ADX and distance to resistance showed no reliable edge, so they
-    are reported in the checklist but not scored.
+    momentum, relative strength and sector leadership carry the core weight;
+    short-term oscillators (RSI/MACD), ADX and distance to resistance are
+    reported in the checklist.
     """
     out = df.copy()
     c, e20, e50, e200 = out["close"], out["ema20"], out["ema50"], out["ema200"]
@@ -80,7 +93,9 @@ def score_technical(df: pd.DataFrame, cfg: Config) -> pd.DataFrame:
     out["sc_setup"] = out["setup"].map(SETUP_POINTS).astype(float) * cfg.w_setup
     vol_pts = (out["ud_ratio"] >= 1.2).astype(float) + (out["obv"] > out["obv_ema20"]).astype(float)
     out["sc_vol"] = vol_pts / 2 * cfg.w_volume
-    out["score_tech"] = out[["sc_mom", "sc_rs", "sc_trend", "sc_setup", "sc_vol"]].sum(axis=1).clip(0, 100)
+    sec_pct = out["sector_pct"].fillna(0.5) if "sector_pct" in out.columns else pd.Series(0.5, index=out.index)
+    out["sc_sec"] = sec_pct * cfg.w_sector
+    out["score_tech"] = out[["sc_mom", "sc_rs", "sc_trend", "sc_setup", "sc_vol", "sc_sec"]].sum(axis=1).clip(0, 100)
     return out
 
 
