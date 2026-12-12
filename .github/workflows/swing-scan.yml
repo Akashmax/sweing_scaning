@@ -2,8 +2,8 @@ name: Swing scan
 
 on:
   schedule:
-    # Mon-Fri at 13:37 UTC (19:07 IST; off-peak minute avoids :00/:30 GitHub cron congestion)
-    - cron: "37 13 * * 1-5"
+    # Mon-Fri at 12:17 UTC (17:47 IST; after NSE close & bhavcopy settle, before US-open cron spike)
+    - cron: "17 12 * * 1-5"
   workflow_dispatch:
     inputs:
       mode:
@@ -85,7 +85,7 @@ jobs:
 
           if [ "$MODE" = "weekly" ]; then
             python swing_scan.py --weekly --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
-          elif [ "$MODE" = "both" ] || [ "$DAY_OF_WEEK" = "5" ] || [ ! -f docs/weekly.html ]; then
+          elif [ "$MODE" = "both" ] || [ "$DAY_OF_WEEK" = "5" ] || [ "$DAY_OF_WEEK" = "6" ] || [ ! -f docs/weekly.html ]; then
             python swing_scan.py --backtest --site docs --with-weekly --capital "$CAP" --risk "$RSK" $EXT
           else
             python swing_scan.py --backtest --site docs --capital "$CAP" --risk "$RSK" $EXT
