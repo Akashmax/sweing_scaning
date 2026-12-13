@@ -1,9 +1,7 @@
 name: Swing scan
 
 on:
-  schedule:
-    # Mon-Fri at 12:17 UTC (17:47 IST; after NSE close & bhavcopy settle, before US-open cron spike)
-    - cron: "17 12 * * 1-5"
+  # Triggered on exact Mon-Fri 19:00 IST schedule via cron-job.org (workflow_dispatch)
   workflow_dispatch:
     inputs:
       mode:
