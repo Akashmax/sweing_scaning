@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-14",
+  "file": "reports/swing_2026-12-14.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Trend continuation",
+    "score": 93
+   },
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 90
+   },
+   {
+    "symbol": "HONASA",
+    "setup": "Pullback to EMA20",
+    "score": 88
+   },
+   {
+    "symbol": "SONACOMS",
+    "setup": "Trend continuation",
+    "score": 87
+   },
+   {
+    "symbol": "RKFORGE",
+    "setup": "Trend continuation",
+    "score": 86
+   }
+  ]
+ },
+ {
   "asof": "2026-12-11",
   "file": "reports/swing_2026-12-11.html",
   "regime": "Bullish",
