@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-16",
+  "file": "reports/swing_2026-12-16.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "ACUTAAS",
+    "setup": "Pullback to EMA20",
+    "score": 94
+   },
+   {
+    "symbol": "RUBICON",
+    "setup": "Trend continuation",
+    "score": 92
+   },
+   {
+    "symbol": "HONASA",
+    "setup": "Pullback to EMA20",
+    "score": 89
+   },
+   {
+    "symbol": "NAVINFLUOR",
+    "setup": "Trend continuation",
+    "score": 89
+   },
+   {
+    "symbol": "RKFORGE",
+    "setup": "Trend continuation",
+    "score": 88
+   }
+  ]
+ },
+ {
   "asof": "2026-12-15",
   "file": "reports/swing_2026-12-15.html",
   "regime": "Bullish",
