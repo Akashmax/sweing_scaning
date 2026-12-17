@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Scanner (Weekly Elite) · 2026-12-17</title>
+<style>
+:root{
+  color-scheme:light;
+  --plane:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --pos:#257de0; --neg:#ec4647;
+  --good:#0aac23; --crit:#dc3c3d; --good-text:#006c10; --crit-text:#b3261e;
+  --muted-mark:#c9c9c9; --wash:rgba(37,125,224,.08); --chip:#f1f1f1;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme:dark;
+    --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --pos:#338ced; --neg:#eb6263;
+    --good-text:#53c556; --crit-text:#ff8a80; --muted-mark:#4a4a4a; --wash:rgba(51,140,237,.12); --chip:#262626;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --plane:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+  --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --pos:#338ced; --neg:#eb6263;
+  --good-text:#53c556; --crit-text:#ff8a80; --muted-mark:#4a4a4a; --wash:rgba(51,140,237,.12); --chip:#262626;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--plane);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+a{color:var(--s1)}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 4px;font-weight:620}
+h3{font-size:15px;margin:0 0 6px;font-weight:620}
+.sub{color:var(--ink2);margin:0}
+.small{font-size:12.5px;color:var(--ink2)}
+.disclaimer{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 14px;margin:14px 0 22px;font-size:13.5px}
+section{margin:30px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;min-width:0}
+.tile .lab{font-size:13px;color:var(--ink2)}
+.tile .val{font-size:23px;font-weight:620;margin:2px 0;font-variant-numeric:tabular-nums}
+.tile .note{font-size:12.5px;color:var(--ink2)}
+.notes{margin:10px 0 0;padding-left:20px;font-size:13.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2>*{min-width:0}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wrap{padding:18px 12px 48px}h1{font-size:23px}}
+.how{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:st}
+.how li{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px 10px 40px;position:relative;font-size:13.5px;counter-increment:st}
+.how li::before{content:counter(st);position:absolute;left:12px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--chip);font-size:12px;font-weight:650;display:flex;align-items:center;justify-content:center}
+
+/* theme switch */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed="true"]{background:var(--wash);font-weight:620}
+button:focus-visible,.th-btn:focus-visible,svg:focus-visible,summary:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+
+/* funnel + bars */
+.funnel{display:flex;flex-direction:column;gap:8px}
+.fstep{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:10px;align-items:end;font-size:13.5px}
+.fbar{height:26px;border-radius:0 4px 4px 0;background:var(--s1);min-width:2px}
+.fwrap{display:flex;flex-direction:column;gap:3px}
+.fnum{font-weight:620;text-align:right;font-variant-numeric:tabular-nums}
+.hbars{display:flex;flex-direction:column;gap:7px;font-size:13px}
+.hb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 40px;gap:8px;align-items:center}
+.hb .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .b{height:12px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.hb .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.t th{background:var(--surface);text-align:right;font-weight:560;color:var(--ink2);font-size:12px;border-bottom:1px solid var(--axis);padding:0}
+table.t th.l,table.t td.l{text-align:left}
+table.t th .th-btn,table.t th .th{display:block;padding:8px 8px}
+.th-btn{all:unset;cursor:pointer;display:block;padding:8px;box-sizing:border-box;width:100%}
+.th-btn[aria-sort]::after{content:" ↕";opacity:.35}
+.th-btn[aria-sort="ascending"]::after{content:" ↑";opacity:1}
+.th-btn[aria-sort="descending"]::after{content:" ↓";opacity:1}
+table.t td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right}
+table.t tr:hover td{background:var(--wash)}
+.neg{color:var(--crit-text)} .posv{color:var(--good-text)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:0 8px;color:var(--ink2);background:var(--surface);white-space:nowrap}
+.chip.setup{color:var(--ink);font-weight:560}
+.grade{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:6px;background:var(--chip);font-weight:700;font-size:12.5px;padding:0 5px}
+
+/* pick cards */
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:18px}
+.phd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.phd .id{display:flex;gap:12px;align-items:center;min-width:0}
+.rank{width:34px;height:34px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.sym{font-size:20px;font-weight:680;letter-spacing:-.01em}
+.co{font-size:12.5px;color:var(--ink2)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.scorebig{font-size:22px;font-weight:680;font-variant-numeric:tabular-nums}
+.scorebig small{font-size:12px;color:var(--ink2);font-weight:500}
+.pbody{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px}
+@media (max-width:980px){.pbody{grid-template-columns:minmax(0,1fr)}}
+.chart-host{width:100%;min-height:200px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}
+.ln{width:16px;height:0;border-top:2px solid;display:inline-block}
+.plan{display:flex;flex-direction:column;gap:12px}
+.levels{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;font-size:13.5px;font-variant-numeric:tabular-nums;align-items:baseline}
+.levels .k{color:var(--ink2)} .levels .v{font-weight:650;text-align:right} .levels .d{color:var(--ink2);font-size:12px;text-align:right}
+.box{border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.box h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:620}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12.5px}
+.kv div{display:flex;flex-direction:column;min-width:0}
+.kv .k{color:var(--ink2);font-size:11.5px}
+.kv .v{font-weight:620;font-size:14px;font-variant-numeric:tabular-nums}
+.meters{display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.mrow{display:grid;grid-template-columns:118px minmax(0,1fr) 54px;gap:8px;align-items:center}
+.meter{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--s1);border-radius:0 4px 4px 0}
+.mrow .n{text-align:right;font-variant-numeric:tabular-nums}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:6px 16px;margin-top:16px;font-size:13px}
+.ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;align-items:start;padding:5px 0;border-bottom:1px solid var(--grid)}
+.ck .ic{width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px}
+.ck .ic.ok{background:rgba(10,172,35,.14);color:var(--good-text)}
+.ck .ic.no{background:rgba(220,60,61,.12);color:var(--crit-text)}
+.ck .ic.na{background:var(--chip);color:var(--ink2)}
+.ck .nm{font-weight:560}
+.ck .dt{color:var(--ink2);font-size:12.5px}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:14px;font-size:13.5px}
+@media (max-width:760px){.lists{grid-template-columns:minmax(0,1fr)}}
+.lists h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2);font-weight:620}
+.lists ul{margin:0;padding-left:18px} .lists li{margin:3px 0}
+.why h4::before,.risk h4::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.why h4::before{background:var(--good)} .risk h4::before{background:var(--crit)}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer;color:var(--ink2)}
+details .tbl-wrap{margin-top:8px;max-height:340px;overflow:auto}
+.empty{padding:20px;text-align:center;color:var(--ink2)}
+
+/* svg */
+svg text{font-family:inherit}
+.axis-t{fill:var(--ink2);font-size:11px;font-variant-numeric:tabular-nums}
+.gridl{stroke:var(--grid);stroke-width:1}
+.base{stroke:var(--axis);stroke-width:1}
+.c-up{fill:var(--pos)} .c-dn{fill:var(--neg)}
+.w-up{stroke:var(--pos);stroke-width:1} .w-dn{stroke:var(--neg);stroke-width:1}
+.ema20{stroke:var(--s3);stroke-width:2;fill:none}
+.ema50{stroke:var(--ink2);stroke-width:2;fill:none;stroke-dasharray:5 4}
+.lvl{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3;opacity:.8}
+.lvl.trg{stroke-dasharray:none}
+.lvl-t{fill:var(--ink);font-size:11px;font-variant-numeric:tabular-nums}
+.lvl-t.mut{fill:var(--ink2)}
+.zone-r{fill:var(--pos);opacity:.13} .zone-k{fill:var(--neg);opacity:.13}
+.volb{fill:var(--muted-mark)} .volb.last{fill:var(--ink2)}
+.v20{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.xh{stroke:var(--ink2);stroke-width:1;stroke-dasharray:2 2;pointer-events:none}
+.eq1{stroke:var(--s1);stroke-width:2;fill:none} .eq2{stroke:var(--s2);stroke-width:2;fill:none}
+.dot1{fill:var(--s1);stroke:var(--surface);stroke-width:2} .dot2{fill:var(--s2);stroke:var(--surface);stroke-width:2}
+.end-t{fill:var(--ink);font-size:11.5px;font-weight:560}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:8px 10px;font-size:12.5px;min-width:170px;font-variant-numeric:tabular-nums}
+.tip .tt{font-weight:650;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r span:first-child{color:var(--ink2)}
+.method ul{margin:6px 0;padding-left:20px} .method li{margin:3px 0;font-size:14px}
+.method code{font-size:12.5px;background:var(--chip);padding:1px 5px;border-radius:4px}
+footer{margin-top:36px;font-size:13px;color:var(--ink2);border-top:1px solid var(--border);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="title">Swing Scanner</h1>
+      <p class="sub" id="subtitle"></p>
+      <nav class="sub" id="nav" aria-label="Site" hidden></nav>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-th="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-th="light" aria-pressed="false">Light</button>
+      <button type="button" data-th="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div class="disclaimer" id="disc"></div>
+
+  <section>
+    <div class="sec-head"><h2>Market regime</h2><span class="small" id="regime-sub"></span></div>
+    <div class="tiles" id="regime-tiles"></div>
+    <ul class="notes" id="regime-notes"></ul>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Kaise use karein</h2><span class="small">Har pick ka plan isi flow par bana hai</span></div>
+    <ol class="how" id="how"></ol>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>Screening funnel</h2><span class="small" id="funnel-sub"></span></div>
+    <div class="grid2">
+      <div class="card"><h3>Universe se picks tak</h3><div class="funnel" id="funnel"></div></div>
+      <div class="card"><h3>Filters me kyun bahar hue</h3><p class="small" style="margin:0 0 10px">Har stock ka pehla fail hua filter</p><div class="hbars" id="reasons"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2 id="picks-h">Top picks — trade plan</h2><span class="small" id="picks-sub"></span></div>
+    <div class="card tbl-wrap" id="plan-table"></div>
+  </section>
+
+  <section id="cards"></section>
+
+  <section>
+    <div class="sec-head"><h2>Watchlist (agle candidates)</h2><span class="small">Score ke hisaab se; header par click karke sort karein</span></div>
+    <div class="card tbl-wrap" id="watch"></div>
+  </section>
+
+  <section id="bt"></section>
+
+  <section class="method">
+    <div class="sec-head"><h2>Method aur parameters</h2><span class="small">Saari settings <code>swing/config.py</code> me hain</span></div>
+    <div class="grid2" id="method"></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script>
+const DATA = {"asof": "2026-12-17", "generated": "17 Dec 2026, 19:01 IST", "universe": "nifty200+smallcap250", "config": {"universe": "nifty200+smallcap250", "price_period": "3y", "min_price": 50.0, "min_adtv_cr": 10.0, "min_bars": 250, "require_uptrend": true, "max_rsi": 78.0, "min_atr_pct": 1.2, "max_atr_pct": 7.0, "max_ext_atr": 3.0, "min_sector_pct": 0.5, "min_rs_pct": 0.75, "min_room_r": 1.0, "breakout_lookback": 20, "breakout_long_lookback": 55, "breakout_vol_mult": 1.5, "breakout_max_ext": 0.03, "breakout_max_atr_ext": 2.2, "breakout_max_chg_pct": 0.06, "breakout_max_gap_pct": 0.03, "breakout_max_bbw_pct": 0.6, "allow_pullback": false, "squeeze_pctile": 0.2, "squeeze_near_high": 0.08, "pullback_rsi_low": 40.0, "pullback_rsi_high": 60.0, "pullback_near_high": 0.15, "trigger_atr_buffer": 0.1, "stop_min_atr": 1.5, "stop_max_atr": 2.5, "t1_r": 2.0, "t1_book_pct": 33.0, "t2_r": null, "trail_ema": 20, "ref_r": 3.0, "entry_valid_days": 2, "time_stop_days": 30, "resistance_lookback": 250, "capital": 500000.0, "risk_pct": 1.0, "max_position_pct": 25.0, "max_per_sector": 2, "max_open_positions": 8, "bullish_only": true, "top_n": 3, "min_score": 85.0, "require_setup": true, "enrich_top": 25, "use_earnings": true, "earnings_window_days": 14, "use_fundamentals": true, "use_delivery": true, "delivery_days": 20, "bt_months": 12, "bt_step_days": 5, "round_trip_cost_pct": 0.25, "w_mom": 35, "w_rs": 15, "w_trend": 18, "w_setup": 15, "w_volume": 7, "w_sector": 10}, "regime": {"date": "2026-12-17", "label": "Bullish", "mult": 1.0, "nifty": 25660.25, "ema20": 25600.6433, "ema50": 24901.125, "ema200": 24334.0753, "nifty_1m": 0.0171, "vix": 14.1625, "breadth50": 49.1071, "breadth200": 46.875, "notes": []}, "counts": {"universe": 450, "with_data": 448, "passed": 11, "with_setup": 11, "eligible": 3}, "reasons": [{"reason": "uptrend nahi (EMA200)", "n": 231}, {"reason": "sector < top 50%", "n": 64}, {"reason": "RS 3M < top 25%", "n": 53}, {"reason": "resistance < 1R door", "n": 47}, {"reason": "price < ₹50", "n": 16}, {"reason": "history < 1 saal", "n": 9}, {"reason": "ADTV < ₹10 cr", "n": 9}, {"reason": "RSI > 78", "n": 5}, {"reason": "EMA20 se > 3.0 ATR upar (stretched)", "n": 3}], "picks": [{"rank": 1, "symbol": "AETHER", "company": "Aether Industries Ltd.", "sector": "Chemicals", "setup": "trend", "setup_label": "Trend continuation", "score": 88.5121, "score_tech": 88.5121, "grade": "A", "comps": {"sc_mom": 34.0891, "sc_rs": 13.6607, "sc_trend": 17.5781, "sc_setup": 7.5, "sc_vol": 7.0, "sc_sec": 8.6842, "adj": 0.0}, "plan": {"trigger": 2003.0587, "stop": 1858.4413, "t1": 2292.2934, "t2": null, "ref": 2436.9107, "risk": 144.6173, "risk_pct": 7.2198, "swing_low": 1865.5, "stop_basis": "swing low", "resistance": null, "room_r": null}, "size": {"qty": 34, "capital_used": 68103.9949, "risk_amount": 4916.9898, "capped": false, "risk_budget": 5000.0}, "ind": {"open": 1932.1, "high": 1996.0, "low": 1925.1, "close": 1993.9, "volume": 285591.0, "chg_pct": 0.0373, "gap_pct": 0.0052, "ema20": 1852.1271, "ema50": 1744.9089, "ema200": 1462.2791, "mom126": 0.693, "mom252": 0.9578, "mom126_pct": 0.9799, "mom252_pct": 0.968, "slope_pct": 0.9531, "ema50_slope": 0.0541, "adx": 28.5934, "pdi": 26.2872, "mdi": 15.5059, "st_up": true, "rsi": 67.4906, "macd": 79.3157, "macd_sig": 75.9894, "macd_hist": 3.3263, "roc20": 0.2105, "atr": 70.5867, "atr_pct": 3.5401, "bbw_pct": 0.746, "nr7": false, "vol_ratio": 0.8022, "ud_ratio": 3.774, "obv_hi20": true, "rs20": 0.1933, "rs60": 0.1241, "rs20_pct": 0.9777, "rs60_pct": 0.9107, "rs_line_hi": false, "hh20": 1994.9, "hh55": 1994.9, "hi52": 1996.0, "dist52": -0.0011, "ext_atr": 2.0085, "adtv20": 66.8057, "sector_pct": 0.8684, "close_pos": 0.9704}, "extras": {"deliv_per": 49.03, "deliv_avg": 42.7065, "deliv_date": "2026-12-17", "earnings_date": null, "earnings_days": null, "earnings_note": "date unavailable", "pe": 106.2846, "eps": 18.76, "de": 0.2603, "roe": 0.1013, "rev_growth": 0.262, "mcap_cr": 26471.2569, "fund_flags": []}, "why": ["Trend continuation: 20-din high ke paas, EMA20 ke upar", "Price momentum: 6 mahine me +69%, 12 mahine (last month chhodkar) +96% — universe ka top 3%", "Relative strength: 3 mahine me Nifty se +12.4% (universe ka top 9%)", "Uptrend: Close > EMA20 > EMA50 > EMA200; EMA50 10 din me +5.4%", "Accumulation: up/down volume 3.8x; OBV 20-din high par", "Upar koi pichhla resistance nahi (52W high zone — 'blue sky')"], "risks": ["EMA20 se 2.0 ATR upar — thoda stretched"], "checks": [{"name": "Price momentum 6M / 12M (skip 1M)", "detail": "6M +69% · 12M +96% · universe percentile 97", "ok": true}, {"name": "Trend alignment (EMA 20/50/200)", "detail": "Close 1,993.90 · EMA20 1,852.13 · EMA50 1,744.91 · EMA200 1,462.28", "ok": true}, {"name": "EMA50 slope (10 din)", "detail": "+5.41%", "ok": true}, {"name": "Supertrend (10, 3)", "detail": "Up", "ok": true}, {"name": "ADX(14) trend strength", "detail": "ADX 29 · +DI 26 / −DI 16", "ok": true}, {"name": "RSI(14) zone", "detail": "67.5 (swing ke liye 50–70 ideal)", "ok": true}, {"name": "MACD (12, 26, 9)", "detail": "MACD 79.32 vs signal 75.99; histogram badh raha", "ok": true}, {"name": "Volume vs 20D avg", "detail": "0.80x (chahiye ≥ 1x)", "ok": false}, {"name": "Up/Down volume (20D)", "detail": "3.77x", "ok": true}, {"name": "OBV", "detail": "EMA20 ke upar; 20-din high", "ok": true}, {"name": "Relative strength 1M vs Nifty", "detail": "+19.3% (percentile 98)", "ok": true}, {"name": "Relative strength 3M vs Nifty", "detail": "+12.4% (percentile 91)", "ok": true}, {"name": "52W high se doori", "detail": "-0.1% (52W high ₹1,996.00)", "ok": true}, {"name": "EMA20 se extension", "detail": "2.0 ATR (≤ 2 theek)", "ok": false}, {"name": "Volatility ATR(14)", "detail": "₹70.59 = 3.5% (1.2–4.5% comfortable)", "ok": true}, {"name": "Bollinger squeeze (info)", "detail": "Bandwidth 6M percentile 75 — squeeze nahi; sirf squeeze setup ke liye zaroori", "ok": null}, {"name": "Sector strength", "detail": "Chemicals — sector rank percentile 87", "ok": true}, {"name": "Pichhla swing high (supply)", "detail": "Upar koi pichhla swing high nahi (blue sky)", "ok": true}, {"name": "Liquidity (ADTV 20D)", "detail": "₹67 cr/din", "ok": true}, {"name": "Results / earnings date", "detail": "Agla date Yahoo data me nahi — NSE/BSE announcements par khud check karein", "ok": null}, {"name": "Delivery % (NSE)", "detail": "49% on 2026-12-17 · 20D avg 43%", "ok": true}, {"name": "Fundamental red flags", "detail": "Koi nahi (loss / high debt check)", "ok": true}], "chart": {"d": ["2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"], "o": [1124.5, 1140.0, 1160.6, 1161.0, 1185.0, 1185.0, 1150.0, 1169.9, 1235.0, 1253.5, 1348.1, 1317.1, 1345.0, 1359.0, 1326.5, 1377.1, 1369.0, 1350.0, 1319.3, 1425.0, 1495.0, 1465.0, 1440.1, 1445.0, 1481.3, 1500.0, 1475.3, 1457.6, 1453.0, 1468.6, 1435.5, 1431.9, 1474.0, 1465.1, 1495.0, 1511.5, 1561.0, 1525.0, 1585.0, 1580.0, 1580.0, 1591.6, 1597.5, 1642.3, 1628.8, 1588.0, 1633.0, 1606.0, 1633.7, 1640.0, 1634.8, 1633.0, 1666.8, 1650.2, 1655.0, 1685.5, 1703.4, 1700.0, 1685.0, 1662.7, 1660.1, 1621.0, 1622.0, 1640.0, 1620.8, 1629.9, 1674.7, 1588.0, 1608.6, 1624.3, 1650.0, 1637.7, 1643.5, 1648.0, 1653.0, 1768.0, 1746.9, 1758.2, 1680.0, 1670.0, 1649.0, 1781.1, 1787.6, 1749.4, 1769.9, 1788.0, 1709.9, 1682.6, 1597.0, 1515.0, 1520.8, 1458.0, 1450.4, 1406.9, 1493.0, 1550.0, 1590.0, 1597.4, 1613.0, 1520.5, 1507.2, 1564.0, 1543.6, 1604.9, 1600.9, 1648.5, 1688.1, 1677.2, 1637.2, 1662.7, 1617.0, 1677.8, 1621.0, 1605.0, 1675.0, 1710.0, 1776.9, 1789.0, 1832.9, 1919.2, 1934.6, 1915.0, 1875.0, 1974.7, 1960.0, 1901.0, 1920.0, 1945.0, 1889.9, 1932.1], "h": [1154.7, 1161.1, 1163.0, 1193.8, 1191.6, 1189.3, 1172.0, 1235.9, 1261.0, 1370.6, 1348.1, 1392.5, 1368.5, 1368.5, 1377.0, 1380.1, 1406.7, 1350.0, 1424.0, 1510.0, 1538.5, 1483.9, 1478.6, 1484.0, 1508.0, 1501.7, 1475.9, 1460.0, 1488.0, 1468.6, 1442.7, 1493.0, 1480.0, 1504.7, 1525.0, 1614.4, 1574.9, 1605.5, 1604.0, 1619.9, 1612.0, 1624.7, 1645.0, 1644.6, 1636.0, 1658.0, 1647.9, 1692.0, 1648.4, 1645.3, 1641.3, 1683.6, 1673.0, 1661.0, 1696.1, 1717.0, 1707.8, 1700.0, 1693.7, 1692.8, 1666.3, 1635.0, 1647.6, 1678.8, 1662.5, 1691.5, 1680.0, 1615.9, 1629.5, 1651.3, 1663.9, 1651.5, 1662.0, 1659.0, 1798.0, 1785.2, 1773.7, 1758.2, 1700.7, 1685.0, 1814.1, 1807.9, 1804.1, 1759.7, 1810.0, 1798.0, 1734.6, 1692.8, 1606.0, 1542.2, 1520.8, 1481.6, 1454.6, 1494.7, 1543.0, 1604.1, 1603.9, 1692.4, 1613.0, 1537.0, 1551.0, 1574.9, 1575.0, 1645.0, 1641.4, 1695.1, 1688.1, 1722.1, 1693.9, 1672.0, 1703.0, 1701.0, 1630.0, 1683.0, 1731.8, 1770.0, 1805.0, 1855.9, 1929.8, 1945.0, 1945.5, 1942.5, 1984.8, 1994.9, 1974.8, 1950.0, 1934.6, 1948.6, 1949.9, 1996.0], "l": [1110.0, 1139.1, 1141.3, 1135.0, 1165.0, 1150.5, 1135.0, 1165.0, 1217.1, 1232.9, 1313.8, 1308.4, 1325.1, 1308.4, 1309.6, 1343.0, 1345.3, 1305.0, 1307.1, 1425.0, 1472.2, 1445.0, 1432.7, 1430.9, 1461.6, 1452.6, 1443.2, 1439.9, 1443.2, 1405.2, 1400.2, 1420.4, 1445.2, 1452.0, 1466.3, 1492.2, 1492.7, 1521.0, 1560.2, 1561.2, 1580.0, 1585.1, 1596.0, 1606.0, 1572.2, 1582.5, 1600.0, 1604.3, 1620.3, 1618.5, 1584.2, 1619.0, 1622.2, 1620.4, 1638.8, 1664.0, 1636.5, 1667.4, 1641.1, 1650.2, 1614.3, 1604.8, 1592.6, 1605.1, 1586.4, 1600.1, 1567.7, 1552.7, 1594.0, 1618.1, 1629.2, 1621.1, 1633.1, 1629.0, 1640.4, 1705.0, 1707.0, 1685.6, 1633.1, 1639.1, 1640.9, 1770.5, 1736.9, 1701.2, 1757.6, 1710.0, 1659.1, 1575.2, 1521.2, 1492.3, 1446.9, 1436.1, 1400.5, 1376.0, 1460.0, 1520.8, 1563.6, 1515.0, 1497.0, 1490.3, 1491.2, 1534.5, 1526.9, 1574.1, 1600.9, 1636.8, 1665.0, 1622.2, 1634.5, 1612.0, 1617.0, 1617.0, 1565.1, 1599.2, 1651.3, 1680.3, 1762.0, 1781.4, 1818.8, 1902.0, 1863.0, 1848.0, 1860.1, 1955.0, 1909.1, 1898.4, 1901.3, 1865.5, 1889.9, 1925.1], "c": [1128.8, 1142.9, 1149.6, 1177.7, 1179.3, 1154.5, 1162.3, 1226.8, 1244.2, 1357.2, 1325.1, 1342.2, 1359.1, 1326.9, 1372.4, 1359.6, 1361.1, 1330.0, 1413.4, 1485.8, 1500.8, 1452.8, 1439.9, 1477.2, 1499.2, 1475.3, 1450.6, 1449.7, 1462.8, 1435.5, 1427.5, 1480.1, 1464.7, 1490.7, 1490.8, 1539.6, 1509.5, 1578.3, 1589.4, 1584.4, 1591.6, 1597.5, 1634.2, 1612.7, 1580.1, 1625.1, 1605.7, 1633.6, 1640.1, 1634.4, 1626.6, 1667.8, 1633.9, 1655.0, 1677.3, 1696.8, 1691.3, 1683.7, 1646.4, 1654.7, 1625.6, 1619.5, 1642.9, 1610.9, 1640.3, 1674.7, 1583.1, 1603.1, 1623.3, 1630.0, 1639.6, 1643.5, 1648.2, 1646.2, 1767.0, 1739.2, 1749.9, 1699.3, 1670.0, 1661.0, 1799.8, 1787.6, 1744.1, 1748.1, 1779.3, 1715.7, 1682.6, 1595.6, 1538.6, 1521.4, 1462.5, 1449.9, 1412.7, 1471.5, 1537.4, 1588.4, 1581.0, 1616.2, 1521.8, 1501.1, 1540.7, 1552.3, 1561.8, 1590.1, 1635.9, 1689.4, 1677.2, 1632.2, 1662.7, 1647.2, 1696.5, 1620.3, 1596.9, 1676.5, 1700.8, 1761.4, 1789.0, 1832.9, 1917.6, 1934.6, 1871.8, 1878.9, 1974.7, 1961.2, 1921.2, 1925.9, 1913.9, 1889.7, 1922.2, 1993.9], "v": [185639.0, 215851.0, 135913.0, 433202.0, 205767.0, 198231.0, 188609.0, 597407.0, 430151.0, 2864635.0, 400272.0, 567800.0, 278645.0, 208621.0, 456847.0, 338063.0, 369720.0, 466991.0, 908343.0, 1695025.0, 699159.0, 195534.0, 143734.0, 174852.0, 227081.0, 190667.0, 95907.0, 108653.0, 181794.0, 249778.0, 186183.0, 224382.0, 170635.0, 296015.0, 455177.0, 2452619.0, 557752.0, 1047312.0, 338221.0, 240048.0, 165723.0, 131284.0, 214948.0, 106756.0, 218158.0, 262061.0, 95815.0, 308349.0, 128284.0, 107437.0, 331399.0, 322741.0, 220552.0, 151481.0, 200314.0, 443550.0, 354417.0, 102406.0, 232941.0, 137904.0, 205632.0, 122482.0, 130630.0, 217203.0, 349496.0, 352268.0, 405221.0, 159140.0, 134986.0, 94450.0, 127672.0, 159611.0, 103556.0, 112531.0, 1686153.0, 318334.0, 521059.0, 292457.0, 373389.0, 196127.0, 1456255.0, 273746.0, 198493.0, 139555.0, 193201.0, 200670.0, 316253.0, 510739.0, 499414.0, 349750.0, 566754.0, 344109.0, 232518.0, 523498.0, 295243.0, 333170.0, 270140.0, 2258967.0, 776644.0, 443930.0, 183315.0, 172572.0, 188004.0, 175240.0, 121056.0, 223899.0, 66320.0, 210045.0, 242169.0, 178787.0, 235499.0, 184543.0, 410161.0, 330502.0, 352475.0, 452921.0, 250659.0, 404135.0, 1346572.0, 287890.0, 196529.0, 674355.0, 643787.0, 179271.0, 242142.0, 240115.0, 148680.0, 152403.0, 208381.0, 285591.0], "v20": [391756.0, 386404.0, 376916.0, 320745.0, 320271.0, 319797.0, 309706.0, 325199.0, 333045.0, 466215.0, 478358.0, 488368.0, 466113.0, 461390.0, 447966.0, 447584.0, 433326.0, 447319.0, 484251.0, 557287.0, 582963.0, 581947.0, 582338.0, 569420.0, 570486.0, 570108.0, 565473.0, 541035.0, 528617.0, 397874.0, 387170.0, 369999.0, 364598.0, 368968.0, 368885.0, 474612.0, 484014.0, 513030.0, 484524.0, 411775.0, 385103.0, 381891.0, 385452.0, 382047.0, 381601.0, 385170.0, 385166.0, 395150.0, 392475.0, 385358.0, 392619.0, 397537.0, 400033.0, 392806.0, 380063.0, 279609.0, 269442.0, 222197.0, 216933.0, 211826.0, 213821.0, 213381.0, 209165.0, 214688.0, 221255.0, 225765.0, 241235.0, 233775.0, 234110.0, 233461.0, 223274.0, 215118.0, 209268.0, 207320.0, 281612.0, 275352.0, 283684.0, 293186.0, 300209.0, 303120.0, 365651.0, 373214.0, 376607.0, 372725.0, 364910.0, 357330.0, 352882.0, 370462.0, 388683.0, 401448.0, 423402.0, 432627.0, 439075.0, 459624.0, 390078.0, 390820.0, 378274.0, 476600.0, 496762.0, 509152.0, 445505.0, 440447.0, 439922.0, 441707.0, 438099.0, 439261.0, 426764.0, 411729.0, 398867.0, 390319.0, 373756.0, 365778.0, 374660.0, 365010.0, 367872.0, 373859.0, 372885.0, 280144.0, 308640.0, 300838.0, 301499.0, 326588.0, 349377.0, 349579.0, 355633.0, 356444.0, 360562.0, 357680.0, 355990.0, 361331.0], "e20": [1125.47, 1127.13, 1129.27, 1133.88, 1138.21, 1139.76, 1141.91, 1149.99, 1158.96, 1177.84, 1191.87, 1206.18, 1220.75, 1230.86, 1244.34, 1255.32, 1265.39, 1271.54, 1285.05, 1304.17, 1322.9, 1335.27, 1345.24, 1357.8, 1371.27, 1381.18, 1387.79, 1393.69, 1400.27, 1403.62, 1405.9, 1412.96, 1417.89, 1424.83, 1431.11, 1441.44, 1447.92, 1460.34, 1472.63, 1483.28, 1493.59, 1503.49, 1515.94, 1525.15, 1530.39, 1539.41, 1545.72, 1554.09, 1562.28, 1569.15, 1574.62, 1583.5, 1588.3, 1594.65, 1602.52, 1611.5, 1619.1, 1625.25, 1627.27, 1629.88, 1629.47, 1628.52, 1629.89, 1628.08, 1629.25, 1633.57, 1628.77, 1626.32, 1626.04, 1626.41, 1627.67, 1629.18, 1630.99, 1632.44, 1645.25, 1654.2, 1663.31, 1666.74, 1667.05, 1666.48, 1679.17, 1689.5, 1694.7, 1699.79, 1707.36, 1708.15, 1705.72, 1695.23, 1680.31, 1665.18, 1645.88, 1627.21, 1606.78, 1593.9, 1588.52, 1588.51, 1587.79, 1590.5, 1583.95, 1576.06, 1572.7, 1570.75, 1569.9, 1571.82, 1577.93, 1588.54, 1596.99, 1600.34, 1606.28, 1610.18, 1618.4, 1618.58, 1616.51, 1622.23, 1629.71, 1642.25, 1656.23, 1673.05, 1696.34, 1719.04, 1733.58, 1747.42, 1769.07, 1787.37, 1800.11, 1812.09, 1821.79, 1828.26, 1837.2, 1852.13], "e50": [1116.89, 1117.91, 1119.15, 1121.45, 1123.72, 1124.93, 1126.39, 1130.33, 1134.79, 1143.52, 1150.64, 1158.15, 1166.03, 1172.34, 1180.18, 1187.22, 1194.04, 1199.37, 1207.76, 1218.67, 1229.73, 1238.48, 1246.38, 1255.43, 1264.99, 1273.24, 1280.19, 1286.84, 1293.74, 1299.3, 1304.33, 1311.22, 1317.24, 1324.04, 1330.58, 1338.78, 1345.47, 1354.6, 1363.81, 1372.46, 1381.05, 1389.54, 1399.14, 1407.51, 1414.28, 1422.55, 1429.73, 1437.73, 1445.66, 1453.06, 1459.87, 1468.02, 1474.53, 1481.6, 1489.28, 1497.42, 1505.02, 1512.03, 1517.3, 1522.69, 1526.72, 1530.36, 1534.77, 1537.76, 1541.78, 1546.99, 1548.41, 1550.55, 1553.41, 1556.41, 1559.67, 1562.96, 1566.3, 1569.44, 1577.18, 1583.54, 1590.06, 1594.34, 1597.31, 1599.81, 1607.65, 1614.71, 1619.78, 1624.81, 1630.87, 1634.2, 1636.1, 1634.51, 1630.75, 1626.46, 1620.03, 1613.36, 1605.49, 1600.24, 1597.77, 1597.4, 1596.76, 1597.52, 1594.55, 1590.89, 1588.92, 1587.48, 1586.48, 1586.62, 1588.55, 1592.51, 1595.83, 1597.25, 1599.82, 1601.68, 1605.4, 1605.98, 1605.63, 1608.4, 1612.03, 1617.89, 1624.6, 1632.76, 1643.93, 1655.33, 1663.82, 1672.26, 1684.12, 1694.98, 1703.85, 1712.56, 1720.46, 1727.09, 1734.75, 1744.91]}}, {"rank": 2, "symbol": "ATHERENERG", "company": "Ather Energy Ltd.", "sector": "Automobile and Auto Components", "setup": "squeeze", "setup_label": "Squeeze (VCP/NR7)", "score": 85.5124, "score_tech": 92.5124, "grade": "A", "comps": {"sc_mom": 34.881, "sc_rs": 14.5982, "sc_trend": 17.6384, "sc_setup": 10.5, "sc_vol": 7.0, "sc_sec": 7.8947, "adj": -7.0}, "plan": {"trigger": 2182.158, "stop": 2003.2075, "t1": 2540.0591, "t2": null, "ref": 2719.0096, "risk": 178.9505, "risk_pct": 8.2006, "swing_low": 1965.0, "stop_basis": "2.5 ATR cap", "resistance": null, "room_r": null}, "size": {"qty": 27, "capital_used": 58918.2666, "risk_amount": 4831.6645, "capped": false, "risk_budget": 5000.0}, "ind": {"open": 2063.3999, "high": 2175.0, "low": 2032.0, "close": 2175.0, "volume": 3813985.0, "chg_pct": 0.0609, "gap_pct": 0.0065, "ema20": 1985.3841, "ema50": 1834.9084, "ema200": 1375.2861, "mom126": 1.1792, "mom252": 1.9424, "mom126_pct": 0.9978, "mom252_pct": 0.9954, "slope_pct": 0.9598, "ema50_slope": 0.0569, "adx": 37.1876, "pdi": 32.0997, "mdi": 11.2014, "st_up": true, "rsi": 72.2186, "macd": 79.007, "macd_sig": 74.8351, "macd_hist": 4.1718, "roc20": 0.1441, "atr": 71.5802, "atr_pct": 3.291, "bbw_pct": 0.1825, "nr7": false, "vol_ratio": 2.4551, "ud_ratio": 1.5534, "obv_hi20": true, "rs20": 0.1269, "rs60": 0.2271, "rs20_pct": 0.9196, "rs60_pct": 0.9732, "rs_line_hi": true, "hh20": 2092.0, "hh55": 2092.0, "hi52": 2175.0, "dist52": 0.0, "ext_atr": 2.649, "adtv20": 334.3099, "sector_pct": 0.7895, "close_pos": 1.0}, "extras": {"deliv_per": 24.18, "deliv_avg": 35.091, "deliv_date": "2026-12-17", "earnings_date": null, "earnings_days": null, "earnings_note": "date unavailable", "pe": null, "eps": -6.12, "de": 0.2245, "roe": -0.067, "rev_growth": 0.629, "mcap_cr": 86428.5753, "fund_flags": ["Loss-making (trailing EPS negative) — fundamental support kamzor"]}, "why": ["Volatility squeeze: Bollinger width 6-mahine ke sabse tight 18% zone me; 52W high se sirf 0.0% neeche", "Price momentum: 6 mahine me +118%, 12 mahine (last month chhodkar) +194% — universe ka top 1%", "Relative strength: 3 mahine me Nifty se +22.7% (universe ka top 3%)", "Uptrend: Close > EMA20 > EMA50 > EMA200; EMA50 10 din me +5.7%", "Accumulation: up/down volume 1.6x; OBV 20-din high par", "Upar koi pichhla resistance nahi (52W high zone — 'blue sky')"], "risks": ["RSI 72 — overbought ke kareeb; pullback aa sakta hai", "EMA20 se 2.6 ATR upar — thoda stretched", "Stop 8.2% door — quantity apne aap chhoti hogi; gap risk zyada", "Loss-making (trailing EPS negative) — fundamental support kamzor", "Delivery sirf 24% — zyada intraday/speculative volume"], "checks": [{"name": "Price momentum 6M / 12M (skip 1M)", "detail": "6M +118% · 12M +194% · universe percentile 100", "ok": true}, {"name": "Trend alignment (EMA 20/50/200)", "detail": "Close 2,175.00 · EMA20 1,985.38 · EMA50 1,834.91 · EMA200 1,375.29", "ok": true}, {"name": "EMA50 slope (10 din)", "detail": "+5.69%", "ok": true}, {"name": "Supertrend (10, 3)", "detail": "Up", "ok": true}, {"name": "ADX(14) trend strength", "detail": "ADX 37 · +DI 32 / −DI 11", "ok": true}, {"name": "RSI(14) zone", "detail": "72.2 (swing ke liye 50–70 ideal)", "ok": false}, {"name": "MACD (12, 26, 9)", "detail": "MACD 79.01 vs signal 74.84; histogram badh raha", "ok": true}, {"name": "Volume vs 20D avg", "detail": "2.46x (chahiye ≥ 1x)", "ok": true}, {"name": "Up/Down volume (20D)", "detail": "1.55x", "ok": true}, {"name": "OBV", "detail": "EMA20 ke upar; 20-din high", "ok": true}, {"name": "Relative strength 1M vs Nifty", "detail": "+12.7% (percentile 92)", "ok": true}, {"name": "Relative strength 3M vs Nifty", "detail": "+22.7% (percentile 97)", "ok": true}, {"name": "52W high se doori", "detail": "0.0% (52W high ₹2,175.00)", "ok": true}, {"name": "EMA20 se extension", "detail": "2.6 ATR (≤ 2 theek)", "ok": false}, {"name": "Volatility ATR(14)", "detail": "₹71.58 = 3.3% (1.2–4.5% comfortable)", "ok": true}, {"name": "Bollinger squeeze (info)", "detail": "Bandwidth 6M percentile 18", "ok": true}, {"name": "Sector strength", "detail": "Automobile and Auto Components — sector rank percentile 79", "ok": true}, {"name": "Pichhla swing high (supply)", "detail": "Upar koi pichhla swing high nahi (blue sky)", "ok": true}, {"name": "Liquidity (ADTV 20D)", "detail": "₹334 cr/din", "ok": true}, {"name": "Results / earnings date", "detail": "Agla date Yahoo data me nahi — NSE/BSE announcements par khud check karein", "ok": null}, {"name": "Delivery % (NSE)", "detail": "24% on 2026-12-17 · 20D avg 35%", "ok": false}, {"name": "Fundamental red flags", "detail": "Loss-making (trailing EPS negative) — fundamental support kamzor", "ok": false}], "chart": {"d": ["2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"], "o": [1038.05, 1035.0, 1045.0, 1030.5, 1003.0, 995.65, 970.0, 976.5, 960.6, 1009.0, 993.95, 990.0, 1092.95, 1141.0, 1135.0, 1149.2, 1135.5, 1129.8, 1140.5, 1212.0, 1223.4, 1225.8, 1188.4, 1225.0, 1325.0, 1270.0, 1282.2, 1302.7, 1290.0, 1268.2, 1224.1, 1214.9, 1213.0, 1207.2, 1253.0, 1247.0, 1269.0, 1341.2, 1465.0, 1470.8, 1450.0, 1488.0, 1472.4, 1531.7, 1575.0, 1530.0, 1511.5, 1484.7, 1468.1, 1445.5, 1457.0, 1469.4, 1454.8, 1445.0, 1485.0, 1523.7, 1655.0, 1694.0, 1722.0, 1673.4, 1644.0, 1575.0, 1607.3, 1577.0, 1614.0, 1657.0, 1660.7, 1557.9, 1550.0, 1550.0, 1621.0, 1614.0, 1544.0, 1489.0, 1489.9, 1495.0, 1460.2, 1416.5, 1422.0, 1411.1, 1408.7, 1436.0, 1454.5, 1406.0, 1435.0, 1480.0, 1491.0, 1470.7, 1474.4, 1470.0, 1467.2, 1438.0, 1431.0, 1365.6, 1607.0, 1679.9, 1654.9, 1665.0, 1767.8, 1774.6, 1798.4, 1818.0, 1776.2, 1822.0, 1860.8, 1871.4, 1913.1, 1946.0, 1940.0, 1908.6, 1908.0, 1919.0, 1941.6, 1988.2, 1874.0, 1905.9, 1899.0, 1959.5, 1955.0, 1942.0, 1978.0, 1947.0, 1936.7, 2027.6, 2006.0, 2028.0, 2030.9, 2029.9, 2050.7, 2063.4], "h": [1054.85, 1058.0, 1045.0, 1044.75, 1007.1, 1003.55, 979.2, 985.65, 1013.0, 1012.0, 1014.0, 1098.0, 1147.4, 1176.2, 1154.9, 1169.6, 1144.9, 1158.6, 1214.0, 1242.9, 1230.0, 1253.6, 1207.9, 1318.9, 1345.0, 1285.0, 1333.9, 1315.8, 1312.0, 1271.5, 1224.7, 1233.9, 1229.0, 1252.0, 1265.9, 1274.6, 1289.9, 1500.0, 1479.5, 1505.0, 1508.0, 1520.0, 1534.8, 1580.0, 1575.0, 1541.0, 1533.0, 1504.0, 1473.3, 1467.0, 1471.3, 1494.0, 1467.7, 1494.6, 1513.0, 1630.0, 1717.7, 1744.0, 1737.0, 1675.0, 1644.5, 1618.0, 1613.4, 1599.6, 1661.9, 1673.5, 1662.0, 1574.8, 1567.4, 1640.0, 1628.2, 1621.8, 1545.0, 1524.5, 1511.8, 1520.0, 1460.2, 1441.0, 1429.1, 1423.8, 1550.8, 1466.0, 1469.0, 1438.0, 1511.0, 1499.0, 1505.8, 1477.7, 1489.4, 1501.0, 1498.4, 1454.8, 1442.3, 1623.0, 1702.0, 1679.9, 1678.0, 1784.5, 1790.0, 1809.5, 1840.0, 1828.9, 1823.8, 1871.8, 1904.5, 1926.8, 1958.0, 2021.5, 1972.0, 1955.4, 1932.3, 1972.4, 1983.8, 1993.8, 1910.0, 1914.9, 2002.8, 1982.6, 1968.8, 1984.0, 1982.2, 1949.5, 2040.0, 2063.6, 2049.5, 2042.2, 2054.9, 2061.0, 2092.0, 2175.0], "l": [1016.75, 1019.5, 1016.0, 992.55, 981.35, 950.35, 957.95, 954.0, 958.7, 981.0, 988.2, 989.9, 1069.0, 1120.1, 1121.0, 1116.2, 1118.6, 1122.8, 1133.3, 1191.5, 1196.1, 1161.3, 1158.0, 1225.0, 1251.5, 1246.1, 1272.6, 1257.1, 1262.0, 1221.2, 1188.1, 1196.5, 1196.1, 1191.1, 1232.5, 1232.1, 1242.0, 1336.5, 1405.0, 1440.0, 1446.0, 1457.0, 1472.0, 1511.1, 1500.1, 1501.9, 1475.0, 1455.0, 1431.0, 1421.7, 1433.3, 1444.7, 1430.0, 1442.9, 1472.3, 1523.7, 1626.4, 1671.6, 1641.0, 1629.9, 1560.9, 1561.1, 1568.0, 1572.8, 1607.4, 1615.5, 1545.5, 1521.1, 1528.0, 1548.1, 1576.0, 1538.0, 1483.7, 1481.0, 1484.0, 1450.0, 1403.8, 1405.0, 1373.6, 1388.5, 1385.7, 1418.4, 1386.0, 1368.6, 1432.0, 1465.4, 1461.7, 1446.1, 1461.2, 1455.3, 1426.2, 1420.2, 1356.9, 1345.7, 1607.0, 1636.3, 1633.0, 1663.0, 1736.0, 1759.0, 1760.2, 1732.0, 1752.0, 1808.6, 1847.0, 1869.0, 1910.0, 1929.5, 1906.0, 1901.1, 1861.4, 1913.3, 1936.0, 1861.0, 1868.2, 1881.0, 1895.0, 1940.2, 1910.6, 1938.8, 1924.5, 1916.5, 1932.6, 1988.5, 2004.1, 2000.0, 1965.0, 2004.4, 2027.2, 2032.0], "c": [1027.4, 1028.7, 1027.4, 998.05, 990.2, 969.05, 971.7, 960.6, 1006.75, 990.1, 998.75, 1083.75, 1140.55, 1130.4, 1143.0, 1130.0, 1125.4, 1140.6, 1200.0, 1218.4, 1225.8, 1184.6, 1201.8, 1296.4, 1267.1, 1282.2, 1296.7, 1288.4, 1268.2, 1233.2, 1208.7, 1214.9, 1202.0, 1246.1, 1240.9, 1260.3, 1272.7, 1450.4, 1470.8, 1453.2, 1481.5, 1466.2, 1525.4, 1569.4, 1526.5, 1511.5, 1485.2, 1465.8, 1438.2, 1449.6, 1462.0, 1453.1, 1439.4, 1494.6, 1495.3, 1616.3, 1717.7, 1725.6, 1686.1, 1638.9, 1584.0, 1599.3, 1578.0, 1580.0, 1658.3, 1656.0, 1568.5, 1567.5, 1550.0, 1640.0, 1593.0, 1543.8, 1499.4, 1499.0, 1497.0, 1454.9, 1407.0, 1425.0, 1406.1, 1409.9, 1446.0, 1455.0, 1406.0, 1434.4, 1511.0, 1494.9, 1467.0, 1470.0, 1470.0, 1459.0, 1447.2, 1425.3, 1380.0, 1575.0, 1674.0, 1650.0, 1663.0, 1756.0, 1774.6, 1795.0, 1840.0, 1778.6, 1821.7, 1859.8, 1868.2, 1923.0, 1945.0, 1939.6, 1908.6, 1901.1, 1924.9, 1935.4, 1979.2, 1871.9, 1906.0, 1888.4, 2002.8, 1955.0, 1950.0, 1978.0, 1947.0, 1936.7, 2032.9, 2006.0, 2035.0, 2022.0, 2030.0, 2061.0, 2050.1, 2175.0], "v": [2576978.0, 2858859.0, 2309243.0, 2709802.0, 2731865.0, 2992725.0, 2072410.0, 2461416.0, 4644501.0, 1864152.0, 1786268.0, 11578376.0, 11196926.0, 5450081.0, 2404528.0, 2599986.0, 1306939.0, 3506150.0, 8881733.0, 5425587.0, 2267395.0, 3601828.0, 3482939.0, 17106822.0, 10436460.0, 4135957.0, 5275779.0, 3844546.0, 2691508.0, 2619436.0, 3613338.0, 1911132.0, 2067763.0, 3306087.0, 2463994.0, 3182495.0, 3918512.0, 23853424.0, 6958528.0, 4844393.0, 4646531.0, 3972989.0, 4867021.0, 4521175.0, 4013245.0, 2250949.0, 2475472.0, 2760706.0, 1688332.0, 1720215.0, 1560133.0, 2136995.0, 1064648.0, 4256363.0, 2754306.0, 14538878.0, 19768043.0, 9562596.0, 6312532.0, 4163125.0, 5585636.0, 3789386.0, 2413864.0, 1669212.0, 8086256.0, 4881695.0, 3713971.0, 3578038.0, 2513489.0, 5010015.0, 2234418.0, 3426121.0, 6687076.0, 3276318.0, 1896434.0, 3051399.0, 5655784.0, 3085289.0, 4210984.0, 3319066.0, 4192732.0, 4057014.0, 2833297.0, 3741866.0, 3581450.0, 2210397.0, 2219267.0, 1400283.0, 1413412.0, 1929718.0, 2156552.0, 1458352.0, 3450146.0, 9130811.0, 13021843.0, 2645704.0, 1683201.0, 7921128.0, 3259567.0, 2334553.0, 1955994.0, 6324208.0, 2351722.0, 1728917.0, 1981781.0, 2247922.0, 2218727.0, 4418373.0, 2313852.0, 1378458.0, 2185508.0, 1752211.0, 1417537.0, 2879681.0, 1495546.0, 1093340.0, 1979158.0, 1216571.0, 1230351.0, 1209797.0, 1028130.0, 797927.0, 2907406.0, 2042815.0, 1223110.0, 1140527.0, 1390522.0, 1008788.0, 1692742.0, 3813985.0], "v20": [4477858.0, 4492531.0, 4401786.0, 4408069.0, 4430291.0, 4413371.0, 4353746.0, 4324832.0, 4370812.0, 4005824.0, 3983864.0, 4184843.0, 4615849.0, 4761991.0, 4221221.0, 4051598.0, 3900654.0, 3752080.0, 4029246.0, 4067926.0, 4052447.0, 4089596.0, 4148280.0, 4868131.0, 5253361.0, 5310523.0, 5470691.0, 5539848.0, 5442198.0, 5479962.0, 5571316.0, 5087954.0, 4631495.0, 4524296.0, 4527269.0, 4556394.0, 4686973.0, 5704337.0, 5608176.0, 5579117.0, 5698074.0, 5716632.0, 5785836.0, 5156553.0, 4835393.0, 4741142.0, 4601127.0, 4546935.0, 4496776.0, 4451815.0, 4349155.0, 4360448.0, 4310292.0, 4357806.0, 4372322.0, 4940141.0, 5732617.0, 5018076.0, 4985776.0, 4951713.0, 4998668.0, 4989488.0, 4866830.0, 4724232.0, 4927882.0, 5059420.0, 5121345.0, 5162211.0, 5203469.0, 5367959.0, 5401673.0, 5466130.0, 5747251.0, 5698249.0, 5655355.0, 5080981.0, 4375368.0, 4051503.0, 3946426.0, 3904223.0, 3834577.0, 3847959.0, 3868930.0, 3972563.0, 3747323.0, 3613758.0, 3539023.0, 3430135.0, 3375131.0, 3221116.0, 3217223.0, 3118834.0, 2956988.0, 3249713.0, 3805983.0, 3785698.0, 3587069.0, 3828861.0, 3781290.0, 3732065.0, 3620228.0, 3733587.0, 3709509.0, 3608861.0, 3528878.0, 3530754.0, 3530727.0, 3681632.0, 3726654.0, 3699091.0, 3700538.0, 3715231.0, 3613601.0, 3301044.0, 2724730.0, 2647111.0, 2661909.0, 2326681.0, 2225220.0, 2168983.0, 2122590.0, 1846275.0, 1874060.0, 1889755.0, 1851821.0, 1796451.0, 1755041.0, 1584562.0, 1553506.0, 1675283.0], "e20": [974.65, 979.8, 984.33, 985.64, 986.07, 984.45, 983.24, 981.08, 983.53, 984.15, 985.54, 994.89, 1008.77, 1020.35, 1032.03, 1041.36, 1049.37, 1058.05, 1071.57, 1085.56, 1098.91, 1107.07, 1116.1, 1133.27, 1146.01, 1158.98, 1172.1, 1183.18, 1191.27, 1195.27, 1196.55, 1198.29, 1198.65, 1203.17, 1206.76, 1211.86, 1217.65, 1239.82, 1261.82, 1280.04, 1299.23, 1315.13, 1335.16, 1357.47, 1373.57, 1386.7, 1396.08, 1402.72, 1406.1, 1410.24, 1415.17, 1418.79, 1420.75, 1427.78, 1434.21, 1451.55, 1476.9, 1500.59, 1518.25, 1529.74, 1534.91, 1541.04, 1544.56, 1547.94, 1558.45, 1567.74, 1567.81, 1567.78, 1566.09, 1573.13, 1575.02, 1572.05, 1565.13, 1558.83, 1552.94, 1543.6, 1530.59, 1520.54, 1509.64, 1500.14, 1494.98, 1491.18, 1483.06, 1478.43, 1481.53, 1482.8, 1481.3, 1480.22, 1479.25, 1477.32, 1474.45, 1469.77, 1461.22, 1472.06, 1491.29, 1506.41, 1521.32, 1543.67, 1565.66, 1587.5, 1611.55, 1627.46, 1645.96, 1666.33, 1685.55, 1708.17, 1730.72, 1750.61, 1765.66, 1778.56, 1792.5, 1806.11, 1822.59, 1827.29, 1834.78, 1839.89, 1855.41, 1864.89, 1873.0, 1883.0, 1889.09, 1893.63, 1906.89, 1916.33, 1927.63, 1936.62, 1945.51, 1956.51, 1965.42, 1985.38], "e50": [910.53, 915.16, 919.56, 922.64, 925.29, 927.01, 928.76, 930.01, 933.02, 935.26, 937.75, 943.47, 951.2, 958.23, 965.47, 971.93, 977.95, 984.32, 992.78, 1001.63, 1010.42, 1017.25, 1024.49, 1035.15, 1044.25, 1053.58, 1063.11, 1071.95, 1079.64, 1085.67, 1090.49, 1095.37, 1099.55, 1105.3, 1110.62, 1116.49, 1122.61, 1135.47, 1148.62, 1160.56, 1173.15, 1184.64, 1198.0, 1212.57, 1224.88, 1236.12, 1245.89, 1254.51, 1261.71, 1269.08, 1276.65, 1283.57, 1289.68, 1297.71, 1305.46, 1317.65, 1333.34, 1348.72, 1361.95, 1372.81, 1381.1, 1389.65, 1397.04, 1404.21, 1414.18, 1423.66, 1429.34, 1434.76, 1439.28, 1447.15, 1452.87, 1456.44, 1458.12, 1459.72, 1461.19, 1460.94, 1458.82, 1457.5, 1455.48, 1453.69, 1453.39, 1453.46, 1451.59, 1450.92, 1453.28, 1454.91, 1455.38, 1455.96, 1456.51, 1456.6, 1456.24, 1455.02, 1452.08, 1456.9, 1465.41, 1472.65, 1480.12, 1490.94, 1502.06, 1513.55, 1526.35, 1536.24, 1547.44, 1559.69, 1571.79, 1585.56, 1599.65, 1612.99, 1624.58, 1635.42, 1646.77, 1658.09, 1670.69, 1678.58, 1687.49, 1695.37, 1707.43, 1717.14, 1726.27, 1736.14, 1744.41, 1751.95, 1762.97, 1772.5, 1782.79, 1792.17, 1801.5, 1811.68, 1821.03, 1834.91]}}, {"rank": 3, "symbol": "ETERNAL", "company": "Eternal Ltd.", "sector": "Consumer Services", "setup": "trend", "setup_label": "Trend continuation", "score": 85.0808, "score_tech": 83.0808, "grade": "A", "comps": {"sc_mom": 30.5776, "sc_rs": 14.2299, "sc_trend": 17.4576, "sc_setup": 7.5, "sc_vol": 7.0, "sc_sec": 6.3158, "adj": 2.0}, "plan": {"trigger": 414.4131, "stop": 398.5869, "t1": 446.0657, "t2": null, "ref": 461.892, "risk": 15.8263, "risk_pct": 3.819, "swing_low": 399.6, "stop_basis": "swing low", "resistance": null, "room_r": null}, "size": {"qty": 301, "capital_used": 124738.3581, "risk_amount": 4763.7162, "capped": true, "risk_budget": 5000.0}, "ind": {"open": 408.0, "high": 413.4, "low": 401.5, "close": 412.35, "volume": 20189478.0, "chg_pct": 0.0133, "gap_pct": 0.0026, "ema20": 387.6455, "ema50": 364.5953, "ema200": 316.9676, "mom126": 0.626, "mom252": 0.2857, "mom126_pct": 0.9688, "mom252_pct": 0.7785, "slope_pct": 0.9397, "ema50_slope": 0.0493, "adx": 43.0685, "pdi": 32.8091, "mdi": 10.1962, "st_up": true, "rsi": 73.0808, "macd": 15.0602, "macd_sig": 13.1011, "macd_hist": 1.9591, "roc20": 0.1266, "atr": 10.1316, "atr_pct": 2.457, "bbw_pct": 0.8413, "nr7": false, "vol_ratio": 0.8938, "ud_ratio": 2.104, "obv_hi20": false, "rs20": 0.1095, "rs60": 0.1625, "rs20_pct": 0.9018, "rs60_pct": 0.9487, "rs_line_hi": true, "hh20": 413.95, "hh55": 413.95, "hi52": 413.95, "dist52": -0.0039, "ext_atr": 2.4384, "adtv20": 884.2657, "sector_pct": 0.6316, "close_pos": 0.9118}, "extras": {"deliv_per": 57.69, "deliv_avg": 52.585, "deliv_date": "2026-12-17", "earnings_date": "2027-01-21", "earnings_days": 35, "pe": 778.0189, "eps": 0.53, "de": 0.1841, "roe": 0.0159, "rev_growth": 0.776, "mcap_cr": 379888.7563, "fund_flags": []}, "why": ["Trend continuation: 20-din high ke paas, EMA20 ke upar", "Price momentum: 6 mahine me +63%, 12 mahine (last month chhodkar) +29% — universe ka top 13%", "Relative strength: 3 mahine me Nifty se +16.2% (universe ka top 5%)", "Uptrend: Close > EMA20 > EMA50 > EMA200; EMA50 10 din me +4.9%", "Accumulation: up/down volume 2.1x", "Upar koi pichhla resistance nahi (52W high zone — 'blue sky')"], "risks": ["RSI 73 — overbought ke kareeb; pullback aa sakta hai", "EMA20 se 2.4 ATR upar — thoda stretched"], "checks": [{"name": "Price momentum 6M / 12M (skip 1M)", "detail": "6M +63% · 12M +29% · universe percentile 87", "ok": true}, {"name": "Trend alignment (EMA 20/50/200)", "detail": "Close 412.35 · EMA20 387.65 · EMA50 364.60 · EMA200 316.97", "ok": true}, {"name": "EMA50 slope (10 din)", "detail": "+4.93%", "ok": true}, {"name": "Supertrend (10, 3)", "detail": "Up", "ok": true}, {"name": "ADX(14) trend strength", "detail": "ADX 43 · +DI 33 / −DI 10", "ok": true}, {"name": "RSI(14) zone", "detail": "73.1 (swing ke liye 50–70 ideal)", "ok": false}, {"name": "MACD (12, 26, 9)", "detail": "MACD 15.06 vs signal 13.10; histogram ghat raha", "ok": true}, {"name": "Volume vs 20D avg", "detail": "0.89x (chahiye ≥ 1x)", "ok": false}, {"name": "Up/Down volume (20D)", "detail": "2.10x", "ok": true}, {"name": "OBV", "detail": "EMA20 ke upar", "ok": true}, {"name": "Relative strength 1M vs Nifty", "detail": "+11.0% (percentile 90)", "ok": true}, {"name": "Relative strength 3M vs Nifty", "detail": "+16.2% (percentile 95)", "ok": true}, {"name": "52W high se doori", "detail": "-0.4% (52W high ₹413.95)", "ok": true}, {"name": "EMA20 se extension", "detail": "2.4 ATR (≤ 2 theek)", "ok": false}, {"name": "Volatility ATR(14)", "detail": "₹10.13 = 2.5% (1.2–4.5% comfortable)", "ok": true}, {"name": "Bollinger squeeze (info)", "detail": "Bandwidth 6M percentile 84 — squeeze nahi; sirf squeeze setup ke liye zaroori", "ok": null}, {"name": "Sector strength", "detail": "Consumer Services — sector rank percentile 63", "ok": true}, {"name": "Pichhla swing high (supply)", "detail": "Upar koi pichhla swing high nahi (blue sky)", "ok": true}, {"name": "Liquidity (ADTV 20D)", "detail": "₹884 cr/din", "ok": true}, {"name": "Results / earnings date", "detail": "2027-01-21 (35 din me)", "ok": true}, {"name": "Delivery % (NSE)", "detail": "58% on 2026-12-17 · 20D avg 53%", "ok": true}, {"name": "Fundamental red flags", "detail": "Koi nahi (loss / high debt check)", "ok": true}], "chart": {"d": ["2026-06-11", "2026-06-12", "2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19", "2026-06-22", "2026-06-23", "2026-06-24", "2026-06-25", "2026-06-29", "2026-06-30", "2026-07-01", "2026-07-02", "2026-07-03", "2026-07-06", "2026-07-07", "2026-07-08", "2026-07-09", "2026-07-10", "2026-07-13", "2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-20", "2026-07-21", "2026-07-22", "2026-07-23", "2026-07-24", "2026-07-27", "2026-07-28", "2026-07-29", "2026-07-30", "2026-07-31", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-28", "2026-09-29", "2026-09-30", "2026-10-01", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30", "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"], "o": [238.0, 239.0, 250.0, 253.8, 254.0, 258.5, 257.0, 264.5, 263.0, 258.45, 254.0, 260.0, 260.2, 266.3, 282.0, 281.95, 283.8, 283.8, 288.5, 287.3, 294.7, 286.1, 283.05, 285.0, 298.75, 287.0, 284.65, 286.0, 287.8, 289.85, 285.0, 281.5, 295.7, 309.9, 307.0, 312.5, 303.5, 311.0, 313.9, 311.0, 314.0, 315.45, 310.5, 318.95, 315.0, 317.8, 317.6, 318.0, 316.15, 323.85, 330.0, 323.0, 330.0, 330.0, 329.0, 329.1, 328.8, 325.0, 325.5, 327.8, 325.3, 325.75, 320.8, 322.0, 322.7, 317.95, 327.5, 316.25, 318.3, 328.5, 326.85, 337.7, 344.4, 338.7, 335.6, 335.05, 333.0, 328.15, 316.6, 308.95, 322.5, 332.6, 328.0, 322.1, 325.75, 323.0, 320.55, 315.2, 321.75, 324.85, 322.5, 312.0, 306.1, 315.6, 325.55, 330.0, 324.5, 337.0, 343.3, 345.4, 347.6, 350.0, 356.9, 365.5, 365.15, 360.0, 364.35, 364.5, 371.5, 374.35, 360.45, 363.4, 367.0, 368.55, 372.0, 368.0, 364.7, 382.0, 372.7, 374.15, 375.0, 371.45, 378.0, 382.0, 410.0, 403.0, 410.0, 408.75, 412.5, 408.0], "h": [238.3, 244.5, 256.65, 254.15, 262.5, 259.9, 264.9, 267.5, 266.3, 260.95, 257.5, 261.3, 266.7, 280.6, 285.95, 287.8, 284.2, 291.0, 296.55, 300.35, 295.2, 288.9, 287.9, 296.45, 299.0, 287.85, 289.45, 288.1, 291.35, 296.15, 285.0, 297.0, 310.0, 316.35, 312.25, 316.0, 310.9, 312.7, 314.65, 319.7, 316.9, 316.25, 318.5, 318.95, 319.35, 325.0, 321.9, 321.2, 322.85, 328.5, 331.7, 329.5, 331.0, 332.0, 330.9, 330.0, 332.95, 329.4, 327.5, 331.0, 327.75, 325.75, 324.3, 322.55, 322.9, 324.8, 327.95, 318.35, 327.8, 329.75, 336.5, 342.0, 344.4, 343.6, 339.9, 335.1, 333.0, 329.0, 320.4, 322.85, 330.2, 332.7, 328.4, 325.45, 327.7, 328.6, 320.85, 323.0, 327.45, 327.1, 324.55, 319.0, 318.0, 327.95, 331.45, 331.75, 339.35, 346.5, 348.35, 350.2, 348.95, 359.7, 363.15, 365.7, 372.1, 367.75, 367.3, 372.5, 378.0, 377.7, 367.75, 365.6, 368.9, 376.5, 375.6, 371.3, 381.8, 382.0, 374.35, 378.3, 375.05, 379.25, 383.35, 405.65, 410.0, 408.2, 412.65, 411.35, 413.95, 413.4], "l": [234.25, 237.65, 248.05, 250.75, 253.2, 255.25, 254.55, 262.75, 258.0, 253.8, 252.5, 257.05, 257.3, 265.3, 278.6, 279.65, 279.85, 283.55, 283.75, 287.3, 287.15, 284.6, 278.55, 283.05, 285.05, 283.05, 284.4, 283.6, 275.55, 282.7, 276.55, 281.45, 294.2, 308.5, 305.0, 301.8, 300.05, 309.0, 309.5, 310.0, 313.15, 309.5, 306.2, 312.6, 313.3, 316.8, 316.2, 315.55, 315.85, 321.35, 324.1, 323.0, 325.5, 325.0, 325.3, 324.3, 315.8, 323.0, 320.3, 324.15, 320.8, 319.7, 320.5, 318.0, 317.55, 316.05, 314.65, 310.8, 318.25, 325.7, 326.85, 334.65, 340.55, 333.55, 331.7, 328.45, 323.65, 317.1, 309.8, 308.1, 319.1, 324.6, 317.5, 317.15, 322.0, 318.0, 314.05, 313.6, 321.35, 319.5, 305.5, 303.6, 301.75, 313.65, 323.35, 323.8, 324.5, 335.2, 343.0, 344.0, 340.0, 345.5, 353.9, 359.1, 358.85, 359.35, 361.85, 364.0, 369.15, 365.0, 356.5, 360.5, 360.35, 364.15, 362.5, 360.8, 363.25, 372.3, 367.65, 370.1, 370.35, 371.45, 375.65, 381.5, 402.0, 399.6, 403.75, 404.9, 405.05, 401.5], "c": [235.2, 243.8, 252.0, 253.6, 258.4, 258.55, 264.3, 263.65, 258.95, 256.35, 255.15, 259.4, 264.6, 279.7, 279.7, 281.65, 283.4, 289.4, 286.7, 292.45, 289.65, 285.2, 286.15, 294.8, 286.45, 286.6, 286.95, 286.6, 284.4, 287.1, 280.0, 295.85, 308.35, 311.8, 310.65, 302.45, 310.5, 312.4, 310.35, 316.25, 315.0, 310.25, 318.0, 314.05, 318.0, 318.5, 318.0, 315.9, 320.0, 327.95, 328.0, 327.15, 331.0, 327.0, 328.5, 328.0, 328.1, 327.75, 327.3, 324.8, 322.75, 320.8, 321.6, 320.6, 322.1, 323.5, 315.25, 317.0, 322.35, 326.85, 335.9, 342.0, 342.65, 335.5, 335.0, 330.95, 327.85, 320.0, 313.9, 320.8, 329.0, 328.0, 319.05, 323.45, 323.0, 320.45, 316.0, 323.0, 325.3, 320.2, 312.35, 304.45, 317.4, 325.55, 331.0, 326.0, 337.85, 343.65, 344.0, 349.45, 344.5, 358.3, 363.15, 363.45, 361.1, 364.35, 363.65, 371.1, 375.05, 366.0, 366.85, 364.0, 362.1, 371.7, 367.7, 363.0, 381.8, 373.6, 373.6, 375.95, 371.45, 379.0, 379.4, 402.35, 406.65, 408.0, 405.3, 408.6, 406.95, 412.35], "v": [36265366.0, 23501911.0, 39998375.0, 19483651.0, 33196297.0, 17926359.0, 29061365.0, 18797609.0, 16643592.0, 25071320.0, 20971007.0, 34568988.0, 32940948.0, 66845146.0, 41301386.0, 36875000.0, 21282150.0, 45305615.0, 58555994.0, 49865056.0, 24239849.0, 14808761.0, 42966836.0, 45125835.0, 31866265.0, 17477557.0, 16701880.0, 22178874.0, 65944414.0, 64734810.0, 37050034.0, 48012383.0, 70410211.0, 49740797.0, 32431887.0, 36770653.0, 26906290.0, 16096034.0, 12296275.0, 29960978.0, 12763812.0, 16471148.0, 20749569.0, 19976751.0, 26225284.0, 30147388.0, 18972081.0, 18387007.0, 28100651.0, 36661268.0, 31651425.0, 21892944.0, 29062006.0, 39246846.0, 34877860.0, 31385139.0, 272151922.0, 21501682.0, 20138975.0, 15603719.0, 17824027.0, 12845170.0, 10662039.0, 22599551.0, 15557911.0, 22712054.0, 12538697.0, 11286053.0, 27543143.0, 17696853.0, 20274532.0, 22276945.0, 18360484.0, 14989187.0, 24508361.0, 19560239.0, 30822496.0, 28850208.0, 29716584.0, 31037275.0, 27075757.0, 23804457.0, 18044786.0, 12981184.0, 12225670.0, 18462352.0, 21027728.0, 18503817.0, 16825927.0, 17850721.0, 30152462.0, 85504573.0, 55091712.0, 32170994.0, 28541791.0, 21735164.0, 29674257.0, 38678400.0, 19042948.0, 20637223.0, 22552296.0, 37072542.0, 25612265.0, 12242872.0, 28257951.0, 15688995.0, 14093772.0, 23653290.0, 30484971.0, 14567268.0, 31315542.0, 16447604.0, 14775393.0, 29694684.0, 24718884.0, 18960033.0, 32427270.0, 21239276.0, 14283230.0, 17459596.0, 9041695.0, 11771486.0, 13803804.0, 75918770.0, 33642003.0, 19776612.0, 16832722.0, 14353664.0, 20735212.0, 20189478.0], "v20": [28868235.0, 28544644.0, 29630579.0, 29263387.0, 29270939.0, 28996210.0, 29365436.0, 29128428.0, 28957304.0, 28988498.0, 28203961.0, 27332954.0, 28023523.0, 29675187.0, 30480640.0, 30489882.0, 29843618.0, 30852565.0, 32113987.0, 33422857.0, 32821581.0, 32386923.0, 32535346.0, 33817456.0, 33750954.0, 33728514.0, 33110540.0, 33279603.0, 35744644.0, 37727819.0, 38531770.0, 39203940.0, 41077403.0, 40222185.0, 39778710.0, 39773493.0, 40054700.0, 38594221.0, 36281235.0, 35286031.0, 34712229.0, 34795349.0, 33684485.0, 32427031.0, 32144982.0, 32778474.0, 32891984.0, 32702390.0, 30810202.0, 29406525.0, 29136595.0, 27830623.0, 25763212.0, 25238515.0, 25360814.0, 25091538.0, 37353819.0, 37624102.0, 38016237.0, 37298374.0, 37551385.0, 37370086.0, 36865709.0, 36996849.0, 36463481.0, 36091714.0, 35770045.0, 35414997.0, 35387122.0, 34438901.0, 33870056.0, 33889256.0, 33354180.0, 32141297.0, 31622822.0, 31031577.0, 18965106.0, 19332532.0, 19811413.0, 20583090.0, 21045677.0, 21593641.0, 21962779.0, 21481860.0, 21315248.0, 21102763.0, 21527215.0, 21888103.0, 21352242.0, 21359936.0, 21853832.0, 25015213.0, 26851775.0, 27710865.0, 27912537.0, 28021283.0, 27963871.0, 28455281.0, 27921599.0, 27401596.0, 27175423.0, 27838827.0, 28217201.0, 28180286.0, 28981900.0, 28843232.0, 28496534.0, 28754008.0, 29436960.0, 29272787.0, 29330941.0, 25878093.0, 23862277.0, 23738461.0, 23547316.0, 23408560.0, 23546210.0, 22674254.0, 22436268.0, 22277387.0, 21601857.0, 20336804.0, 19746381.0, 22930176.0, 23199378.0, 23403759.0, 23540707.0, 23075725.0, 22588237.0, 22869348.0], "e20": [246.78, 246.49, 247.02, 247.65, 248.67, 249.61, 251.01, 252.21, 252.86, 253.19, 253.37, 253.95, 254.96, 257.32, 259.45, 261.56, 263.64, 266.1, 268.06, 270.38, 272.22, 273.45, 274.66, 276.58, 277.52, 278.39, 279.2, 279.91, 280.33, 280.98, 280.89, 282.31, 284.79, 287.36, 289.58, 290.81, 292.68, 294.56, 296.06, 297.99, 299.61, 300.62, 302.28, 303.4, 304.79, 306.09, 307.23, 308.05, 309.19, 310.98, 312.6, 313.98, 315.61, 316.69, 317.82, 318.79, 319.67, 320.44, 321.09, 321.45, 321.57, 321.5, 321.51, 321.42, 321.49, 321.68, 321.07, 320.68, 320.84, 321.41, 322.79, 324.62, 326.34, 327.21, 327.95, 328.24, 328.2, 327.42, 326.13, 325.62, 325.95, 326.14, 325.47, 325.27, 325.06, 324.62, 323.8, 323.72, 323.87, 323.52, 322.46, 320.74, 320.42, 320.91, 321.87, 322.27, 323.75, 325.65, 327.39, 329.49, 330.92, 333.53, 336.35, 338.93, 341.04, 343.26, 345.2, 347.67, 350.28, 351.78, 353.21, 354.24, 354.99, 356.58, 357.64, 358.15, 360.4, 361.66, 362.8, 364.05, 364.75, 366.11, 367.38, 370.71, 374.13, 377.36, 380.02, 382.74, 385.05, 387.65], "e50": [248.51, 248.33, 248.47, 248.67, 249.06, 249.43, 250.01, 250.55, 250.88, 251.09, 251.25, 251.57, 252.08, 253.16, 254.2, 255.28, 256.38, 257.68, 258.82, 260.13, 261.29, 262.23, 263.17, 264.41, 265.27, 266.11, 266.93, 267.7, 268.35, 269.09, 269.52, 270.55, 272.03, 273.59, 275.04, 276.12, 277.47, 278.84, 280.07, 281.49, 282.81, 283.88, 285.22, 286.35, 287.59, 288.8, 289.95, 290.97, 292.1, 293.51, 294.86, 296.13, 297.5, 298.65, 299.82, 300.93, 301.99, 303.0, 303.96, 304.77, 305.48, 306.08, 306.69, 307.23, 307.82, 308.43, 308.7, 309.03, 309.55, 310.23, 311.23, 312.44, 313.62, 314.48, 315.29, 315.9, 316.37, 316.51, 316.41, 316.58, 317.07, 317.5, 317.56, 317.79, 317.99, 318.09, 318.01, 318.2, 318.48, 318.55, 318.31, 317.76, 317.75, 318.05, 318.56, 318.85, 319.6, 320.54, 321.46, 322.56, 323.42, 324.79, 326.29, 327.75, 329.06, 330.44, 331.74, 333.29, 334.92, 336.14, 337.35, 338.39, 339.32, 340.59, 341.66, 342.49, 344.03, 345.19, 346.31, 347.47, 348.41, 349.61, 350.78, 352.8, 354.91, 356.99, 358.89, 360.84, 362.65, 364.6]}}], "watch": [{"symbol": "HONASA", "company": "Honasa Consumer Ltd.", "sector": "Fast Moving Consumer Goods", "setup": "Trend continuation", "score": 84.2408, "close": 558.85, "chg_pct": 0.0587, "trigger": 574.0198, "stop": 523.5246, "risk_pct": 8.7968, "rsi": 63.3545, "adx": 30.7533, "rs20": 0.0484, "vol_ratio": 14.1683, "room_r": null, "below_min": true}, {"symbol": "ZYDUSLIFE", "company": "Zydus Lifesciences Ltd.", "sector": "Healthcare", "setup": "Trend continuation", "score": 83.4238, "close": 1333.5, "chg_pct": 0.0641, "trigger": 1360.6706, "stop": 1271.404, "risk_pct": 6.5605, "rsi": 73.6645, "adx": 16.678, "rs20": 0.0923, "vol_ratio": 4.6326, "room_r": null, "below_min": true}, {"symbol": "COFORGE", "company": "Coforge Ltd.", "sector": "Information Technology", "setup": "Trend continuation", "score": 83.2431, "close": 2258.0, "chg_pct": 0.0, "trigger": 2293.3576, "stop": 2190.4933, "risk_pct": 4.4853, "rsi": 64.0058, "adx": 14.6976, "rs20": 0.0849, "vol_ratio": 0.3124, "room_r": null, "below_min": true}, {"symbol": "MANKIND", "company": "Mankind Pharma Ltd.", "sector": "Healthcare", "setup": "Trend continuation", "score": 83.2164, "close": 2810.7, "chg_pct": 0.0017, "trigger": 2837.7231, "stop": 2722.377, "risk_pct": 4.0647, "rsi": 67.9272, "adx": 44.3191, "rs20": 0.0536, "vol_ratio": 1.5023, "room_r": null, "below_min": true}, {"symbol": "NYKAA", "company": "FSN E-Commerce Ventures Ltd.", "sector": "Consumer Services", "setup": "Trend continuation", "score": 82.052, "close": 379.1, "chg_pct": 0.008, "trigger": 383.5002, "stop": 363.8997, "risk_pct": 5.1109, "rsi": 60.275, "adx": 37.7361, "rs20": 0.0599, "vol_ratio": 0.951, "room_r": null, "below_min": true}, {"symbol": "MARICO", "company": "Marico Ltd.", "sector": "Fast Moving Consumer Goods", "setup": "Trend continuation", "score": 80.6574, "close": 957.35, "chg_pct": 0.0076, "trigger": 961.8092, "stop": 928.7908, "risk_pct": 3.4329, "rsi": 62.5186, "adx": 43.1108, "rs20": 0.0395, "vol_ratio": 0.4638, "room_r": null, "below_min": true}, {"symbol": "SUNPHARMA", "company": "Sun Pharmaceutical Industries Ltd.", "sector": "Healthcare", "setup": "Trend continuation", "score": 77.9082, "close": 2075.0, "chg_pct": -0.0045, "trigger": 2099.6263, "stop": 1988.9666, "risk_pct": 5.2704, "rsi": 71.9399, "adx": 40.8875, "rs20": 0.0916, "vol_ratio": 1.2904, "room_r": null, "below_min": true}, {"symbol": "DATAPATTNS", "company": "Data Patterns (India) Ltd.", "sector": "Capital Goods", "setup": "Trend continuation", "score": 76.0074, "close": 5068.0, "chg_pct": 0.0038, "trigger": 5167.9039, "stop": 4645.3065, "risk_pct": 10.1124, "rsi": 71.4088, "adx": 31.663, "rs20": 0.2157, "vol_ratio": 1.8708, "room_r": null, "below_min": true}], "regime_block": false, "backtest": {"start": "2025-12-17", "end": "2026-12-17", "rebalances": 50, "summary": {"trades": 17, "win_rate": 70.5882, "avg_r": 1.0344, "median_r": 0.3573, "total_r": 17.584, "profit_factor": 5.121, "t1_rate": 23.5294, "trail_rate": 5.8824, "stop_rate": 23.5294, "avg_hold": 19.0, "avg_ret_pct": 6.5382, "signals": 33, "trigger_rate": 51.5152, "status_counts": {"not_triggered": 11, "closed": 10, "open": 7, "cancelled": 2, "pending": 2, "skipped (capital/limit)": 1}, "total_return_pct": 17.3925, "max_drawdown_pct": -3.0972, "max_open_positions": 7, "nifty_return_pct": -0.613}, "baseline": {"trades": 241, "win_rate": 44.8133, "avg_r": 0.1303, "median_r": -0.3743, "total_r": 31.4127, "profit_factor": 1.2492, "t1_rate": 24.8963, "trail_rate": 7.8838, "stop_rate": 46.888, "avg_hold": 18.0622, "avg_ret_pct": 1.3581}, "by_setup": [{"group": "breakout", "trades": 3, "win_rate": 0.0, "avg_r": -0.7298, "median_r": -1.0325, "total_r": -2.1895, "profit_factor": 0.0, "t1_rate": 0.0, "trail_rate": 0.0, "stop_rate": 66.6667, "avg_hold": 13.6667, "avg_ret_pct": -5.0331}, {"group": "squeeze", "trades": 1, "win_rate": 100.0, "avg_r": 1.9039, "median_r": 1.9039, "total_r": 1.9039, "profit_factor": null, "t1_rate": 100.0, "trail_rate": 100.0, "stop_rate": 0.0, "avg_hold": 30.0, "avg_ret_pct": 9.7564}, {"group": "trend", "trades": 13, "win_rate": 84.6154, "avg_r": 1.3746, "median_r": 0.6852, "total_r": 17.8696, "profit_factor": 9.6018, "t1_rate": 23.0769, "trail_rate": 0.0, "stop_rate": 15.3846, "avg_hold": 19.3846, "avg_ret_pct": 8.9609}], "by_regime": [{"group": "Bullish", "trades": 17, "win_rate": 70.5882, "avg_r": 1.0344, "median_r": 0.3573, "total_r": 17.584, "profit_factor": 5.121, "t1_rate": 23.5294, "trail_rate": 5.8824, "stop_rate": 23.5294, "avg_hold": 19.0, "avg_ret_pct": 6.5382}], "by_exit": {"open (last close)": 7, "time stop": 5, "stop-loss": 4, "EMA20 trail": 1}, "equity": [{"date": "2025-12-17", "v": 0.0}, {"date": "2025-12-18", "v": 0.0}, {"date": "2025-12-19", "v": 0.0}, {"date": "2025-12-22", "v": 0.0}, {"date": "2025-12-23", "v": 0.0}, {"date": "2025-12-24", "v": 0.0}, {"date": "2025-12-26", "v": 0.0}, {"date": "2025-12-29", "v": 0.0}, {"date": "2025-12-30", "v": 0.0}, {"date": "2025-12-31", "v": 0.0}, {"date": "2026-01-01", "v": 0.0}, {"date": "2026-01-02", "v": 0.0}, {"date": "2026-01-05", "v": 0.0}, {"date": "2026-01-06", "v": 0.0}, {"date": "2026-01-07", "v": 0.0}, {"date": "2026-01-08", "v": 0.0}, {"date": "2026-01-09", "v": 0.0}, {"date": "2026-01-12", "v": -1.032}, {"date": "2026-01-13", "v": -1.032}, {"date": "2026-01-14", "v": -1.032}, {"date": "2026-01-15", "v": -1.032}, {"date": "2026-01-16", "v": -1.032}, {"date": "2026-01-19", "v": -1.032}, {"date": "2026-01-20", "v": -1.032}, {"date": "2026-01-21", "v": -1.032}, {"date": "2026-01-22", "v": -2.069}, {"date": "2026-01-23", "v": -3.097}, {"date": "2026-01-27", "v": -3.097}, {"date": "2026-01-28", "v": -3.097}, {"date": "2026-01-29", "v": -3.097}, {"date": "2026-01-30", "v": 1.655}, {"date": "2026-02-02", "v": 3.548}, {"date": "2026-02-03", "v": 3.548}, {"date": "2026-02-04", "v": 3.548}, {"date": "2026-02-05", "v": 3.548}, {"date": "2026-02-06", "v": 3.548}, {"date": "2026-02-09", "v": 3.548}, {"date": "2026-02-10", "v": 3.548}, {"date": "2026-02-11", "v": 3.548}, {"date": "2026-02-12", "v": 3.548}, {"date": "2026-02-13", "v": 3.548}, {"date": "2026-02-16", "v": 3.548}, {"date": "2026-02-17", "v": 3.548}, {"date": "2026-02-18", "v": 3.548}, {"date": "2026-02-19", "v": 3.548}, {"date": "2026-02-20", "v": 3.548}, {"date": "2026-02-23", "v": 3.548}, {"date": "2026-02-24", "v": 3.548}, {"date": "2026-02-25", "v": 3.548}, {"date": "2026-02-26", "v": 3.548}, {"date": "2026-02-27", "v": 3.548}, {"date": "2026-03-02", "v": 3.548}, {"date": "2026-03-04", "v": 3.548}, {"date": "2026-03-05", "v": 3.548}, {"date": "2026-03-06", "v": 3.548}, {"date": "2026-03-09", "v": 3.548}, {"date": "2026-03-10", "v": 3.548}, {"date": "2026-03-11", "v": 3.548}, {"date": "2026-03-12", "v": 3.548}, {"date": "2026-03-13", "v": 3.548}, {"date": "2026-03-16", "v": 3.548}, {"date": "2026-03-17", "v": 3.548}, {"date": "2026-03-18", "v": 3.548}, {"date": "2026-03-19", "v": 3.548}, {"date": "2026-03-20", "v": 3.548}, {"date": "2026-03-23", "v": 3.548}, {"date": "2026-03-24", "v": 3.548}, {"date": "2026-03-25", "v": 3.548}, {"date": "2026-03-27", "v": 3.548}, {"date": "2026-03-30", "v": 3.548}, {"date": "2026-04-01", "v": 3.548}, {"date": "2026-04-02", "v": 3.548}, {"date": "2026-04-06", "v": 3.548}, {"date": "2026-04-07", "v": 3.548}, {"date": "2026-04-08", "v": 3.548}, {"date": "2026-04-09", "v": 3.548}, {"date": "2026-04-10", "v": 3.548}, {"date": "2026-04-13", "v": 3.548}, {"date": "2026-04-15", "v": 3.548}, {"date": "2026-04-16", "v": 3.548}, {"date": "2026-04-17", "v": 3.548}, {"date": "2026-04-20", "v": 3.548}, {"date": "2026-04-21", "v": 3.548}, {"date": "2026-04-22", "v": 3.548}, {"date": "2026-04-23", "v": 3.548}, {"date": "2026-04-24", "v": 3.548}, {"date": "2026-04-27", "v": 3.548}, {"date": "2026-04-28", "v": 3.548}, {"date": "2026-04-29", "v": 3.548}, {"date": "2026-04-30", "v": 3.548}, {"date": "2026-05-04", "v": 3.548}, {"date": "2026-05-05", "v": 3.548}, {"date": "2026-05-06", "v": 3.548}, {"date": "2026-05-07", "v": 3.548}, {"date": "2026-05-08", "v": 3.548}, {"date": "2026-05-11", "v": 3.548}, {"date": "2026-05-12", "v": 3.548}, {"date": "2026-05-13", "v": 3.548}, {"date": "2026-05-14", "v": 3.548}, {"date": "2026-05-15", "v": 3.548}, {"date": "2026-05-18", "v": 3.548}, {"date": "2026-05-19", "v": 3.548}, {"date": "2026-05-20", "v": 3.548}, {"date": "2026-05-21", "v": 3.548}, {"date": "2026-05-22", "v": 3.548}, {"date": "2026-05-25", "v": 3.548}, {"date": "2026-05-26", "v": 3.548}, {"date": "2026-05-27", "v": 3.548}, {"date": "2026-05-29", "v": 3.548}, {"date": "2026-06-01", "v": 3.548}, {"date": "2026-06-02", "v": 3.548}, {"date": "2026-06-03", "v": 3.548}, {"date": "2026-06-04", "v": 3.548}, {"date": "2026-06-05", "v": 3.548}, {"date": "2026-06-08", "v": 3.548}, {"date": "2026-06-09", "v": 3.548}, {"date": "2026-06-10", "v": 3.548}, {"date": "2026-06-11", "v": 3.548}, {"date": "2026-06-12", "v": 3.548}, {"date": "2026-06-15", "v": 3.548}, {"date": "2026-06-16", "v": 3.548}, {"date": "2026-06-17", "v": 3.548}, {"date": "2026-06-18", "v": 3.548}, {"date": "2026-06-19", "v": 3.548}, {"date": "2026-06-22", "v": 3.548}, {"date": "2026-06-23", "v": 3.548}, {"date": "2026-06-24", "v": 3.548}, {"date": "2026-06-25", "v": 3.548}, {"date": "2026-06-29", "v": 3.548}, {"date": "2026-06-30", "v": 3.548}, {"date": "2026-07-01", "v": 3.548}, {"date": "2026-07-02", "v": 3.548}, {"date": "2026-07-03", "v": 3.548}, {"date": "2026-07-06", "v": 3.548}, {"date": "2026-07-07", "v": 3.548}, {"date": "2026-07-08", "v": 3.548}, {"date": "2026-07-09", "v": 3.548}, {"date": "2026-07-10", "v": 3.548}, {"date": "2026-07-13", "v": 3.548}, {"date": "2026-07-14", "v": 3.548}, {"date": "2026-07-15", "v": 3.548}, {"date": "2026-07-16", "v": 3.548}, {"date": "2026-07-17", "v": 3.548}, {"date": "2026-07-20", "v": 3.548}, {"date": "2026-07-21", "v": 3.548}, {"date": "2026-07-22", "v": 2.509}, {"date": "2026-07-23", "v": 2.509}, {"date": "2026-07-24", "v": 2.509}, {"date": "2026-07-27", "v": 2.509}, {"date": "2026-07-28", "v": 2.509}, {"date": "2026-07-29", "v": 2.509}, {"date": "2026-07-30", "v": 2.509}, {"date": "2026-07-31", "v": 2.509}, {"date": "2026-08-03", "v": 2.509}, {"date": "2026-08-04", "v": 2.509}, {"date": "2026-08-05", "v": 2.509}, {"date": "2026-08-06", "v": 2.509}, {"date": "2026-08-07", "v": 2.509}, {"date": "2026-08-10", "v": 2.509}, {"date": "2026-08-11", "v": 2.509}, {"date": "2026-08-12", "v": 2.509}, {"date": "2026-08-13", "v": 2.509}, {"date": "2026-08-14", "v": 2.509}, {"date": "2026-08-17", "v": 2.509}, {"date": "2026-08-18", "v": 2.509}, {"date": "2026-08-19", "v": 2.509}, {"date": "2026-08-20", "v": 2.509}, {"date": "2026-08-21", "v": 2.509}, {"date": "2026-08-24", "v": 2.509}, {"date": "2026-08-25", "v": 2.509}, {"date": "2026-08-26", "v": 3.673}, {"date": "2026-08-27", "v": 3.673}, {"date": "2026-08-28", "v": 3.673}, {"date": "2026-08-31", "v": 3.673}, {"date": "2026-09-01", "v": 3.673}, {"date": "2026-09-02", "v": 3.673}, {"date": "2026-09-03", "v": 6.491}, {"date": "2026-09-04", "v": 6.491}, {"date": "2026-09-07", "v": 6.491}, {"date": "2026-09-08", "v": 6.491}, {"date": "2026-09-09", "v": 6.491}, {"date": "2026-09-10", "v": 6.491}, {"date": "2026-09-11", "v": 6.491}, {"date": "2026-09-15", "v": 6.491}, {"date": "2026-09-16", "v": 6.491}, {"date": "2026-09-17", "v": 6.551}, {"date": "2026-09-18", "v": 6.551}, {"date": "2026-09-21", "v": 6.551}, {"date": "2026-09-22", "v": 6.551}, {"date": "2026-09-23", "v": 6.551}, {"date": "2026-09-24", "v": 13.447}, {"date": "2026-09-25", "v": 13.447}, {"date": "2026-09-28", "v": 13.447}, {"date": "2026-09-29", "v": 13.447}, {"date": "2026-09-30", "v": 13.447}, {"date": "2026-10-01", "v": 13.447}, {"date": "2026-10-05", "v": 13.447}, {"date": "2026-10-06", "v": 13.447}, {"date": "2026-10-07", "v": 13.447}, {"date": "2026-10-08", "v": 13.447}, {"date": "2026-10-09", "v": 13.447}, {"date": "2026-10-12", "v": 13.447}, {"date": "2026-10-13", "v": 13.447}, {"date": "2026-10-14", "v": 13.447}, {"date": "2026-10-15", "v": 13.447}, {"date": "2026-10-16", "v": 13.447}, {"date": "2026-10-19", "v": 13.447}, {"date": "2026-10-21", "v": 13.447}, {"date": "2026-10-22", "v": 13.447}, {"date": "2026-10-23", "v": 13.447}, {"date": "2026-10-26", "v": 13.447}, {"date": "2026-10-27", "v": 13.447}, {"date": "2026-10-28", "v": 13.447}, {"date": "2026-10-29", "v": 13.447}, {"date": "2026-10-30", "v": 13.447}, {"date": "2026-11-02", "v": 13.447}, {"date": "2026-11-03", "v": 13.447}, {"date": "2026-11-04", "v": 13.447}, {"date": "2026-11-05", "v": 13.447}, {"date": "2026-11-06", "v": 13.447}, {"date": "2026-11-09", "v": 13.447}, {"date": "2026-11-11", "v": 13.447}, {"date": "2026-11-12", "v": 13.447}, {"date": "2026-11-13", "v": 13.447}, {"date": "2026-11-16", "v": 13.447}, {"date": "2026-11-17", "v": 13.447}, {"date": "2026-11-18", "v": 13.447}, {"date": "2026-11-19", "v": 13.447}, {"date": "2026-11-20", "v": 13.447}, {"date": "2026-11-23", "v": 13.447}, {"date": "2026-11-25", "v": 13.447}, {"date": "2026-11-26", "v": 13.447}, {"date": "2026-11-27", "v": 13.447}, {"date": "2026-11-30", "v": 13.447}, {"date": "2026-12-01", "v": 13.447}, {"date": "2026-12-02", "v": 13.447}, {"date": "2026-12-03", "v": 13.447}, {"date": "2026-12-04", "v": 13.447}, {"date": "2026-12-07", "v": 13.447}, {"date": "2026-12-08", "v": 13.447}, {"date": "2026-12-09", "v": 13.447}, {"date": "2026-12-10", "v": 13.447}, {"date": "2026-12-11", "v": 13.447}, {"date": "2026-12-14", "v": 13.447}, {"date": "2026-12-15", "v": 13.447}, {"date": "2026-12-16", "v": 13.447}, {"date": "2026-12-17", "v": 17.393}], "nifty": [{"date": "2025-12-17", "v": 0.0}, {"date": "2025-12-18", "v": -0.012}, {"date": "2025-12-19", "v": 0.573}, {"date": "2025-12-22", "v": 1.371}, {"date": "2025-12-23", "v": 1.389}, {"date": "2025-12-24", "v": 1.253}, {"date": "2025-12-26", "v": 0.867}, {"date": "2025-12-29", "v": 0.479}, {"date": "2025-12-30", "v": 0.466}, {"date": "2025-12-31", "v": 1.205}, {"date": "2026-01-01", "v": 1.27}, {"date": "2026-01-02", "v": 1.975}, {"date": "2026-01-05", "v": 1.672}, {"date": "2026-01-06", "v": 1.395}, {"date": "2026-01-07", "v": 1.248}, {"date": "2026-01-08", "v": 0.226}, {"date": "2026-01-09", "v": -0.524}, {"date": "2026-01-12", "v": -0.11}, {"date": "2026-01-13", "v": -0.334}, {"date": "2026-01-14", "v": -0.592}, {"date": "2026-01-15", "v": -0.592}, {"date": "2026-01-16", "v": -0.481}, {"date": "2026-01-19", "v": -0.903}, {"date": "2026-01-20", "v": -2.27}, {"date": "2026-01-21", "v": -2.56}, {"date": "2026-01-22", "v": -2.048}, {"date": "2026-01-23", "v": -2.982}, {"date": "2026-01-27", "v": -2.491}, {"date": "2026-01-28", "v": -1.843}, {"date": "2026-01-29", "v": -1.548}, {"date": "2026-01-30", "v": -1.928}, {"date": "2026-02-02", "v": -2.828}, {"date": "2026-02-03", "v": -0.352}, {"date": "2026-02-04", "v": -0.165}, {"date": "2026-02-05", "v": -0.681}, {"date": "2026-02-06", "v": -0.484}, {"date": "2026-02-09", "v": 0.189}, {"date": "2026-02-10", "v": 0.452}, {"date": "2026-02-11", "v": 0.524}, {"date": "2026-02-12", "v": -0.044}, {"date": "2026-02-13", "v": -1.346}, {"date": "2026-02-16", "v": -0.526}, {"date": "2026-02-17", "v": -0.361}, {"date": "2026-02-18", "v": 0.003}, {"date": "2026-02-19", "v": -1.411}, {"date": "2026-02-20", "v": -0.958}, {"date": "2026-02-23", "v": -0.409}, {"date": "2026-02-24", "v": -1.526}, {"date": "2026-02-25", "v": -1.302}, {"date": "2026-02-26", "v": -1.247}, {"date": "2026-02-27", "v": -2.478}, {"date": "2026-03-02", "v": -3.691}, {"date": "2026-03-04", "v": -5.183}, {"date": "2026-03-05", "v": -4.077}, {"date": "2026-03-06", "v": -5.299}, {"date": "2026-03-09", "v": -6.935}, {"date": "2026-03-10", "v": -6.03}, {"date": "2026-03-11", "v": -7.559}, {"date": "2026-03-12", "v": -8.441}, {"date": "2026-03-13", "v": -10.332}, {"date": "2026-03-16", "v": -9.333}, {"date": "2026-03-17", "v": -8.666}, {"date": "2026-03-18", "v": -7.904}, {"date": "2026-03-19", "v": -10.908}, {"date": "2026-03-20", "v": -10.473}, {"date": "2026-03-23", "v": -12.804}, {"date": "2026-03-24", "v": -11.256}, {"date": "2026-03-25", "v": -9.73}, {"date": "2026-03-27", "v": -11.615}, {"date": "2026-03-30", "v": -13.506}, {"date": "2026-04-01", "v": -12.159}, {"date": "2026-04-02", "v": -12.028}, {"date": "2026-04-06", "v": -11.04}, {"date": "2026-04-07", "v": -10.438}, {"date": "2026-04-08", "v": -7.054}, {"date": "2026-04-09", "v": -7.915}, {"date": "2026-04-10", "v": -6.848}, {"date": "2026-04-13", "v": -7.653}, {"date": "2026-04-15", "v": -6.148}, {"date": "2026-04-16", "v": -6.282}, {"date": "2026-04-17", "v": -5.674}, {"date": "2026-04-20", "v": -5.63}, {"date": "2026-04-21", "v": -4.81}, {"date": "2026-04-22", "v": -5.579}, {"date": "2026-04-23", "v": -6.373}, {"date": "2026-04-24", "v": -7.439}, {"date": "2026-04-27", "v": -6.685}, {"date": "2026-04-28", "v": -7.06}, {"date": "2026-04-29", "v": -6.356}, {"date": "2026-04-30", "v": -7.053}, {"date": "2026-05-04", "v": -6.582}, {"date": "2026-05-05", "v": -6.917}, {"date": "2026-05-06", "v": -5.762}, {"date": "2026-05-07", "v": -5.778}, {"date": "2026-05-08", "v": -6.361}, {"date": "2026-05-11", "v": -7.757}, {"date": "2026-05-12", "v": -9.447}, {"date": "2026-05-13", "v": -9.319}, {"date": "2026-05-14", "v": -8.246}, {"date": "2026-05-15", "v": -8.424}, {"date": "2026-05-18", "v": -8.399}, {"date": "2026-05-19", "v": -8.523}, {"date": "2026-05-20", "v": -8.364}, {"date": "2026-05-21", "v": -8.381}, {"date": "2026-05-22", "v": -8.131}, {"date": "2026-05-25", "v": -6.921}, {"date": "2026-05-26", "v": -7.378}, {"date": "2026-05-27", "v": -7.403}, {"date": "2026-05-29", "v": -8.795}, {"date": "2026-06-01", "v": -9.435}, {"date": "2026-06-02", "v": -9.044}, {"date": "2026-06-03", "v": -9.346}, {"date": "2026-06-04", "v": -9.303}, {"date": "2026-06-05", "v": -9.496}, {"date": "2026-06-08", "v": -10.44}, {"date": "2026-06-09", "v": -9.979}, {"date": "2026-06-10", "v": -10.084}, {"date": "2026-06-11", "v": -10.291}, {"date": "2026-06-12", "v": -8.504}, {"date": "2026-06-15", "v": -7.609}, {"date": "2026-06-16", "v": -7.086}, {"date": "2026-06-17", "v": -6.712}, {"date": "2026-06-18", "v": -6.393}, {"date": "2026-06-19", "v": -6.993}, {"date": "2026-06-22", "v": -6.645}, {"date": "2026-06-23", "v": -7.725}, {"date": "2026-06-24", "v": -6.96}, {"date": "2026-06-25", "v": -6.827}, {"date": "2026-06-29", "v": -7.252}, {"date": "2026-06-30", "v": -7.564}, {"date": "2026-07-01", "v": -7.021}, {"date": "2026-07-02", "v": -6.363}, {"date": "2026-07-03", "v": -5.995}, {"date": "2026-07-06", "v": -5.377}, {"date": "2026-07-07", "v": -5.499}, {"date": "2026-07-08", "v": -7.5}, {"date": "2026-07-09", "v": -7.188}, {"date": "2026-07-10", "v": -6.242}, {"date": "2026-07-13", "v": -6.226}, {"date": "2026-07-14", "v": -6.842}, {"date": "2026-07-15", "v": -6.74}, {"date": "2026-07-16", "v": -6.762}, {"date": "2026-07-17", "v": -5.749}, {"date": "2026-07-20", "v": -6.12}, {"date": "2026-07-21", "v": -6.317}, {"date": "2026-07-22", "v": -7.058}, {"date": "2026-07-23", "v": -7.549}, {"date": "2026-07-24", "v": -7.944}, {"date": "2026-07-27", "v": -7.059}, {"date": "2026-07-28", "v": -7.1}, {"date": "2026-07-29", "v": -6.075}, {"date": "2026-07-30", "v": -5.815}, {"date": "2026-07-31", "v": -5.558}, {"date": "2026-08-03", "v": -4.045}, {"date": "2026-08-04", "v": -4.662}, {"date": "2026-08-05", "v": -4.624}, {"date": "2026-08-06", "v": -4.58}, {"date": "2026-08-07", "v": -4.833}, {"date": "2026-08-10", "v": -4.782}, {"date": "2026-08-11", "v": -5.217}, {"date": "2026-08-12", "v": -5.355}, {"date": "2026-08-13", "v": -5.51}, {"date": "2026-08-14", "v": -5.626}, {"date": "2026-08-17", "v": -5.929}, {"date": "2026-08-18", "v": -6.444}, {"date": "2026-08-19", "v": -6.74}, {"date": "2026-08-20", "v": -6.146}, {"date": "2026-08-21", "v": -6.068}, {"date": "2026-08-24", "v": -6.195}, {"date": "2026-08-25", "v": -5.748}, {"date": "2026-08-26", "v": -6.239}, {"date": "2026-08-27", "v": -6.692}, {"date": "2026-08-28", "v": -6.363}, {"date": "2026-08-31", "v": -6.732}, {"date": "2026-09-01", "v": -6.827}, {"date": "2026-09-02", "v": -7.375}, {"date": "2026-09-03", "v": -7.534}, {"date": "2026-09-04", "v": -7.44}, {"date": "2026-09-07", "v": -7.899}, {"date": "2026-09-08", "v": -8.457}, {"date": "2026-09-09", "v": -9.245}, {"date": "2026-09-10", "v": -9.066}, {"date": "2026-09-11", "v": -9.375}, {"date": "2026-09-15", "v": -10.457}, {"date": "2026-09-16", "v": -10.074}, {"date": "2026-09-17", "v": -9.869}, {"date": "2026-09-18", "v": -9.575}, {"date": "2026-09-21", "v": -9.312}, {"date": "2026-09-22", "v": -9.642}, {"date": "2026-09-23", "v": -9.186}, {"date": "2026-09-24", "v": -10.672}, {"date": "2026-09-25", "v": -10.373}, {"date": "2026-09-28", "v": -11.768}, {"date": "2026-09-29", "v": -12.016}, {"date": "2026-09-30", "v": -12.387}, {"date": "2026-10-01", "v": -13.156}, {"date": "2026-10-05", "v": -12.637}, {"date": "2026-10-06", "v": -11.784}, {"date": "2026-10-07", "v": -12.454}, {"date": "2026-10-08", "v": -13.892}, {"date": "2026-10-09", "v": -12.774}, {"date": "2026-10-12", "v": -13.383}, {"date": "2026-10-13", "v": -11.994}, {"date": "2026-10-14", "v": -12.378}, {"date": "2026-10-15", "v": -10.927}, {"date": "2026-10-16", "v": -10.351}, {"date": "2026-10-19", "v": -11.347}, {"date": "2026-10-21", "v": -11.647}, {"date": "2026-10-22", "v": -12.127}, {"date": "2026-10-23", "v": -12.466}, {"date": "2026-10-26", "v": -11.873}, {"date": "2026-10-27", "v": -11.886}, {"date": "2026-10-28", "v": -12.083}, {"date": "2026-10-29", "v": -11.162}, {"date": "2026-10-30", "v": -10.711}, {"date": "2026-11-02", "v": -9.209}, {"date": "2026-11-03", "v": -7.776}, {"date": "2026-11-04", "v": -7.196}, {"date": "2026-11-05", "v": -4.965}, {"date": "2026-11-06", "v": -3.053}, {"date": "2026-11-09", "v": -2.997}, {"date": "2026-11-11", "v": -2.183}, {"date": "2026-11-12", "v": -2.011}, {"date": "2026-11-13", "v": -2.611}, {"date": "2026-11-16", "v": -2.043}, {"date": "2026-11-17", "v": -1.67}, {"date": "2026-11-18", "v": -2.288}, {"date": "2026-11-19", "v": -1.178}, {"date": "2026-11-20", "v": -0.07}, {"date": "2026-11-23", "v": -1.816}, {"date": "2026-11-25", "v": 0.003}, {"date": "2026-11-26", "v": 0.255}, {"date": "2026-11-27", "v": -0.819}, {"date": "2026-11-30", "v": 1.286}, {"date": "2026-12-01", "v": 0.289}, {"date": "2026-12-02", "v": -0.575}, {"date": "2026-12-03", "v": -0.659}, {"date": "2026-12-04", "v": -0.463}, {"date": "2026-12-07", "v": 0.398}, {"date": "2026-12-08", "v": 0.452}, {"date": "2026-12-09", "v": 0.561}, {"date": "2026-12-10", "v": -0.384}, {"date": "2026-12-11", "v": 0.4}, {"date": "2026-12-14", "v": 0.437}, {"date": "2026-12-15", "v": 0.318}, {"date": "2026-12-16", "v": -0.588}, {"date": "2026-12-17", "v": -0.613}], "trades": [{"signal_date": "2025-12-17", "symbol": "SHRIRAMFIN", "sector": "Financial Services", "setup": "squeeze", "regime": "Bullish", "score": 86.8282, "entry_date": "2025-12-19", "entry": 865.7335, "stop": 822.5072, "t1": 952.1861, "t2": null, "exit_date": "2026-02-02", "exit_reason": "EMA20 trail", "bars_held": 30.0, "ret_pct": 9.7564, "net_r": 1.9039}, {"signal_date": "2025-12-17", "symbol": "NATIONALUM", "sector": "Metals & Mining", "setup": "trend", "regime": "Bullish", "score": 86.5912, "entry_date": "2025-12-18", "entry": 272.8344, "stop": 256.6671, "t1": 305.169, "t2": null, "exit_date": "2026-01-30", "exit_reason": "time stop", "bars_held": 30.0, "ret_pct": 28.4347, "net_r": 4.7564}, {"signal_date": "2025-12-24", "symbol": "IIFL", "sector": "Financial Services", "setup": "breakout", "regime": "Bullish", "score": 89.5289, "entry_date": "2025-12-26", "entry": 602.9764, "stop": 562.3281, "t1": 684.2731, "t2": null, "exit_date": "2026-01-22", "exit_reason": "stop-loss", "bars_held": 20.0, "ret_pct": -6.7413, "net_r": -1.0371}, {"signal_date": "2025-12-24", "symbol": "CUB", "sector": "Financial Services", "setup": "trend", "regime": "Bullish", "score": 85.5684, "entry_date": "2025-12-26", "entry": 221.3513, "stop": 204.7636, "t1": 254.5102, "t2": null, "exit_date": "2026-01-12", "exit_reason": "stop-loss", "bars_held": 12.0, "ret_pct": -7.4938, "net_r": -1.0334}, {"signal_date": "2026-01-01", "symbol": "SANSERA", "sector": "Automobile and Auto Components", "setup": "breakout", "regime": "Bullish", "score": 89.4138, "entry_date": "2026-01-02", "entry": 1798.5249, "stop": 1660.2076, "t1": 2075.1595, "t2": null, "exit_date": "2026-01-23", "exit_reason": "stop-loss", "bars_held": 16.0, "ret_pct": -7.6906, "net_r": -1.0325}, {"signal_date": "2026-07-15", "symbol": "GRANULES", "sector": "Healthcare", "setup": "trend", "regime": "Bullish", "score": 87.5837, "entry_date": "2026-07-16", "entry": 904.6535, "stop": 853.3344, "t1": 1007.2916, "t2": null, "exit_date": "2026-07-22", "exit_reason": "stop-loss", "bars_held": 5.0, "ret_pct": -5.6728, "net_r": -1.0441}, {"signal_date": "2026-07-15", "symbol": "ATHERENERG", "sector": "Automobile and Auto Components", "setup": "trend", "regime": "Bullish", "score": 87.3998, "entry_date": "2026-07-16", "entry": 1325.0, "stop": 1185.0185, "t1": 1603.3982, "t2": null, "exit_date": "2026-08-26", "exit_reason": "time stop", "bars_held": 30.0, "ret_pct": 12.8, "net_r": 1.1879}, {"signal_date": "2026-07-22", "symbol": "LAURUSLABS", "sector": "Healthcare", "setup": "trend", "regime": "Bullish", "score": 85.3567, "entry_date": "2026-07-24", "entry": 1596.5121, "stop": 1515.7607, "t1": 1758.015, "t2": null, "exit_date": "2026-09-03", "exit_reason": "time stop", "bars_held": 30.0, "ret_pct": 14.7192, "net_r": 2.8607}, {"signal_date": "2026-08-05", "symbol": "AETHER", "sector": "Chemicals", "setup": "trend", "regime": "Bullish", "score": 85.1207, "entry_date": "2026-08-06", "entry": 1610.142, "stop": 1460.1581, "t1": 1910.1097, "t2": null, "exit_date": "2026-09-17", "exit_reason": "time stop", "bars_held": 30.0, "ret_pct": 0.8172, "net_r": 0.0609}, {"signal_date": "2026-08-12", "symbol": "WELCORP", "sector": "Capital Goods", "setup": "trend", "regime": "Bullish", "score": 88.623, "entry_date": "2026-08-13", "entry": 1878.3209, "stop": 1785.779, "t1": 2063.4047, "t2": null, "exit_date": "2026-09-24", "exit_reason": "time stop", "bars_held": 30.0, "ret_pct": 34.2435, "net_r": 6.8997}, {"signal_date": "2026-11-09", "symbol": "ATHERENERG", "sector": "Automobile and Auto Components", "setup": "trend", "regime": "Bullish", "score": 88.9928, "entry_date": "2026-11-11", "entry": 1879.3517, "stop": 1724.4483, "t1": 2189.1585, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 26.0, "ret_pct": 15.7314, "net_r": 1.8783}, {"signal_date": "2026-11-09", "symbol": "SANSERA", "sector": "Automobile and Auto Components", "setup": "trend", "regime": "Bullish", "score": 88.5987, "entry_date": "2026-11-12", "entry": 4735.0756, "stop": 4233.1866, "t1": 5738.8534, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 25.0, "ret_pct": 10.8282, "net_r": 0.998}, {"signal_date": "2026-11-25", "symbol": "WELSPUNLIV", "sector": "Textiles", "setup": "trend", "regime": "Bullish", "score": 86.4204, "entry_date": "2026-11-26", "entry": 280.1678, "stop": 248.1722, "t1": 344.1591, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 16.0, "ret_pct": 4.3303, "net_r": 0.3573}, {"signal_date": "2026-12-02", "symbol": "ACUTAAS", "sector": "Healthcare", "setup": "trend", "regime": "Bullish", "score": 86.2726, "entry_date": "2026-12-03", "entry": 4152.0, "stop": 3926.5644, "t1": 4596.5359, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 11.0, "ret_pct": 1.3487, "net_r": 0.2024}, {"signal_date": "2026-12-09", "symbol": "SAILIFE", "sector": "Healthcare", "setup": "trend", "regime": "Bullish", "score": 88.874, "entry_date": "2026-12-10", "entry": 2037.9524, "stop": 1871.6439, "t1": 2370.5694, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 6.0, "ret_pct": 5.8415, "net_r": 0.6852}, {"signal_date": "2026-12-09", "symbol": "MOTILALOFS", "sector": "Financial Services", "setup": "breakout", "regime": "Bullish", "score": 88.0394, "entry_date": "2026-12-11", "entry": 1295.3456, "stop": 1196.2543, "t1": 1493.5283, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 5.0, "ret_pct": -0.6674, "net_r": -0.1199}, {"signal_date": "2026-12-16", "symbol": "NAVINFLUOR", "sector": "Chemicals", "setup": "trend", "regime": "Bullish", "score": 88.5409, "entry_date": "2026-12-17", "entry": 11891.9926, "stop": 11275.0074, "t1": 13125.9628, "t2": null, "exit_date": "2026-12-17", "exit_reason": "open (last close)", "bars_held": 1.0, "ret_pct": 0.5635, "net_r": 0.0604}]}, "disclaimer": "Ye sirf educational/research ke liye hai, SEBI-registered investment advice nahi hai.", "title_prefix": "Swing Scanner (Weekly Elite)", "nav": [{"href": "../index.html", "text": "Daily report"}, {"href": "../weekly.html", "text": "Weekly High-Accuracy"}, {"href": "../archive.html", "text": "Purani reports"}]};
+
+// ---------------------------------------------------------------- helpers
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'style') el.setAttribute('style', v);
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return el;
+}
+const NS = 'http://www.w3.org/2000/svg';
+function s(tag, attrs, text) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+  if (text != null) el.textContent = text;
+  return el;
+}
+const fx = (x, d) => { const v = Number(x).toFixed(d); return /^-0\.?0*$/.test(v) ? v.slice(1) : v; };
+const dp = x => Math.abs(x) < 1000 ? 2 : 0;
+const inr = (x, d) => x == null ? '—' : '₹' + Number(x).toLocaleString('en-IN', {minimumFractionDigits: d ?? dp(x), maximumFractionDigits: d ?? dp(x)});
+const pct = (x, d = 1) => x == null ? '—' : (x > 0 && fx(x, d) !== fx(0, d) ? '+' : '') + fx(x, d) + '%';
+const num = (x, d = 1) => x == null ? '—' : fx(x, d);
+const rr = x => x == null ? '—' : (x > 0 ? '+' : '') + fx(x, 2) + 'R';
+const vol = x => x == null ? '—' : x >= 1e7 ? fx(x / 1e7, 2) + ' Cr' : x >= 1e5 ? fx(x / 1e5, 1) + ' L' : Number(x).toLocaleString('en-IN');
+const dlabel = d => { const t = new Date(d + 'T00:00:00'); return t.toLocaleDateString('en-IN', {day: '2-digit', month: 'short'}); };
+const dlong = d => { const t = new Date(d + 'T00:00:00'); return t.toLocaleDateString('en-IN', {day: '2-digit', month: 'short', year: 'numeric'}); };
+function niceTicks(lo, hi, n = 5) {
+  const span = hi - lo || 1, raw = span / n, mag = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / mag;
+  const st = (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(lo / st) * st; v <= hi + st * 1e-6; v += st) out.push(+v.toFixed(8));
+  return out;
+}
+function spread(items, gap, lo, hi) {
+  items.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < items.length; i++) if (items[i].y - items[i - 1].y < gap) items[i].y = items[i - 1].y + gap;
+  const n = items.length;
+  if (n && items[n - 1].y > hi) {
+    items[n - 1].y = hi;
+    for (let i = n - 2; i >= 0; i--) if (items[i + 1].y - items[i].y < gap) items[i].y = items[i + 1].y - gap;
+  }
+  if (n && items[0].y < lo) { items[0].y = lo; for (let i = 1; i < n; i++) if (items[i].y - items[i - 1].y < gap) items[i].y = items[i - 1].y + gap; }
+  return items;
+}
+const tip = $('#tip');
+function showTip(rows, title, cx, cy) {
+  tip.replaceChildren(h('div', {class: 'tt', text: title}), ...rows.map(([k, v]) => h('div', {class: 'r'}, h('span', {text: k}), h('span', {text: v}))));
+  tip.hidden = false;
+  const r = tip.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+  let x = cx + 14, y = cy + 14;
+  if (x + r.width > W - 8) x = cx - r.width - 14;
+  if (y + r.height > H - 8) y = cy - r.height - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => { tip.hidden = true; };
+function onResize(el, fn) {
+  let w = 0, t;
+  new ResizeObserver(() => { const nw = el.clientWidth; if (nw && Math.abs(nw - w) > 2) { w = nw; clearTimeout(t); t = setTimeout(fn, 60); } }).observe(el);
+}
+function sortableTable(cols, rows) {
+  // cols: [{key, label, l (left align), fmt, cls}]
+  const tbl = h('table', {class: 't'});
+  const thead = h('thead'), tr = h('tr'), tbody = h('tbody');
+  let sortKey = null, dir = -1;
+  const render = () => {
+    const rs = sortKey == null ? rows : [...rows].sort((a, b) => {
+      const x = a[sortKey], y = b[sortKey];
+      if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir;
+    });
+    tbody.replaceChildren(...rs.map(r => h('tr', null, ...cols.map(c => h('td', {class: [c.l ? 'l' : '', c.cls ? c.cls(r) : ''].join(' ').trim() || null, text: c.fmt ? c.fmt(r[c.key], r) : (r[c.key] ?? '—')})))));
+  };
+  cols.forEach(c => {
+    const b = h('button', {class: 'th-btn', type: 'button', 'aria-sort': 'none', text: c.label});
+    b.addEventListener('click', () => {
+      dir = sortKey === c.key ? -dir : (c.l ? 1 : -1); sortKey = c.key;
+      thead.querySelectorAll('.th-btn').forEach(x => x.setAttribute('aria-sort', 'none'));
+      b.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending');
+      render();
+    });
+    tr.append(h('th', {class: c.l ? 'l' : null, scope: 'col'}, b));
+  });
+  thead.append(tr); tbl.append(thead, tbody); render();
+  return tbl;
+}
+function plainTable(cols, rows) {
+  return h('table', {class: 't'},
+    h('thead', null, h('tr', null, ...cols.map(c => h('th', {class: c.l ? 'l' : null, scope: 'col'}, h('span', {class: 'th', text: c.label}))))),
+    h('tbody', null, ...rows.map(r => h('tr', null, ...cols.map(c => h('td', {class: [c.l ? 'l' : '', c.cls ? c.cls(r) : ''].join(' ').trim() || null, text: c.fmt ? c.fmt(r[c.key], r) : (r[c.key] ?? '—')}))))));
+}
+const signCls = k => r => r[k] == null ? '' : r[k] > 0 ? 'posv' : r[k] < 0 ? 'neg' : '';
+
+// ---------------------------------------------------------------- theme
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.th;
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.dataset.theme = t;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+}));
+
+// ---------------------------------------------------------------- header + regime
+const D = DATA, C = D.config, RG = D.regime;
+$('#title').textContent = `${D.title_prefix || 'Swing Scanner'} · Top ${C.top_n} · ${dlong(D.asof)}`;
+$('#subtitle').textContent = `Data: ${dlong(D.asof)} ka closing candle (Yahoo Finance daily OHLCV; delivery: NSE bhavcopy) · Universe: ${D.universe} (${D.counts.with_data} stocks) · Report bana: ${D.generated}`;
+$('#disc').append(h('b', {text: 'Disclaimer: '}), D.disclaimer + ' Levels ek rule-based plan hain, guaranteed outcome nahi. Har trade me SL zaroori hai; position size apne risk ke hisaab se rakhein.');
+$('#foot').textContent = D.disclaimer;
+if (D.nav && D.nav.length) {
+  const nav = $('#nav'); nav.hidden = false; nav.style.marginTop = '6px';
+  D.nav.forEach((l, i) => { if (i) nav.append(' · '); nav.append(h('a', {href: l.href, text: l.text})); });
+}
+$('#regime-sub').textContent = `Position size multiplier x${num(RG.mult, 2)} (har pick ki quantity isi se adjust hai)`;
+const regTiles = [
+  ['Regime', RG.label, `Size x${num(RG.mult, 2)} · Nifty ${RG.label === 'Bullish' ? 'EMA20 > EMA50 ke upar' : RG.label === 'Neutral' ? 'EMA200 ke upar, EMA50 kamzor' : 'EMA200 ke neeche'}`],
+  ['Nifty 50', Number(RG.nifty).toLocaleString('en-IN', {maximumFractionDigits: 0}), `1M ${pct(RG.nifty_1m == null ? null : RG.nifty_1m * 100)}`],
+  ['Nifty vs EMAs', `${RG.nifty > RG.ema50 ? 'Above' : 'Below'} EMA50`, `EMA20 ${Math.round(RG.ema20).toLocaleString('en-IN')} · EMA50 ${Math.round(RG.ema50).toLocaleString('en-IN')} · EMA200 ${Math.round(RG.ema200).toLocaleString('en-IN')}`],
+  ['India VIX', RG.vix == null ? 'data unavailable' : num(RG.vix, 1), RG.vix == null ? '' : RG.vix > 22 ? 'High — size kam' : RG.vix < 14 ? 'Low — calm market' : 'Normal range'],
+  ['Breadth > EMA50', RG.breadth50 == null ? '—' : fx(RG.breadth50, 0) + '%', 'Universe ke stocks jo apne EMA50 ke upar hain'],
+  ['Breadth > EMA200', RG.breadth200 == null ? '—' : fx(RG.breadth200, 0) + '%', 'Long-term uptrend me stocks'],
+];
+$('#regime-tiles').append(...regTiles.map(([l, v, n]) => h('div', {class: 'tile'}, h('div', {class: 'lab', text: l}), h('div', {class: 'val', text: v}), h('div', {class: 'note', text: n}))));
+(RG.notes || []).forEach(n => $('#regime-notes').append(h('li', {text: n})));
+if (!(RG.notes || []).length) $('#regime-notes').remove();
+
+const how = [
+  `Ye scan ${dlong(D.asof)} ke close par bana hai. Agle ${C.entry_valid_days} session me hi entry valid hai.`,
+  'Entry: Trigger price par BUY STOP-LIMIT order. Price trigger cross na kare to trade skip — chase na karein.',
+  'Entry ke turant baad Stop-loss order lagayein. SL se pehle price gir jaye (trigger se pehle) to order cancel.',
+  `T1 (${C.t1_r}R) par ${fx(C.t1_book_pct, 0)}% quantity book karein aur baaki ka SL entry price (breakeven) par le aayein.`,
+  C.t2_r ? `Baaki ${C.t2_r}R (T2) par, ya ${C.time_stop_days} session ke baad exit.` : `Baaki position ko chalne dein: daily close EMA${C.trail_ema} ke neeche aaye tab exit, ya ${C.time_stop_days} session ke baad.`,
+  `Har trade me capital ka ${C.risk_pct}% x regime multiplier hi risk; ek sector me max ${C.max_per_sector}, kul max ${C.max_open_positions} open positions.`,
+  C.bullish_only ? 'Nayi entries sirf jab market regime Bullish ho (Nifty EMA50 ke upar, EMA20 > EMA50). Purani positions apne SL/trail se chalti rahein.' : 'Regime filter off (--all-regimes): Neutral/Bearish market me size apne aap kam hota hai.',
+];
+$('#how').append(...how.map(t => h('li', {text: t})));
+
+// ---------------------------------------------------------------- funnel
+const ct = D.counts;
+const steps = [['Universe (index constituents)', ct.universe], ['Price data mila', ct.with_data], ['Saare hard filters pass', ct.passed], ['Named setup mila', ct.with_setup], [`Score ≥ ${C.min_score} (eligible)`, ct.eligible], ['Final picks', D.picks.length]];
+const fmax = Math.max(...steps.map(x => x[1]), 1);
+$('#funnel').append(...steps.map(([l, n]) => h('div', {class: 'fstep'}, h('div', {class: 'fwrap'}, h('span', {text: l}), h('div', {class: 'fbar', style: `width:${Math.max(0.5, n / fmax * 100)}%`})), h('div', {class: 'fnum', text: String(n)}))));
+$('#funnel-sub').textContent = `${ct.passed} stocks filters se nikle; inme se ${ct.with_setup} me clear setup`;
+const rmax = Math.max(...D.reasons.map(r => r.n), 1);
+$('#reasons').append(...D.reasons.map(r => h('div', {class: 'hb', title: `${r.reason}: ${r.n}`}, h('span', {class: 't', text: r.reason}), h('div', null, h('div', {class: 'b', style: `width:${r.n / rmax * 100}%`})), h('span', {class: 'n', text: String(r.n)}))));
+
+// ---------------------------------------------------------------- plan table
+$('#picks-h').textContent = D.picks.length ? `Top ${D.picks.length} picks — trade plan` : D.regime_block ? `Aaj koi pick nahi — market ${RG.label}` : 'Aaj koi pick nahi';
+$('#picks-sub').textContent = D.picks.length < C.top_n
+  ? `Sirf ${D.picks.length} stocks ne saare rules pass kiye — zabardasti ${C.top_n} nahi bhare`
+  : `Capital ${inr(C.capital, 0)} · risk ${C.risk_pct}%/trade · regime x${num(RG.mult, 2)}`;
+if (D.picks.length) {
+  const rows = D.picks.map(p => ({...p, close: p.ind.close, trigger: p.plan.trigger, stop: p.plan.stop, t1: p.plan.t1, t2: p.plan.t2, ref: p.plan.ref, risk_pct: p.plan.risk_pct, room_r: p.plan.room_r, qty: p.size.qty, cap: p.size.capital_used, risk_amt: p.size.risk_amount}));
+  $('#plan-table').append(plainTable([
+    {key: 'rank', label: '#', l: 1}, {key: 'symbol', label: 'Stock', l: 1}, {key: 'setup_label', label: 'Setup', l: 1},
+    {key: 'score', label: 'Score', fmt: (v, r) => `${fx(v, 0)} (${r.grade})`}, {key: 'close', label: 'Close', fmt: v => inr(v)},
+    {key: 'trigger', label: 'Buy above', fmt: v => inr(v)}, {key: 'stop', label: 'Stop-loss', fmt: v => inr(v)},
+    {key: 'risk_pct', label: 'Risk %', fmt: v => fx(v, 1) + '%'}, {key: 't1', label: `T1 (${C.t1_r}R, ${fx(C.t1_book_pct, 0)}%)`, fmt: v => inr(v)},
+    {key: 't2', label: C.t2_r ? `T2 (${C.t2_r}R)` : 'Baaki exit', fmt: v => v == null ? `close < EMA${C.trail_ema}` : inr(v)},
+    {key: 'ref', label: `${C.ref_r}R ref`, fmt: v => inr(v)},
+    {key: 'room_r', label: 'Swing high tak', fmt: v => v == null ? 'blue sky' : fx(v, 1) + 'R'}, {key: 'qty', label: 'Qty', fmt: v => String(v)},
+    {key: 'cap', label: 'Capital', fmt: v => inr(v, 0)}, {key: 'risk_amt', label: 'Risk ₹', fmt: v => inr(v, 0)},
+  ], rows));
+} else {
+  $('#plan-table').append(h('div', {class: 'empty', text: D.regime_block
+    ? `Market regime abhi ${RG.label} hai. Rule: nayi swing entries sirf Bullish regime me (backtest me isse drawdown kaafi kam raha). Candidates neeche watchlist me hain; zid ho to --all-regimes se chalayein.`
+    : 'Aaj market/stock conditions me koi setup saare rules pass nahi kar paaya. Cash me rehna bhi ek valid decision hai — watchlist dekhte rahein.'}));
+}
+
+// ---------------------------------------------------------------- candlestick chart
+function candleChart(host, p) {
+  const ch = p.chart, pl = p.plan, N = ch.d.length;
+  const draw = () => {
+    const W = Math.max(300, host.clientWidth), ml = 50, mr = 112, top = 8, H1 = 280, gap = 16, H2 = 64, xb = 20;
+    const H = top + H1 + gap + H2 + xb, future = Math.max(8, Math.round(N * 0.1));
+    const pw = W - ml - mr, step = pw / (N + future), bw = Math.max(1, Math.min(9, step * 0.62));
+    const x = i => ml + step * (i + 0.5);
+    const top_lv = pl.t2 != null ? Math.max(pl.t2, pl.ref) : pl.ref;
+    let lo = Math.min(...ch.l.filter(v => v != null), pl.stop), hi = Math.max(...ch.h.filter(v => v != null), top_lv);
+    const showRes = pl.resistance != null && pl.resistance <= hi * 1.12;
+    if (showRes) hi = Math.max(hi, pl.resistance);
+    const pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
+    const y = v => top + (hi - v) / (hi - lo) * H1;
+    const vb = top + H1 + gap + H2, vmax = Math.max(...ch.v.filter(v => v != null), 1);
+    const yv = v => vb - v / vmax * H2;
+    const svg = s('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0,
+      'aria-label': `${p.symbol} daily candlestick chart, last ${N} sessions, with EMA20, EMA50 and trade plan levels. Arrow keys se candles dekhein.`});
+    // grid + price ticks
+    niceTicks(lo, hi, 5).forEach(t => {
+      svg.append(s('line', {class: 'gridl', x1: ml, x2: ml + pw, y1: y(t), y2: y(t)}));
+      svg.append(s('text', {class: 'axis-t', x: ml - 6, y: y(t) + 3.5, 'text-anchor': 'end'}, Number(t).toLocaleString('en-IN')));
+    });
+    // month ticks
+    let lastM = '';
+    ch.d.forEach((d, i) => {
+      const m = d.slice(0, 7);
+      if (m !== lastM) {
+        if (lastM) {
+          svg.append(s('line', {class: 'gridl', x1: x(i) - step / 2, x2: x(i) - step / 2, y1: top, y2: vb}));
+          svg.append(s('text', {class: 'axis-t', x: x(i) - step / 2 + 3, y: vb + 14}, new Date(d + 'T00:00:00').toLocaleDateString('en-IN', {month: 'short'})));
+        }
+        lastM = m;
+      }
+    });
+    // plan zones in the future area
+    const zx = x(N - 1) + step * 0.8, zw = ml + pw - zx;
+    svg.append(s('rect', {class: 'zone-r', x: zx, y: y(pl.ref), width: zw, height: y(pl.trigger) - y(pl.ref)}));
+    svg.append(s('rect', {class: 'zone-k', x: zx, y: y(pl.trigger), width: zw, height: y(pl.stop) - y(pl.trigger)}));
+    // EMA lines
+    const path = arr => arr.map((v, i) => v == null ? '' : `${i && arr[i - 1] != null ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+    svg.append(s('path', {class: 'ema50', d: path(ch.e50)}));
+    svg.append(s('path', {class: 'ema20', d: path(ch.e20)}));
+    // candles
+    for (let i = 0; i < N; i++) {
+      const o = ch.o[i], c = ch.c[i], up = c >= o;
+      svg.append(s('line', {class: up ? 'w-up' : 'w-dn', x1: x(i), x2: x(i), y1: y(ch.h[i]), y2: y(ch.l[i])}));
+      const yt = y(Math.max(o, c)), hh = Math.max(1, Math.abs(y(o) - y(c)));
+      svg.append(s('rect', {class: up ? 'c-up' : 'c-dn', x: x(i) - bw / 2, y: yt, width: bw, height: hh, rx: bw > 4 ? 1 : 0}));
+    }
+    // plan levels + right labels
+    const lv = [
+      {k: `${C.ref_r}R ref`, v: pl.ref, cls: 'lvl', mut: true}, {k: 'T1', v: pl.t1, cls: 'lvl'}, {k: 'Buy above', v: pl.trigger, cls: 'lvl trg'},
+      {k: 'Stop-loss', v: pl.stop, cls: 'lvl'},
+    ];
+    if (pl.t2 != null) lv.unshift({k: 'T2', v: pl.t2, cls: 'lvl'});
+    if (showRes) lv.push({k: 'Resistance', v: pl.resistance, cls: 'lvl', mut: true});
+    lv.forEach(l => svg.append(s('line', {class: l.cls, x1: ml, x2: ml + pw, y1: y(l.v), y2: y(l.v)})));
+    const labs = spread(lv.map(l => ({...l, y: y(l.v)})), 13, top + 6, top + H1 - 2);
+    labs.forEach(l => svg.append(s('text', {class: 'lvl-t' + (l.mut ? ' mut' : ''), x: ml + pw + 6, y: l.y + 3.5}, `${l.k} ${inr(l.v)}`)));
+    if (pl.resistance != null && !showRes) svg.append(s('text', {class: 'lvl-t mut', x: ml + pw + 6, y: top + 6}, `Res ${inr(pl.resistance)} ↑`));
+    // volume panel
+    svg.append(s('line', {class: 'base', x1: ml, x2: ml + pw, y1: vb, y2: vb}));
+    svg.append(s('text', {class: 'axis-t', x: ml - 6, y: vb - H2 + 8, 'text-anchor': 'end'}, 'Vol'));
+    for (let i = 0; i < N; i++) if (ch.v[i] != null) svg.append(s('rect', {class: 'volb' + (i === N - 1 ? ' last' : ''), x: x(i) - bw / 2, y: yv(ch.v[i]), width: bw, height: Math.max(0.5, vb - yv(ch.v[i]))}));
+    svg.append(s('path', {class: 'v20', d: ch.v20.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${yv(v).toFixed(1)}`).join('')}));
+    svg.append(s('text', {class: 'lvl-t mut', x: ml + pw + 6, y: yv(ch.v20[N - 1]) + 3.5}, `20D avg ${vol(ch.v20[N - 1])}`));
+    // hover layer
+    const xh = s('line', {class: 'xh', x1: 0, x2: 0, y1: top, y2: vb, visibility: 'hidden'});
+    svg.append(xh);
+    const ov = s('rect', {x: ml, y: top, width: pw, height: vb - top, fill: 'transparent'});
+    svg.append(ov);
+    const show = (i, cx, cy) => {
+      i = Math.max(0, Math.min(N - 1, i));
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+      const prev = i ? ch.c[i - 1] : null;
+      showTip([
+        ['Open', inr(ch.o[i])], ['High', inr(ch.h[i])], ['Low', inr(ch.l[i])], ['Close', inr(ch.c[i])],
+        ['Change', prev ? pct((ch.c[i] / prev - 1) * 100, 2) : '—'], ['Volume', vol(ch.v[i])], ['Vol 20D avg', vol(ch.v20[i])],
+        ['EMA20', inr(ch.e20[i])], ['EMA50', inr(ch.e50[i])],
+      ], `${p.symbol} · ${dlong(ch.d[i])}`, cx, cy);
+      return i;
+    };
+    let cur = N - 1;
+    ov.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); cur = show(Math.floor((e.clientX - r.left - ml) / step), e.clientX, e.clientY); });
+    ov.addEventListener('pointerleave', () => { xh.setAttribute('visibility', 'hidden'); hideTip(); });
+    svg.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); cur += e.key === 'ArrowLeft' ? -1 : 1; cur = Math.max(0, Math.min(N - 1, cur));
+      const r = svg.getBoundingClientRect(); show(cur, r.left + x(cur), r.top + top + 10);
+    });
+    svg.addEventListener('blur', () => { xh.setAttribute('visibility', 'hidden'); hideTip(); });
+    host.replaceChildren(svg);
+  };
+  draw(); onResize(host, draw);
+}
+
+// ---------------------------------------------------------------- pick cards
+const COMP = [['sc_mom', 'Momentum 6M/12M', C.w_mom], ['sc_rs', 'RS 3M vs Nifty', C.w_rs], ['sc_trend', 'Trend', C.w_trend],
+  ['sc_setup', 'Setup', C.w_setup], ['sc_vol', 'Volume', C.w_volume], ['sc_sec', 'Sector strength', C.w_sector || 0]]
+  .filter(([, , mx]) => mx > 0);
+D.picks.forEach(p => {
+  const pl = p.plan, sz = p.size, ex = p.extras, ind = p.ind;
+  const chartHost = h('div', {class: 'chart-host'});
+  const legend = h('div', {class: 'legend'},
+    h('span', null, h('i', {class: 'sw', style: 'background:var(--pos)'}), 'Up candle'),
+    h('span', null, h('i', {class: 'sw', style: 'background:var(--neg)'}), 'Down candle'),
+    h('span', null, h('i', {class: 'ln', style: 'border-color:var(--s3)'}), 'EMA20'),
+    h('span', null, h('i', {class: 'ln', style: 'border-color:var(--ink2);border-top-style:dashed'}), 'EMA50'),
+    h('span', null, h('i', {class: 'sw', style: 'background:var(--pos);opacity:.35'}), `Reward zone (trigger→${C.ref_r}R)`),
+    h('span', null, h('i', {class: 'sw', style: 'background:var(--neg);opacity:.35'}), 'Risk zone (SL→trigger)'));
+  const levels = h('div', {class: 'levels'},
+    ...[pl.t2 != null ? ['T2 (' + C.t2_r + 'R)', pl.t2, pct((pl.t2 / pl.trigger - 1) * 100)] : [`Baaki ${fx(100 - C.t1_book_pct, 0)}%`, null, `close < EMA${C.trail_ema} par exit`],
+      [`${C.ref_r}R reference`, pl.ref, pct((pl.ref / pl.trigger - 1) * 100) + ' (exit nahi)'],
+      [`T1 (${C.t1_r}R · ${fx(C.t1_book_pct, 0)}% book)`, pl.t1, pct((pl.t1 / pl.trigger - 1) * 100)],
+      ['Buy above (trigger)', pl.trigger, `close se ${pct((pl.trigger / ind.close - 1) * 100)}`], ['Stop-loss', pl.stop, pct(-pl.risk_pct)],
+      ['Pichhla swing high', pl.resistance, pl.resistance == null ? 'blue sky' : fx(pl.room_r, 1) + 'R door']]
+      .flatMap(([k, v, d]) => [h('span', {class: 'k', text: k}), h('span', {class: 'v', text: v == null ? '' : inr(v)}), h('span', {class: 'd', text: d})]));
+  const sizing = h('div', {class: 'kv'},
+    ...[['Quantity', String(sz.qty)], ['Capital lagega', `${inr(sz.capital_used, 0)} (${fx(sz.capital_used / C.capital * 100, 1)}%)`],
+      ['Risk agar SL hit', `${inr(sz.risk_amount, 0)} (${fx(sz.risk_amount / C.capital * 100, 2)}%)`], ['Risk/share', `${inr(pl.risk)} · ${pl.stop_basis}`],
+      ['Entry valid', `${C.entry_valid_days} session`], ['Time stop', `${C.time_stop_days} session`]]
+      .map(([k, v]) => h('div', null, h('span', {class: 'k', text: k}), h('span', {class: 'v', text: v}))));
+  const meters = h('div', {class: 'meters'},
+    ...COMP.map(([k, l, mx]) => h('div', {class: 'mrow'}, h('span', {text: l}), h('div', {class: 'meter', role: 'img', 'aria-label': `${l} ${fx(p.comps[k], 1)} of ${mx}`}, h('i', {style: `width:${Math.max(0, p.comps[k] / mx * 100)}%`})), h('span', {class: 'n', text: `${fx(p.comps[k], 1)}/${mx}`}))),
+    ...[['Checks (results/delivery/fundamentals)', p.comps.adj]]
+      .filter(([, v]) => v).map(([l, v]) => h('div', {class: 'mrow'}, h('span', {text: l, style: 'grid-column:1 / 3'}), h('span', {class: 'n ' + (v > 0 ? 'posv' : 'neg'), text: (v > 0 ? '+' : '') + fx(v, 1)}))));
+  const checks = h('div', {class: 'checks'}, ...p.checks.map(c => h('div', {class: 'ck'},
+    h('span', {class: 'ic ' + (c.ok == null ? 'na' : c.ok ? 'ok' : 'no'), 'aria-label': c.ok == null ? 'unknown' : c.ok ? 'pass' : 'fail', text: c.ok == null ? '?' : c.ok ? '✓' : '✗'}),
+    h('div', null, h('div', {class: 'nm', text: c.name}), h('div', {class: 'dt', text: c.detail})))));
+  const passN = p.checks.filter(c => c.ok).length;
+  const last = p.chart.d.map((d, i) => ({d, o: p.chart.o[i], h: p.chart.h[i], l: p.chart.l[i], c: p.chart.c[i], v: p.chart.v[i], e20: p.chart.e20[i], e50: p.chart.e50[i]})).slice(-20).reverse();
+  const card = h('article', {class: 'pcard', id: 'pick-' + p.symbol},
+    h('div', {class: 'phd'},
+      h('div', {class: 'id'}, h('div', {class: 'rank', text: String(p.rank)}),
+        h('div', null, h('div', {class: 'sym', text: p.symbol}), h('div', {class: 'co', text: `${p.company} · ${p.sector}`}))),
+      h('div', {class: 'badges'}, h('span', {class: 'chip setup', text: p.setup_label}),
+        h('span', {class: 'chip', text: `Close ${inr(ind.close)} (${pct(ind.chg_pct * 100)})`}),
+        h('span', {class: 'chip', text: `ATR ${fx(ind.atr_pct, 1)}%`}),
+        h('span', {class: 'scorebig'}, fx(p.score, 0), h('small', {text: ' /100 '})), h('span', {class: 'grade', text: p.grade}))),
+    h('div', {class: 'pbody'},
+      h('div', null, legend, chartHost),
+      h('div', {class: 'plan'},
+        h('div', {class: 'box'}, h('h4', {text: 'Trade plan'}), levels),
+        h('div', {class: 'box'}, h('h4', {text: 'Position sizing'}), sizing, sz.capped ? h('div', {class: 'small', style: 'margin-top:6px', text: `Position ${C.max_position_pct}% capital cap se limit hua`}) : null),
+        h('div', {class: 'box'}, h('h4', {text: 'Score breakdown'}), meters))),
+    h('h3', {style: 'margin-top:16px', text: `Parameter checklist — ${passN}/${p.checks.length} pass`}),
+    checks,
+    h('div', {class: 'lists'},
+      h('div', {class: 'why'}, h('h4', {text: 'Kyun shortlist hua'}), h('ul', null, ...p.why.map(t => h('li', {text: t})))),
+      h('div', {class: 'risk'}, h('h4', {text: 'Risks / dhyan rakhein'}), h('ul', null, ...p.risks.map(t => h('li', {text: t}))))),
+    h('details', null, h('summary', {text: 'Chart data table (last 20 sessions)'}), h('div', {class: 'tbl-wrap'}, plainTable([
+      {key: 'd', label: 'Date', l: 1, fmt: v => dlong(v)}, {key: 'o', label: 'Open', fmt: v => inr(v)}, {key: 'h', label: 'High', fmt: v => inr(v)},
+      {key: 'l', label: 'Low', fmt: v => inr(v)}, {key: 'c', label: 'Close', fmt: v => inr(v)}, {key: 'v', label: 'Volume', fmt: v => vol(v)},
+      {key: 'e20', label: 'EMA20', fmt: v => inr(v)}, {key: 'e50', label: 'EMA50', fmt: v => inr(v)}], last))));
+  $('#cards').append(card);
+  candleChart(chartHost, p);
+});
+
+// ---------------------------------------------------------------- watchlist
+if (D.watch.length) {
+  $('#watch').append(sortableTable([
+    {key: 'symbol', label: 'Stock', l: 1}, {key: 'sector', label: 'Sector', l: 1}, {key: 'setup', label: 'Setup', l: 1},
+    {key: 'score', label: 'Score', fmt: (v, r) => fx(v, 0) + (r.below_min ? ' *' : '')}, {key: 'close', label: 'Close', fmt: v => inr(v)},
+    {key: 'chg_pct', label: 'Day %', fmt: v => pct(v * 100), cls: signCls('chg_pct')}, {key: 'trigger', label: 'Buy above', fmt: v => inr(v)},
+    {key: 'stop', label: 'SL', fmt: v => inr(v)}, {key: 'risk_pct', label: 'Risk %', fmt: v => fx(v, 1) + '%'},
+    {key: 'rsi', label: 'RSI', fmt: v => fx(v, 0)}, {key: 'adx', label: 'ADX', fmt: v => fx(v, 0)},
+    {key: 'rs20', label: 'RS 1M', fmt: v => pct(v * 100), cls: signCls('rs20')}, {key: 'vol_ratio', label: 'Vol x', fmt: v => fx(v, 1)},
+    {key: 'room_r', label: 'Room', fmt: v => v == null ? 'blue sky' : fx(v, 1) + 'R'},
+  ], D.watch));
+  if (D.watch.some(w => w.below_min)) $('#watch').append(h('p', {class: 'small', style: 'margin:8px 0 0', text: `* Score ${C.min_score} se kam — sirf nazar rakhne ke liye`}));
+} else $('#watch').append(h('div', {class: 'empty', text: 'Koi aur candidate nahi'}));
+
+// ---------------------------------------------------------------- backtest
+function lineChart(host, series, opts) {
+  const draw = () => {
+    const W = Math.max(300, host.clientWidth), ml = 48, mr = 120, top = 10, ph = 240, xb = 22, H = top + ph + xb, pw = W - ml - mr;
+    const n = series[0].pts.length, x = i => ml + (n > 1 ? i / (n - 1) : 0.5) * pw;
+    const all = series.flatMap(sr => sr.pts.map(p => p.v));
+    let lo = Math.min(0, ...all), hi = Math.max(0, ...all); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+    const y = v => top + (hi - v) / (hi - lo) * ph;
+    const svg = s('svg', {width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', tabindex: 0, 'aria-label': opts.label});
+    niceTicks(lo, hi, 5).forEach(t => {
+      svg.append(s('line', {class: t === 0 ? 'base' : 'gridl', x1: ml, x2: ml + pw, y1: y(t), y2: y(t)}));
+      svg.append(s('text', {class: 'axis-t', x: ml - 6, y: y(t) + 3.5, 'text-anchor': 'end'}, fx(t, Math.abs(hi - lo) < 6 ? 1 : 0) + '%'));
+    });
+    let lastM = '';
+    series[0].pts.forEach((p, i) => { const m = p.date.slice(0, 7); if (m !== lastM) { if (lastM && i < n - 3) svg.append(s('text', {class: 'axis-t', x: x(i), y: top + ph + 15, 'text-anchor': 'middle'}, new Date(p.date + 'T00:00:00').toLocaleDateString('en-IN', {month: 'short'}))); lastM = m; } });
+    series.forEach(sr => svg.append(s('path', {class: sr.cls, d: sr.pts.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join('')})));
+    const ends = spread(series.map(sr => ({t: `${sr.name} ${pct(sr.pts[n - 1].v)}`, y: y(sr.pts[n - 1].v)})), 14, top + 6, top + ph);
+    ends.forEach(e => svg.append(s('text', {class: 'end-t', x: ml + pw + 8, y: e.y + 4}, e.t)));
+    const xh = s('line', {class: 'xh', y1: top, y2: top + ph, visibility: 'hidden'}); svg.append(xh);
+    const dots = series.map((sr, k) => { const c = s('circle', {class: 'dot' + (k + 1), r: 4, visibility: 'hidden'}); svg.append(c); return c; });
+    const ov = s('rect', {x: ml, y: top, width: pw, height: ph, fill: 'transparent'}); svg.append(ov);
+    let cur = n - 1;
+    const show = (i, cx, cy) => {
+      i = Math.max(0, Math.min(n - 1, i));
+      xh.setAttribute('x1', x(i)); xh.setAttribute('x2', x(i)); xh.setAttribute('visibility', 'visible');
+      dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].pts[i].v)); d.setAttribute('visibility', 'visible'); });
+      showTip(series.map(sr => [sr.name, pct(sr.pts[i].v, 2)]), dlong(series[0].pts[i].date), cx, cy);
+      return i;
+    };
+    ov.addEventListener('pointermove', e => { const r = svg.getBoundingClientRect(); cur = show(Math.round((e.clientX - r.left - ml) / pw * (n - 1)), e.clientX, e.clientY); });
+    const hide = () => { xh.setAttribute('visibility', 'hidden'); dots.forEach(d => d.setAttribute('visibility', 'hidden')); hideTip(); };
+    ov.addEventListener('pointerleave', hide); svg.addEventListener('blur', hide);
+    svg.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); cur += e.key === 'ArrowLeft' ? -1 : 1; cur = Math.max(0, Math.min(n - 1, cur)); const r = svg.getBoundingClientRect(); show(cur, r.left + x(cur), r.top + top + 10); });
+    host.replaceChildren(svg);
+  };
+  draw(); onResize(host, draw);
+}
+const BT = D.backtest, btSec = $('#bt');
+if (!BT) {
+  btSec.append(h('div', {class: 'sec-head'}, h('h2', {text: 'Backtest'})),
+    h('div', {class: 'card small', text: 'Is run me backtest nahi chala. Rules ka pichhla performance dekhne ke liye: python swing_scan.py --backtest'}));
+} else {
+  const S = BT.summary, B = BT.baseline;
+  btSec.append(h('div', {class: 'sec-head'}, h('h2', {text: `Backtest — ${dlong(BT.start)} se ${dlong(BT.end)}`}),
+    h('span', {class: 'small', text: `${BT.rebalances} weekly scans · wahi rules · costs ${C.round_trip_cost_pct}% round-trip shamil`})));
+  if (!S.trades) btSec.append(h('div', {class: 'card small', text: 'Is period me koi trade trigger nahi hua.'}));
+  else {
+    const pf = S.profit_factor == null ? '—' : fx(S.profit_factor, 2);
+    const tiles = [
+      ['Trades', String(S.trades), `${S.signals} signals · ${fx(S.trigger_rate, 0)}% trigger hue`],
+      ['Win rate', fx(S.win_rate, 0) + '%', `T1 hit ${fx(S.t1_rate, 0)}% · full SL ${fx(S.stop_rate, 0)}%`],
+      ['Avg per trade', rr(S.avg_r), `Median ${rr(S.median_r)} · avg ${pct(S.avg_ret_pct, 2)} price move`],
+      ['Profit factor', pf, 'Gross jeet ÷ gross haar (R me)'],
+      ['Strategy return', pct(S.total_return_pct), `Simple (compounding nahi), ${C.risk_pct}% risk/trade · Nifty ${pct(S.nifty_return_pct)}`],
+      ['Max drawdown', pct(S.max_drawdown_pct), `Max ${S.max_open_positions} positions ek saath`],
+      ['Avg holding', fx(S.avg_hold, 1) + ' din', 'Entry se exit tak sessions'],
+      ['Baseline (saare setups)', B.trades ? rr(B.avg_r) : '—', B.trades ? `${B.trades} trades · win ${fx(B.win_rate, 0)}% — scoring ka edge isse compare karein` : ''],
+    ];
+    btSec.append(h('div', {class: 'tiles'}, ...tiles.map(([l, v, n]) => h('div', {class: 'tile'}, h('div', {class: 'lab', text: l}), h('div', {class: 'val', text: v}), h('div', {class: 'note', text: n})))));
+    const eqHost = h('div', {class: 'chart-host'});
+    const eqCard = h('div', {class: 'card', style: 'margin-top:14px'},
+      h('h3', {text: 'Equity curve vs Nifty 50 (% return, same base)'}),
+      h('div', {class: 'legend'}, h('span', null, h('i', {class: 'ln', style: 'border-color:var(--s1)'}), 'Strategy (top picks, closed-trade P&L)'), h('span', null, h('i', {class: 'ln', style: 'border-color:var(--s2)'}), 'Nifty 50 buy & hold')),
+      eqHost,
+      h('details', null, h('summary', {text: 'Equity data table (weekly)'}), h('div', {class: 'tbl-wrap'}, plainTable(
+        [{key: 'date', label: 'Date', l: 1, fmt: v => dlong(v)}, {key: 's', label: 'Strategy', fmt: v => pct(v, 2)}, {key: 'n', label: 'Nifty', fmt: v => pct(v, 2)}],
+        BT.equity.map((e, i) => ({date: e.date, s: e.v, n: BT.nifty[i] ? BT.nifty[i].v : null})).filter((_, i, a) => i % 5 === 0 || i === a.length - 1)))));
+    btSec.append(eqCard);
+    lineChart(eqHost, [{name: 'Strategy', cls: 'eq1', pts: BT.equity}, {name: 'Nifty', cls: 'eq2', pts: BT.nifty}], {label: 'Strategy equity curve versus Nifty 50, percent return'});
+    const gcols = [{key: 'group', label: 'Group', l: 1}, {key: 'trades', label: 'Trades'}, {key: 'win_rate', label: 'Win %', fmt: v => fx(v, 0) + '%'},
+      {key: 'avg_r', label: 'Avg R', fmt: v => rr(v), cls: signCls('avg_r')}, {key: 'total_r', label: 'Total R', fmt: v => rr(v), cls: signCls('total_r')},
+      {key: 'profit_factor', label: 'PF', fmt: v => v == null ? '—' : fx(v, 2)}, {key: 'avg_hold', label: 'Avg hold', fmt: v => fx(v, 1)}];
+    const SL = {breakout: 'Breakout', squeeze: 'Squeeze (VCP/NR7)', pullback: 'Pullback to EMA20', trend: 'Trend continuation'};
+    btSec.append(h('div', {class: 'grid2', style: 'margin-top:14px'},
+      h('div', {class: 'card tbl-wrap'}, h('h3', {text: 'Setup wise'}), plainTable(gcols, BT.by_setup.map(g => ({...g, group: SL[g.group] || g.group})))),
+      h('div', {class: 'card tbl-wrap'}, h('h3', {text: 'Market regime wise'}), plainTable(gcols, BT.by_regime),
+        h('h3', {style: 'margin-top:14px', text: 'Exit kaise hua'}),
+        plainTable([{key: 'k', label: 'Exit reason', l: 1}, {key: 'n', label: 'Trades'}], Object.entries(BT.by_exit).map(([k, n]) => ({k, n}))))));
+    btSec.append(h('details', {class: 'card'}, h('summary', {text: `Saare backtest trades (${BT.trades.length})`}), h('div', {class: 'tbl-wrap'}, sortableTable([
+      {key: 'signal_date', label: 'Signal', l: 1, fmt: v => dlong(v)}, {key: 'symbol', label: 'Stock', l: 1}, {key: 'setup', label: 'Setup', l: 1, fmt: v => SL[v] || v},
+      {key: 'regime', label: 'Regime', l: 1}, {key: 'score', label: 'Score', fmt: v => fx(v, 0)}, {key: 'entry', label: 'Entry', fmt: v => inr(v)},
+      {key: 'exit_reason', label: 'Exit', l: 1}, {key: 'bars_held', label: 'Days'}, {key: 'ret_pct', label: 'Move %', fmt: v => pct(v, 2), cls: signCls('ret_pct')},
+      {key: 'net_r', label: 'Net R', fmt: v => rr(v), cls: signCls('net_r')}], BT.trades))));
+  }
+  btSec.append(h('ul', {class: 'notes small'}, ...[
+    'Survivorship bias: aaj ke index constituents purane dates par use hue — jo stocks index se bahar ho gaye woh shamil nahi, isliye results thode optimistic ho sakte hain.',
+    'Results, fundamentals aur delivery checks backtest me apply nahi hote (sirf live scan me).',
+    `Capital limit: wahi position size jo live scan deta hai; free capital ya max ${C.max_open_positions} open positions ki limit par nayi pick skip. ${C.bullish_only ? 'Sirf Bullish regime me nayi entries.' : 'Har regime me entries.'}`,
+    'Baseline = har week ke saare setup wale stocks bina capital limit ke — scoring/ranking ka fark dekhne ke liye.',
+    'Ek hi candle me SL aur target dono touch hon to SL pehle maana (conservative). Gap-down me SL open price par fill.',
+    'Past performance future results ki guarantee nahi hai; market regime badalne par numbers bahut badal sakte hain.',
+  ].map(t => h('li', {text: t}))));
+}
+
+// ---------------------------------------------------------------- method
+const M = [
+  ['Universe & liquidity', [`Index: ${D.universe}; price ≥ ₹${C.min_price}; 20-din avg traded value ≥ ₹${C.min_adtv_cr} cr; kam se kam ${C.min_bars} sessions ka data.`,
+    `Hard filters: close > EMA200 aur EMA50 > EMA200; RSI ≤ ${C.max_rsi}; ATR% ${C.min_atr_pct}–${C.max_atr_pct}; EMA20 se ≤ ${C.max_ext_atr} ATR extension.`
+      + (C.min_sector_pct > 0 ? ` Sector top ${fx((1 - C.min_sector_pct) * 100, 0)}%;` : '')
+      + (C.min_rs_pct > 0 ? ` RS 3M top ${fx((1 - C.min_rs_pct) * 100, 0)}%;` : '')
+      + (C.min_room_r != null ? ` overhead resistance ≥ ${C.min_room_r}R door.` : ''),
+    'Aaj ka candle 3:45 PM IST ke baad hi final maana jaata hai; usse pehle chalane par pichhle din ka close use hota hai.']],
+  ['Setups', [`Breakout: close > pichhle ${C.breakout_lookback}-din high, volume ≥ ${C.breakout_vol_mult}x, candle upper 40% me close, level se ≤ ${C.breakout_max_ext * 100}% upar, EMA20 se ≤ ${C.breakout_max_atr_ext ?? C.max_ext_atr} ATR, day ≤ ${fx((C.breakout_max_chg_pct ?? 0.06) * 100, 0)}%, gap ≤ ${fx((C.breakout_max_gap_pct ?? 0.03) * 100, 0)}%, BB width ≤ ${fx((C.breakout_max_bbw_pct ?? 0.6) * 100, 0)}th pct.`,
+    `Squeeze (VCP/NR7): Bollinger bandwidth 6-mahine ke lowest ${C.squeeze_pctile * 100}% me, 52W high se ≤ ${C.squeeze_near_high * 100}% neeche, close > EMA20 > EMA50.`,
+    C.allow_pullback !== false
+      ? `Pullback: EMA20 > EMA50 > EMA200, pichhle 3 din me EMA20 touch, green candle EMA20 ke upar close, RSI ${C.pullback_rsi_low}–${C.pullback_rsi_high}, 52W high se ≤ ${C.pullback_near_high * 100}%.`
+      : 'Pullback setup is mode me off hai (high-accuracy filter).',
+    'Trend continuation: close > EMA20 > EMA50 aur 20-din high ke 2% ke andar.']],
+  ['Score (100)', [`Momentum ${C.w_mom}: 6-mahine return aur 12-mahine return (last 1 mahina chhodkar) ka poore universe me percentile.`,
+    `Relative strength ${C.w_rs}: 3-mahine me Nifty ke against return ka percentile.`,
+    `Trend ${C.w_trend}: Close > EMA20 > EMA50 > EMA200 (aadha) + EMA50 slope ka percentile (aadha).`,
+    `Setup ${C.w_setup}: breakout 100%, pullback 80%, squeeze 70%, trend continuation 50%.`,
+    `Volume ${C.w_volume}: up/down volume ≥ 1.2x aur OBV apne EMA20 ke upar.` + (C.w_sector ? ` Sector ${C.w_sector}: sector 1M RS rank percentile.` : ''),
+    'Live scan me top 25 par: results 14 din me −10, loss-making −5, high debt −3, delivery ±.',
+    'RSI, MACD, ADX checklist me dikhte hain, par score me nahi — 2023–2026 walk-forward tests me inka extra edge nahi mila.',
+    `Grade: A ≥ 75, B ≥ 65; pick ke liye score ≥ ${C.min_score}.`]],
+  ['Trade plan', [`Trigger = signal candle high + ${C.trigger_atr_buffer} ATR (buy-stop).`,
+    `Stop = recent swing low − 0.1 ATR, lekin distance ${C.stop_min_atr}–${C.stop_max_atr} ATR ke beech clip.`,
+    `T1 = ${C.t1_r}R par ${fx(C.t1_book_pct, 0)}% book, SL breakeven; baaki ${C.t2_r ? 'T2 = ' + C.t2_r + 'R' : 'close < EMA' + C.trail_ema + ' par exit'}; time stop ${C.time_stop_days} session. R = trigger − stop.`,
+    `Quantity = (capital × ${C.risk_pct}% × regime multiplier) ÷ R, max ${C.max_position_pct}% capital ek stock me.`,
+    'Pichhla swing high = pichhle 1 saal ke confirmed swing highs me se trigger ke upar sabse nazdeek wala (sirf information).']],
+];
+$('#method').append(...M.map(([t, items]) => h('div', {class: 'card'}, h('h3', {text: t}), h('ul', null, ...items.map(x => h('li', {text: x}))))));
+</script>
+</body>
+</html>
