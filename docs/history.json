@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-18",
+  "file": "reports/swing_2026-12-18.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "HONASA",
+    "setup": "Breakout",
+    "score": 94
+   },
+   {
+    "symbol": "WELSPUNLIV",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 93
+   },
+   {
+    "symbol": "AETHER",
+    "setup": "Trend continuation",
+    "score": 92
+   },
+   {
+    "symbol": "ETERNAL",
+    "setup": "Trend continuation",
+    "score": 89
+   },
+   {
+    "symbol": "ATHERENERG",
+    "setup": "Trend continuation",
+    "score": 88
+   }
+  ]
+ },
+ {
   "asof": "2026-12-17",
   "file": "reports/swing_2026-12-17.html",
   "regime": "Bullish",
