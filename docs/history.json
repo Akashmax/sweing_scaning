@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-21",
+  "file": "reports/swing_2026-12-21.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 91
+   },
+   {
+    "symbol": "ACUTAAS",
+    "setup": "Trend continuation",
+    "score": 90
+   },
+   {
+    "symbol": "AETHER",
+    "setup": "Trend continuation",
+    "score": 90
+   },
+   {
+    "symbol": "IGIL",
+    "setup": "Pullback to EMA20",
+    "score": 88
+   },
+   {
+    "symbol": "CPPLUS",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 87
+   }
+  ]
+ },
+ {
   "asof": "2026-12-18",
   "file": "reports/swing_2026-12-18.html",
   "regime": "Bullish",
