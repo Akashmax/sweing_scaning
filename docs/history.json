@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-28",
+  "file": "reports/swing_2026-12-28.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Trend continuation",
+    "score": 93
+   },
+   {
+    "symbol": "SAILIFE",
+    "setup": "Trend continuation",
+    "score": 91
+   },
+   {
+    "symbol": "SONACOMS",
+    "setup": "Trend continuation",
+    "score": 91
+   },
+   {
+    "symbol": "RKFORGE",
+    "setup": "Trend continuation",
+    "score": 89
+   },
+   {
+    "symbol": "NYKAA",
+    "setup": "Pullback to EMA20",
+    "score": 89
+   }
+  ]
+ },
+ {
   "asof": "2026-12-24",
   "file": "reports/swing_2026-12-24.html",
   "regime": "Bullish",
