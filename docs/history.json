@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-30",
+  "file": "reports/swing_2026-12-30.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Breakout",
+    "score": 100
+   },
+   {
+    "symbol": "SONACOMS",
+    "setup": "Breakout",
+    "score": 100
+   },
+   {
+    "symbol": "SANSERA",
+    "setup": "Breakout",
+    "score": 97
+   },
+   {
+    "symbol": "GLAND",
+    "setup": "Pullback to EMA20",
+    "score": 92
+   },
+   {
+    "symbol": "AETHER",
+    "setup": "Trend continuation",
+    "score": 89
+   }
+  ]
+ },
+ {
   "asof": "2026-12-29",
   "file": "reports/swing_2026-12-29.html",
   "regime": "Bullish",
