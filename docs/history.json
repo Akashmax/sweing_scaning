@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2026-12-31",
+  "file": "reports/swing_2026-12-31.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 96
+   },
+   {
+    "symbol": "SANSERA",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 93
+   },
+   {
+    "symbol": "GLAND",
+    "setup": "Pullback to EMA20",
+    "score": 92
+   },
+   {
+    "symbol": "BOSCHLTD",
+    "setup": "Pullback to EMA20",
+    "score": 91
+   },
+   {
+    "symbol": "ETERNAL",
+    "setup": "Trend continuation",
+    "score": 88
+   }
+  ]
+ },
+ {
   "asof": "2026-12-30",
   "file": "reports/swing_2026-12-30.html",
   "regime": "Bullish",
