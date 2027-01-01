@@ -1,5 +1,38 @@
 [
  {
+  "asof": "2027-01-01",
+  "file": "reports/swing_2027-01-01.html",
+  "regime": "Bullish",
+  "regime_block": false,
+  "picks": [
+   {
+    "symbol": "RKFORGE",
+    "setup": "Breakout",
+    "score": 97
+   },
+   {
+    "symbol": "DIVISLAB",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 96
+   },
+   {
+    "symbol": "SANSERA",
+    "setup": "Squeeze (VCP/NR7)",
+    "score": 93
+   },
+   {
+    "symbol": "ACUTAAS",
+    "setup": "Pullback to EMA20",
+    "score": 93
+   },
+   {
+    "symbol": "URBANCO",
+    "setup": "Breakout",
+    "score": 91
+   }
+  ]
+ },
+ {
   "asof": "2026-12-31",
   "file": "reports/swing_2026-12-31.html",
   "regime": "Bullish",
